@@ -1,0 +1,12 @@
+{
+  "$schema": "../../../schema/project.schema.json",
+  "kind": "oss",
+  "category": "laravel",
+  "technologies": ["go", "laravel"],
+  "links": [
+    {
+      "type": "docs",
+      "url": "https://pkg.go.dev/github.com/kirchDev/laravel-go-pbac"
+    }
+  ]
+}
