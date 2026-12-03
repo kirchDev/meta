@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02",
+  "generatedAt": "2026-12-03",
   "locales": ["de", "en"],
   "projects": [
     {
@@ -324,7 +324,7 @@
       ],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-02",
+      "updatedAt": "2026-12-03",
       "archived": false,
       "repository": "https://github.com/kirchDev/coverage-report",
       "links": [
@@ -563,7 +563,7 @@
       ],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-02",
+      "updatedAt": "2026-12-03",
       "archived": false,
       "repository": "https://github.com/kirchDev/duxt",
       "links": [
@@ -1381,7 +1381,7 @@
       "maturity": "wip",
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-02",
+      "updatedAt": "2026-12-03",
       "archived": false,
       "repository": "https://github.com/kirchDev/gitignore-sync",
       "links": [],
@@ -1576,7 +1576,7 @@
       ],
       "license": "MIT",
       "stars": 1,
-      "updatedAt": "2026-12-02",
+      "updatedAt": "2026-12-03",
       "archived": false,
       "repository": "https://github.com/TitusKirch/glimpse",
       "version": "v0.16.3",
@@ -1995,7 +1995,7 @@
       "technologies": ["php", "laravel"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-02",
+      "updatedAt": "2026-12-03",
       "archived": false,
       "repository": "https://github.com/kirchDev/laravel-device-sessions",
       "links": [
@@ -2207,7 +2207,7 @@
       "technologies": ["go", "laravel"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-02",
+      "updatedAt": "2026-12-03",
       "archived": false,
       "repository": "https://github.com/kirchDev/laravel-go-device-sessions",
       "links": [
@@ -2445,7 +2445,7 @@
       "technologies": ["go", "laravel"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-02",
+      "updatedAt": "2026-12-03",
       "archived": false,
       "repository": "https://github.com/kirchDev/laravel-go-notification-delivery",
       "links": [
@@ -2683,7 +2683,7 @@
       "technologies": ["go", "laravel"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-02",
+      "updatedAt": "2026-12-03",
       "archived": false,
       "repository": "https://github.com/kirchDev/laravel-go-pbac",
       "links": [
@@ -2921,7 +2921,7 @@
       "technologies": ["php", "laravel", "pest"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-02",
+      "updatedAt": "2026-12-03",
       "archived": false,
       "repository": "https://github.com/kirchDev/laravel-notification-delivery",
       "links": [
@@ -3133,7 +3133,7 @@
       "technologies": ["php", "laravel"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-02",
+      "updatedAt": "2026-12-03",
       "archived": false,
       "repository": "https://github.com/kirchDev/laravel-pbac",
       "links": [
@@ -3353,7 +3353,7 @@
       "technologies": ["rust", "laravel"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-02",
+      "updatedAt": "2026-12-03",
       "archived": false,
       "repository": "https://github.com/kirchDev/laravel-rust-device-sessions",
       "links": [
@@ -3617,7 +3617,7 @@
       "technologies": ["rust", "laravel"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-02",
+      "updatedAt": "2026-12-03",
       "archived": false,
       "repository": "https://github.com/kirchDev/laravel-rust-notification-delivery",
       "links": [
@@ -3863,7 +3863,7 @@
       "technologies": ["rust", "laravel"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-02",
+      "updatedAt": "2026-12-03",
       "archived": false,
       "repository": "https://github.com/kirchDev/laravel-rust-pbac",
       "links": [
@@ -4240,7 +4240,7 @@
       "technologies": ["typescript", "vue", "laravel", "pnpm"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-02",
+      "updatedAt": "2026-12-03",
       "archived": false,
       "repository": "https://github.com/kirchDev/pinia-colada-plugin-laravel-echo",
       "links": [
@@ -4581,7 +4581,7 @@
       "technologies": ["javascript", "node", "pnpm", "oxc", "github-actions"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-02",
+      "updatedAt": "2026-12-03",
       "archived": false,
       "repository": "https://github.com/TitusKirch/scaffold",
       "links": [],
@@ -5010,7 +5010,7 @@
       "technologies": ["go", "terraform", "opentofu", "discord"],
       "license": "MIT",
       "stars": 3,
-      "updatedAt": "2026-12-02",
+      "updatedAt": "2026-12-03",
       "archived": false,
       "repository": "https://github.com/kirchDev/terraform-provider-discord",
       "links": [
@@ -5168,7 +5168,7 @@
       "technologies": ["go", "terraform", "opentofu"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-02",
+      "updatedAt": "2026-12-03",
       "archived": false,
       "repository": "https://github.com/kirchDev/terraform-provider-hetznerrobot",
       "links": [
@@ -5356,7 +5356,7 @@
       "technologies": ["go", "terraform", "opentofu", "laravel-forge"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-02",
+      "updatedAt": "2026-12-03",
       "archived": false,
       "repository": "https://github.com/kirchDev/terraform-provider-laravelforge",
       "links": [
@@ -5514,7 +5514,7 @@
       "technologies": ["go", "terraform", "opentofu", "linear"],
       "license": "MIT",
       "stars": 2,
-      "updatedAt": "2026-12-02",
+      "updatedAt": "2026-12-03",
       "archived": false,
       "repository": "https://github.com/kirchDev/terraform-provider-linear",
       "links": [
@@ -5710,7 +5710,7 @@
       "technologies": ["go", "terraform", "opentofu"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-02",
+      "updatedAt": "2026-12-03",
       "archived": false,
       "repository": "https://github.com/kirchDev/terraform-provider-tcpshield",
       "links": [
@@ -5898,7 +5898,7 @@
       "technologies": ["typescript", "vite", "node", "vitest", "pnpm"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-02",
+      "updatedAt": "2026-12-03",
       "archived": false,
       "repository": "https://github.com/kirchDev/vite-plugin-iconify-bundle",
       "links": [
@@ -6120,7 +6120,7 @@
       "technologies": ["github-actions", "github", "typescript", "node"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-02",
+      "updatedAt": "2026-12-03",
       "archived": false,
       "repository": "https://github.com/kirchDev/workflows",
       "links": [],
