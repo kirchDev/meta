@@ -767,7 +767,7 @@
       "technologies": ["typescript", "nuxt", "vue", "pnpm"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-02",
+      "updatedAt": "2026-12-03",
       "archived": false,
       "repository": "https://github.com/kirchDev/duxt-starter",
       "links": [],
@@ -1142,7 +1142,7 @@
       "technologies": ["typescript", "node", "github", "gitlab", "git"],
       "license": "MIT",
       "stars": 1,
-      "updatedAt": "2026-12-02",
+      "updatedAt": "2026-12-03",
       "archived": false,
       "repository": "https://github.com/TitusKirch/forgemap",
       "links": [
@@ -4776,7 +4776,7 @@
       "technologies": ["typescript", "node", "pnpm", "claude-code", "opencode"],
       "license": "MIT",
       "stars": 3,
-      "updatedAt": "2026-12-02",
+      "updatedAt": "2026-12-03",
       "archived": false,
       "repository": "https://github.com/TitusKirch/skills",
       "links": [
