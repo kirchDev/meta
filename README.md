@@ -148,10 +148,11 @@ This is why no secret with access to private repositories exists anywhere in thi
 
 `.github/workflows/sync-projects.yml` runs every six hours, on `workflow_dispatch`, and on any push that touches an entry. It validates, fetches the facts, and opens a pull request against `main` that merges itself once CI is green — a direct push would be rejected by the signature rule, and the PR keeps CI as a gate.
 
-Two properties worth knowing:
+Three properties worth knowing:
 
 - **All-or-nothing.** If a single API call fails, nothing is written. A partial file is worse than a stale one: the site's fallback chain can serve the last good copy, but it can't tell that a project vanished because one call errored.
-- **Commits go through the Contents API**, not `git push`. Commits made that way with `GITHUB_TOKEN` are signed by GitHub and count as _Verified_, which the `required_signatures` rule on `main` insists on.
+- **Commits go through the API**, not `git push`. Commits made that way are signed by GitHub and count as _Verified_, which the `required_signatures` rule on `main` insists on.
+- **The PR is opened as the kirchDev Release App.** Opened with `GITHUB_TOKEN`, its CI would wait for a manual approval in the Actions tab, and auto-merge with it.
 
 ```bash
 pnpm build   # the same thing locally — needs network
