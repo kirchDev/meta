@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-12",
+  "generatedAt": "2026-12-02",
   "locales": ["de", "en"],
   "projects": [
     {
@@ -11,7 +11,7 @@
       "maturity": "wip",
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-10-12",
+      "updatedAt": "2026-12-02",
       "archived": false,
       "repository": "https://github.com/TitusKirch/amber",
       "links": [],
@@ -324,7 +324,7 @@
       ],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-10-03",
+      "updatedAt": "2026-12-02",
       "archived": false,
       "repository": "https://github.com/kirchDev/coverage-report",
       "links": [
@@ -563,7 +563,7 @@
       ],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-10-12",
+      "updatedAt": "2026-12-02",
       "archived": false,
       "repository": "https://github.com/kirchDev/duxt",
       "links": [
@@ -760,6 +760,161 @@
       }
     },
     {
+      "slug": "duxt-starter",
+      "owner": "kirchDev",
+      "kind": "oss",
+      "category": "template",
+      "technologies": ["typescript", "nuxt", "vue", "pnpm"],
+      "license": "MIT",
+      "stars": 0,
+      "updatedAt": "2026-12-02",
+      "archived": false,
+      "repository": "https://github.com/kirchDev/duxt-starter",
+      "links": [],
+      "i18n": {
+        "de": {
+          "tagline": "Startvorlage für eine duxt-Dokumentationsseite",
+          "description": "Ein minimales Nuxt-Projekt, das duxt bereits erweitert: klonen, Markdown nach docs schreiben, und die Dokumentationsseite läuft.",
+          "summary": [
+            {
+              "type": "paragraph",
+              "text": "Ein minimales Nuxt-Projekt, das duxt bereits erweitert: klonen, Markdown nach docs schreiben, und die Dokumentationsseite läuft."
+            }
+          ],
+          "sections": [
+            {
+              "key": "why",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "duxt ist eine Schicht, und eine Schicht braucht ein Projekt, das sie erweitert. Das von Hand aufzusetzen heißt jedes Mal dieselben Schritte: ein Nuxt-Projekt, die Schicht in der Konfiguration, eine erste Seite, ein Navigationseintrag, der darauf zeigt."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Die Vorlage nimmt diese Schritte ab. Sie ist das kleinste Projekt, in dem duxt tut, wofür es da ist, sodass die erste Änderung schon Dokumentation ist statt Einrichtung."
+                }
+              ]
+            },
+            {
+              "key": "quickstart",
+              "blocks": [
+                {
+                  "type": "code",
+                  "language": "bash",
+                  "code": "npx nuxi@latest init -t github:kirchDev/duxt-starter my-docs\ncd my-docs\npnpm install\npnpm dev"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Die lokale Adresse öffnen, die Nuxt ausgibt, und eine Datei in docs bearbeiten."
+                }
+              ]
+            },
+            {
+              "key": "features",
+              "blocks": [
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "term": "Fertiges Theme",
+                      "text": "duxt liefert Seitenrahmen, Navigation und Dark Mode."
+                    },
+                    {
+                      "term": "Klarer erster Schritt",
+                      "text": "Startseite und Navigationsleiste führen Leser direkt zu Getting started."
+                    },
+                    {
+                      "term": "Kleine Konfigurationsfläche",
+                      "text": "Seitenname und Navigation stehen in einer einzigen App-Konfiguration."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "key": "scope",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Die Vorlage bleibt bewusst klein und bringt keine eigenen Funktionen mit; alles, was die Seite kann, kommt aus duxt. Verbesserungen an der Seite selbst gehören deshalb nach duxt, nicht hierher."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "tagline": "Starter template for a duxt documentation site",
+          "description": "A minimal Nuxt project that already extends duxt: clone it, write Markdown into docs, and the documentation site is running.",
+          "summary": [
+            {
+              "type": "paragraph",
+              "text": "A minimal Nuxt project that already extends duxt: clone it, write Markdown into docs, and the documentation site is running."
+            }
+          ],
+          "sections": [
+            {
+              "key": "why",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "duxt is a layer, and a layer needs a project to extend it. Setting one up by hand means the same steps every time: a Nuxt project, the layer in the config, a first page, a navigation entry pointing at it."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "The starter takes those steps away. It is the smallest project in which duxt does what it is for, so the first change is already documentation rather than setup."
+                }
+              ]
+            },
+            {
+              "key": "quickstart",
+              "blocks": [
+                {
+                  "type": "code",
+                  "language": "bash",
+                  "code": "npx nuxi@latest init -t github:kirchDev/duxt-starter my-docs\ncd my-docs\npnpm install\npnpm dev"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Open the local address Nuxt prints, then edit a file in docs."
+                }
+              ]
+            },
+            {
+              "key": "features",
+              "blocks": [
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "term": "Ready-made theme",
+                      "text": "duxt supplies the site shell, navigation and dark mode."
+                    },
+                    {
+                      "term": "Clear first step",
+                      "text": "the landing page and the navbar lead readers straight to Getting started."
+                    },
+                    {
+                      "term": "Small configuration surface",
+                      "text": "the site name and navigation live in a single app config file."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "key": "scope",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "The starter stays deliberately small and carries no features of its own; everything the site can do comes from duxt. Improvements to the site itself therefore belong in duxt, not here."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
       "slug": "envprism",
       "owner": "TitusKirch",
       "kind": "oss",
@@ -767,7 +922,7 @@
       "technologies": ["typescript", "bun", "opentui"],
       "license": "MIT",
       "stars": 1,
-      "updatedAt": "2026-10-12",
+      "updatedAt": "2026-12-02",
       "archived": false,
       "repository": "https://github.com/TitusKirch/envprism",
       "links": [
@@ -986,8 +1141,8 @@
       "category": "cli",
       "technologies": ["typescript", "node", "github", "gitlab", "git"],
       "license": "MIT",
-      "stars": 0,
-      "updatedAt": "2026-10-12",
+      "stars": 1,
+      "updatedAt": "2026-12-02",
       "archived": false,
       "repository": "https://github.com/TitusKirch/forgemap",
       "links": [
@@ -1226,7 +1381,7 @@
       "maturity": "wip",
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-10-05",
+      "updatedAt": "2026-12-02",
       "archived": false,
       "repository": "https://github.com/kirchDev/gitignore-sync",
       "links": [],
@@ -1420,35 +1575,35 @@
         "shadcn-vue"
       ],
       "license": "MIT",
-      "stars": 0,
-      "updatedAt": "2026-10-12",
+      "stars": 1,
+      "updatedAt": "2026-12-02",
       "archived": false,
       "repository": "https://github.com/TitusKirch/glimpse",
-      "version": "v0.16.0",
+      "version": "v0.16.3",
       "downloads": [
         {
           "platform": "linux",
           "format": "rpm",
-          "url": "https://github.com/TitusKirch/glimpse/releases/download/v0.16.0/glimpse-0.16.0-1.x86_64.rpm",
-          "size": 9368432
+          "url": "https://github.com/TitusKirch/glimpse/releases/download/v0.16.3/glimpse-0.16.3-1.x86_64.rpm",
+          "size": 9616274
         },
         {
           "platform": "linux",
           "format": "appimage",
-          "url": "https://github.com/TitusKirch/glimpse/releases/download/v0.16.0/glimpse_0.16.0_amd64.AppImage",
-          "size": 83782136
+          "url": "https://github.com/TitusKirch/glimpse/releases/download/v0.16.3/glimpse_0.16.3_amd64.AppImage",
+          "size": 87640568
         },
         {
           "platform": "linux",
           "format": "deb",
-          "url": "https://github.com/TitusKirch/glimpse/releases/download/v0.16.0/glimpse_0.16.0_amd64.deb",
-          "size": 9367050
+          "url": "https://github.com/TitusKirch/glimpse/releases/download/v0.16.3/glimpse_0.16.3_amd64.deb",
+          "size": 9612644
         },
         {
           "platform": "windows",
           "format": "exe",
-          "url": "https://github.com/TitusKirch/glimpse/releases/download/v0.16.0/glimpse_0.16.0_x64-setup.exe",
-          "size": 6140992
+          "url": "https://github.com/TitusKirch/glimpse/releases/download/v0.16.3/glimpse_0.16.3_x64-setup.exe",
+          "size": 6283200
         }
       ],
       "links": [],
@@ -1633,7 +1788,7 @@
       "technologies": ["typescript", "vue", "vite", "vitest", "node", "pnpm"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-10-12",
+      "updatedAt": "2026-12-02",
       "archived": false,
       "repository": "https://github.com/TitusKirch/hike-recap",
       "links": [],
@@ -1840,7 +1995,7 @@
       "technologies": ["php", "laravel"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-10-03",
+      "updatedAt": "2026-12-02",
       "archived": false,
       "repository": "https://github.com/kirchDev/laravel-device-sessions",
       "links": [
@@ -2045,6 +2200,720 @@
       }
     },
     {
+      "slug": "laravel-go-device-sessions",
+      "owner": "kirchDev",
+      "kind": "oss",
+      "category": "laravel",
+      "technologies": ["go", "laravel"],
+      "license": "MIT",
+      "stars": 0,
+      "updatedAt": "2026-12-02",
+      "archived": false,
+      "repository": "https://github.com/kirchDev/laravel-go-device-sessions",
+      "links": [
+        {
+          "type": "docs",
+          "url": "https://pkg.go.dev/github.com/kirchDev/laravel-go-device-sessions"
+        }
+      ],
+      "i18n": {
+        "de": {
+          "tagline": "Gerätegebundene Login-Sessions für Laravel for Go",
+          "description": "Ein Remember-Me-Token je Gerät statt eines einzigen pro Benutzer, mit Geräteliste, gezieltem Abmelden und Umbenennen, auf demselben Schema wie das PHP-Paket laravel-device-sessions.",
+          "summary": [
+            {
+              "type": "paragraph",
+              "text": "Ein Remember-Me-Token je Gerät statt eines einzigen pro Benutzer, mit Geräteliste, gezieltem Abmelden und Umbenennen, auf demselben Schema wie das PHP-Paket laravel-device-sessions."
+            }
+          ],
+          "sections": [
+            {
+              "key": "why",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Ein einziges Remember-Token je Benutzer, in einer Spalte der users-Tabelle, bringt zwei Ärgernisse mit sich: Wer sich auf dem Telefon abmeldet, fliegt auch am Rechner raus, und niemand kann sehen, welche Geräte überhaupt angemeldet sind. Nach einem verlorenen Laptop bleibt nur, das Passwort zu ändern und zu hoffen."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Dieses Paket legt sich um den User-Provider und bindet jedes Remember-Token an eine Gerätezeile und ein Cookie, ohne die Login-Handler anzufassen. Die Geräteliste füllt sich von selbst, einzelne Geräte lassen sich gezielt abmelden. Tabellen und Token-Hashing entsprechen laravel-device-sessions, sodass ein Gerät aus einer PHP-Anwendung auch in der Go-Anwendung auftaucht und umgekehrt."
+                }
+              ]
+            },
+            {
+              "key": "quickstart",
+              "blocks": [
+                {
+                  "type": "code",
+                  "language": "go",
+                  "code": "s := devicesessions.From(r)\nuserID := auth.ID(r)\n\ndevices, err := s.List(r, userID)                                  // aktive Geräte, zuletzt genutzte zuerst\nok, err := s.Revoke(r, userID, deviceID)                           // ein Gerät samt Tokens abmelden\nerr = s.RevokeOthers(r, userID, devicesessions.CurrentDeviceID(r)) // nur dieses Gerät behalten\ndevice, err := s.Rename(r, userID, deviceID, \"Arbeitslaptop\")"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Jede Operation ist eine Methode des Service, die Form der Antwort bleibt also die eigene; CurrentDeviceID markiert das Gerät, auf dem die Anfrage läuft."
+                }
+              ]
+            },
+            {
+              "key": "features",
+              "blocks": [
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "term": "Gerätegebundenes Remember-Me",
+                      "text": "je Gerät ein aktives Token, das bei jeder Anmeldung rotiert."
+                    },
+                    {
+                      "term": "Wo bin ich angemeldet",
+                      "text": "aktive Geräte auflisten samt System, sprechendem Namen, maskierter IP und letztem Zugriff; einzeln abmelden, alle anderen abmelden oder umbenennen."
+                    },
+                    {
+                      "term": "Datensparsam",
+                      "text": "IP-Adressen werden standardmäßig maskiert, IPv4 auf /24 und IPv6 auf /48."
+                    },
+                    {
+                      "term": "Unabhängig vom Login-Ablauf",
+                      "text": "funktioniert unter jedem Login-Handler; BindDevice überbrückt einen Zwei-Faktor-Schritt, damit das Token später am selben Gerät hängt."
+                    },
+                    {
+                      "term": "Austauschbare Bausteine",
+                      "text": "Namensauswertung, System-Erkennung, Cookie-Verhalten, IP-Maskierung, Token-Hashing und Geräteauflösung sind Interfaces mit brauchbaren Voreinstellungen."
+                    },
+                    {
+                      "term": "Fügt sich ins vorhandene Schema",
+                      "text": "Tabellennamen, der Fremdschlüssel auf den Benutzer und Schlüsseltyp id, uuid oder ulid, damit der Fremdschlüssel auf die bestehende users-Tabelle passt."
+                    },
+                    {
+                      "term": "Ereignisgesteuert",
+                      "text": "DeviceTouched kommt bei einem echten, gedrosselten Schreiben des letzten Zugriffs und erlaubt eigene Reaktionen, ohne dass das Paket Annahmen über das übrige Schema trifft."
+                    },
+                    {
+                      "term": "Gemeinsame Datenbank mit laravel-device-sessions",
+                      "text": "dieselben Tabellen, dieselben Migrationsnamen, dasselbe Token-Hashing; eine PHP- und eine Go-Anwendung teilen sich Geräte und Tokens."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "key": "scope",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Widerrufen beendet Remember-Me, nicht die laufende Session: Der Browser kommt über sein Cookie nicht wieder herein, eine dort noch offene Session läuft aber weiter. Wer andere Browser sofort abmelden will, ruft nach bestätigtem Passwort LogoutOtherDevices auf, das deren Sessions über auth.UpdatePassword beendet. Routen oder Views bringt das Paket nicht mit, und der Befehl zum Aufräumen widerrufener Geräte ist nicht eingeplant; wann er läuft, entscheidet der eigene Schedule."
+                }
+              ]
+            },
+            {
+              "key": "install",
+              "blocks": [
+                {
+                  "type": "code",
+                  "language": "bash",
+                  "code": "go get github.com/kirchDev/laravel-go-device-sessions"
+                },
+                {
+                  "type": "code",
+                  "language": "go",
+                  "code": "// bootstrap/app.go\nPackages: []laravel.Package{devicesessions.New()},\nUsers: []laravel.UserProvider{\n\tlaravel.Users[models.User](devicesessions.Users[models.User]{}), // vorher auth.ModelUsers\n},"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Danach kommt devicesessions.Track in die Middleware der angemeldeten Routen. Tabellennamen und Schlüsseltypen gehören vor dem nächsten migrate in die Konfiguration, weil die Migrationen sie fest ins Schema schreiben."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "tagline": "Device-bound login sessions for Laravel for Go",
+          "description": "One remember-me token per device instead of a single one per user, with a device list, targeted revoke and rename, on the same schema as the PHP package laravel-device-sessions.",
+          "summary": [
+            {
+              "type": "paragraph",
+              "text": "One remember-me token per device instead of a single one per user, with a device list, targeted revoke and rename, on the same schema as the PHP package laravel-device-sessions."
+            }
+          ],
+          "sections": [
+            {
+              "key": "why",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "A single remember token per user, in one column of the users table, means two annoyances: signing out on your phone signs you out on your desktop too, and nobody can see which devices are signed in at all. After a lost laptop all you can do is change the password and hope."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "This package wraps your user provider so each remember token is bound to a device row and a cookie, without touching your login handlers. The device list fills itself and single devices can be revoked. Tables and token hashing match laravel-device-sessions, so a device created by a PHP application shows up in the Go one and the other way round."
+                }
+              ]
+            },
+            {
+              "key": "quickstart",
+              "blocks": [
+                {
+                  "type": "code",
+                  "language": "go",
+                  "code": "s := devicesessions.From(r)\nuserID := auth.ID(r)\n\ndevices, err := s.List(r, userID)                                  // active devices, last seen first\nok, err := s.Revoke(r, userID, deviceID)                           // revoke one, along with its tokens\nerr = s.RevokeOthers(r, userID, devicesessions.CurrentDeviceID(r)) // keep only this device\ndevice, err := s.Rename(r, userID, deviceID, \"Work laptop\")"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Every operation is a method on the service, so the response shape stays yours; CurrentDeviceID marks the device the request runs on."
+                }
+              ]
+            },
+            {
+              "key": "features",
+              "blocks": [
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "term": "Device-bound remember-me",
+                      "text": "one live token per device, rotated at every login."
+                    },
+                    {
+                      "term": "Where am I signed in",
+                      "text": "list active devices with OS, a friendly name, a masked IP and last seen; revoke one, revoke all others, or rename."
+                    },
+                    {
+                      "term": "Privacy-respecting",
+                      "text": "IP addresses are masked by default, IPv4 to /24 and IPv6 to /48."
+                    },
+                    {
+                      "term": "Login-flow-agnostic",
+                      "text": "works under any login handler; BindDevice bridges a two-factor step so the token later binds to the same device."
+                    },
+                    {
+                      "term": "Swappable collaborators",
+                      "text": "name parsing, OS detection, cookie policy, IP masking, token hashing and device resolution are interfaces with sensible defaults."
+                    },
+                    {
+                      "term": "Fits the schema you have",
+                      "text": "table names, the user foreign key and key types id, uuid or ulid, so the foreign key lines up with your users table."
+                    },
+                    {
+                      "term": "Event-driven",
+                      "text": "DeviceTouched fires on a real, throttled last-seen write, so you can react without the package assuming anything about your schema."
+                    },
+                    {
+                      "term": "Shared database with laravel-device-sessions",
+                      "text": "same tables, same migration names, same token hashing; a PHP and a Go application share devices and tokens."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "key": "scope",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Revoking a device ends remember-me, not a live session: that browser cannot come back through its cookie, but a session still open there keeps running. To sign other browsers out right away, LogoutOtherDevices ends their sessions through auth.UpdatePassword after the password is confirmed. Nor does the package ship routes or views, and the prune command for revoked devices ships unscheduled; when it runs is up to your schedule."
+                }
+              ]
+            },
+            {
+              "key": "install",
+              "blocks": [
+                {
+                  "type": "code",
+                  "language": "bash",
+                  "code": "go get github.com/kirchDev/laravel-go-device-sessions"
+                },
+                {
+                  "type": "code",
+                  "language": "go",
+                  "code": "// bootstrap/app.go\nPackages: []laravel.Package{devicesessions.New()},\nUsers: []laravel.UserProvider{\n\tlaravel.Users[models.User](devicesessions.Users[models.User]{}), // previously auth.ModelUsers\n},"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Then add devicesessions.Track to the middleware of your authenticated routes. Table names and key types belong in the config before the next migrate, because the migrations bake them into the schema."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "laravel-go-notification-delivery",
+      "owner": "kirchDev",
+      "kind": "oss",
+      "category": "laravel",
+      "technologies": ["go", "laravel"],
+      "license": "MIT",
+      "stars": 0,
+      "updatedAt": "2026-12-02",
+      "archived": false,
+      "repository": "https://github.com/kirchDev/laravel-go-notification-delivery",
+      "links": [
+        {
+          "type": "docs",
+          "url": "https://pkg.go.dev/github.com/kirchDev/laravel-go-notification-delivery"
+        }
+      ],
+      "i18n": {
+        "de": {
+          "tagline": "Zustellregeln und Inbox für Benachrichtigungen in Laravel for Go",
+          "description": "Ergänzt gespeicherte Benachrichtigungen mit Lesezustand, Kanalpräferenzen je Empfänger und eine Kette von Prüfungen, die vor dem Versand über die Zustellung entscheidet, auf demselben Schema wie das PHP-Paket laravel-notification-delivery.",
+          "summary": [
+            {
+              "type": "paragraph",
+              "text": "Ergänzt gespeicherte Benachrichtigungen mit Lesezustand, Kanalpräferenzen je Empfänger und eine Kette von Prüfungen, die vor dem Versand über die Zustellung entscheidet, auf demselben Schema wie das PHP-Paket laravel-notification-delivery."
+            }
+          ],
+          "sections": [
+            {
+              "key": "why",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Sobald eine Anwendung eine Benachrichtigungsglocke braucht, baut sie diese Schicht selbst, meist mehrfach und jedes Mal etwas anders. Die Benachrichtigungen von Laravel for Go verschicken Nachrichten, führen aber keine Inbox und kennen keine Präferenzen."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Dieses Paket ergänzt nur diese Schicht. Benachrichtigungen bleiben Benachrichtigungen, Kanäle bleiben Kanäle, und die eigene Messages-Methode baut weiterhin die Nachrichten; nur die Entscheidung wechselt den Besitzer. Migrationen und gespeicherter Payload entsprechen laravel-notification-delivery, sodass sich eine PHP- und eine Go-Anwendung eine Inbox teilen können."
+                }
+              ]
+            },
+            {
+              "key": "quickstart",
+              "blocks": [
+                {
+                  "type": "code",
+                  "language": "go",
+                  "code": "delivery.Send(ctx, notifications.MemberInvited{Organisation: org}, user)\n\ndelivery.CountUnread(ctx, user) // 1"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Die Benachrichtigung wird gespeichert, die Glocke aktualisiert sich, der Hinweis erscheint, wenn der Empfänger ihn will, und die Mail geht raus, sofern er nichts anderes eingestellt hat. delivery.Send durchläuft die Prüfungen und reicht die verbleibenden Nachrichten an notification.Send weiter; eine daran vorbei verschickte Benachrichtigung wird weder gespeichert noch geprüft."
+                }
+              ]
+            },
+            {
+              "key": "features",
+              "blocks": [
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "term": "Persistente Inbox",
+                      "text": "Benachrichtigungen bleiben mit Gelesen-Status erhalten, über einen stabilen Typ-Schlüssel, damit Empfänger sie auch später noch finden."
+                    },
+                    {
+                      "term": "Präferenzen auf drei Ebenen",
+                      "text": "ein Typ, seine Gruppe oder die Vorgabe des Typs bestimmen die Kanäle; gespeichert werden nur Abweichungen, neue Typen brauchen also kein Backfill."
+                    },
+                    {
+                      "term": "Prüfungen vor dem Versand",
+                      "text": "Verfügbarkeit, gesperrte Kanäle, die Wahl des Empfängers und eine eigene Unterdrückungsregel entscheiden in fester Reihenfolge."
+                    },
+                    {
+                      "term": "Erweiterbare Kanäle",
+                      "text": "Inbox, Live und Mail sind enthalten; delivery.NewChannel ergänzt Push, SMS oder beliebige weitere."
+                    },
+                    {
+                      "term": "Aufschiebbare Zustellung",
+                      "text": "ein zurückgehaltener Kanal fällt aus dem Versand, ein Job prüft ihn später erneut und stellt nur zu, wenn die Nachricht dann noch ungelesen ist."
+                    },
+                    {
+                      "term": "Ein Broadcast für Glocke und Hinweis",
+                      "text": "dasselbe Ereignis trägt den Datenabgleich und die Unterbrechung, sodass die Glocke auch bei abgeschaltetem Hinweis aktuell bleibt."
+                    },
+                    {
+                      "term": "Konfigurierbares Schema",
+                      "text": "Tabellennamen, die Morph-Schlüsselspalte und Schlüsseltypen lassen sich an die Anwendung anpassen."
+                    },
+                    {
+                      "term": "Gemeinsame Datenbank mit laravel-notification-delivery",
+                      "text": "dieselben Tabellen, dieselben Migrationsnamen; abzustimmen ist nur der Morph-Typ."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "key": "scope",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Das Paket liefert weder Routen noch eine Oberfläche. Listen, Markieren und Präferenzen sind Funktionen, die aus den eigenen Handlern aufgerufen werden. Was ein ungünstiger Moment ist, entscheidet es ebenfalls nicht: Die Unterdrückungsregel hält nichts zurück, bis die anwesenheitsbasierte Regel eingeschaltet ist, die die Gerätetabelle von laravel-go-device-sessions liest, oder eine eigene eingesetzt wird. Auch das Aufräumen löscht standardmäßig nichts; beide Aufbewahrungsfristen sind anfangs nicht gesetzt."
+                }
+              ]
+            },
+            {
+              "key": "install",
+              "blocks": [
+                {
+                  "type": "code",
+                  "language": "bash",
+                  "code": "go get github.com/kirchDev/laravel-go-notification-delivery"
+                },
+                {
+                  "type": "code",
+                  "language": "go",
+                  "code": "// bootstrap/app.go\nPackages: []laravel.Package{\n\tdelivery.New(func(cfg *delivery.Config) {\n\t\tcfg.Types = append(cfg.Types, notifications.MemberInvitedType)\n\t}),\n},\nMorphs: []any{models.User{}}, // jedes Modell, das Benachrichtigungen empfängt"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Tabellennamen, die Morph-Schlüsselspalte und Schlüsseltypen gehören vor dem nächsten migrate in die Konfiguration, weil die Migrationen sie fest ins Schema schreiben."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "tagline": "Delivery rules and an inbox for Laravel for Go notifications",
+          "description": "Adds stored notifications with read state, per-recipient channel preferences and a gate chain that decides delivery before anything is sent, on the same schema as the PHP package laravel-notification-delivery.",
+          "summary": [
+            {
+              "type": "paragraph",
+              "text": "Adds stored notifications with read state, per-recipient channel preferences and a gate chain that decides delivery before anything is sent, on the same schema as the PHP package laravel-notification-delivery."
+            }
+          ],
+          "sections": [
+            {
+              "key": "why",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Every application that needs a notification bell grows this layer itself, usually twice and never quite the same way. Laravel for Go's notifications send messages, but they keep no inbox and know nothing of preferences."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "This package adds only that layer. Notifications stay notifications, channels stay channels, and your Messages method still builds the messages; only the decision changes hands. Migrations and the stored payload match laravel-notification-delivery, so a PHP and a Go application can share one inbox."
+                }
+              ]
+            },
+            {
+              "key": "quickstart",
+              "blocks": [
+                {
+                  "type": "code",
+                  "language": "go",
+                  "code": "delivery.Send(ctx, notifications.MemberInvited{Organisation: org}, user)\n\ndelivery.CountUnread(ctx, user) // 1"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "The notification is stored, the bell updates, the toast fires if the recipient wants it, and the mail goes out unless they said otherwise. delivery.Send runs the gate chain and hands the surviving messages to notification.Send; a notification sent past it is neither stored nor gated."
+                }
+              ]
+            },
+            {
+              "key": "features",
+              "blocks": [
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "term": "Persistent inbox",
+                      "text": "notifications remain with their read state, keyed by a stable type string, so recipients can still find them later."
+                    },
+                    {
+                      "term": "Preferences at three levels",
+                      "text": "a type, its group or the type's own default determines the channels; only deviations are stored, so new types need no backfill."
+                    },
+                    {
+                      "term": "Gates before sending",
+                      "text": "availability, locked channels, the recipient's choice and your own suppression policy decide in a fixed order."
+                    },
+                    {
+                      "term": "Extensible channels",
+                      "text": "inbox, live and mail are included; delivery.NewChannel adds push, SMS or anything else."
+                    },
+                    {
+                      "term": "Deferred delivery",
+                      "text": "a held-back channel leaves the send, and a job checks it later, delivering only if the notification is still unread."
+                    },
+                    {
+                      "term": "One broadcast for bell and toast",
+                      "text": "the same event carries the data sync and the interruption, so switching the toast off never leaves the bell stale."
+                    },
+                    {
+                      "term": "Configurable schema",
+                      "text": "table names, the morph key column and key types can be adapted to the application."
+                    },
+                    {
+                      "term": "Shared database with laravel-notification-delivery",
+                      "text": "same tables, same migration names; only the morph type needs aligning."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "key": "scope",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "The package ships neither routes nor an interface. Listing, marking and preferences are functions you call from your own handlers. It also does not decide what a bad moment is: the suppression gate holds nothing back until you switch to the presence-aware policy, which reads the devices table of laravel-go-device-sessions, or plug in your own. Pruning deletes nothing by default either; both retention windows start unset."
+                }
+              ]
+            },
+            {
+              "key": "install",
+              "blocks": [
+                {
+                  "type": "code",
+                  "language": "bash",
+                  "code": "go get github.com/kirchDev/laravel-go-notification-delivery"
+                },
+                {
+                  "type": "code",
+                  "language": "go",
+                  "code": "// bootstrap/app.go\nPackages: []laravel.Package{\n\tdelivery.New(func(cfg *delivery.Config) {\n\t\tcfg.Types = append(cfg.Types, notifications.MemberInvitedType)\n\t}),\n},\nMorphs: []any{models.User{}}, // every model that receives notifications"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Table names, the morph key column and key types belong in the config before the next migrate, because the migrations bake them into the schema."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "laravel-go-pbac",
+      "owner": "kirchDev",
+      "kind": "oss",
+      "category": "laravel",
+      "technologies": ["go", "laravel"],
+      "license": "MIT",
+      "stars": 0,
+      "updatedAt": "2026-12-02",
+      "archived": false,
+      "repository": "https://github.com/kirchDev/laravel-go-pbac",
+      "links": [
+        {
+          "type": "docs",
+          "url": "https://pkg.go.dev/github.com/kirchDev/laravel-go-pbac"
+        }
+      ],
+      "i18n": {
+        "de": {
+          "tagline": "Policy-basierte Zugriffssteuerung für Laravel for Go",
+          "description": "Rollen, Berechtigungen, Mandantentrennung und nachvollziehbare Entscheidungen für Laravel for Go, auf demselben Schema wie das PHP-Paket laravel-pbac.",
+          "summary": [
+            {
+              "type": "paragraph",
+              "text": "Rollen, Berechtigungen, Mandantentrennung und nachvollziehbare Entscheidungen für Laravel for Go, auf demselben Schema wie das PHP-Paket laravel-pbac."
+            }
+          ],
+          "sections": [
+            {
+              "key": "why",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Berechtigungsprüfungen wachsen in einer Go-Anwendung genauso in den Code hinein wie in PHP: hier eine Abfrage auf die Rolle, im nächsten Handler ein Vergleich auf die Organisation. Laravel for Go kennt kein globales Gate, an das sich eine zentrale Antwort hängen ließe, also muss die Entscheidung bis in die Policies selbst reichen."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Dieses Paket liefert ihnen diese Antwort. Eine Policy fragt PBAC und behält ihre eigene Regel für jede Fähigkeit, die PBAC noch nicht verwaltet; so lässt sich Fähigkeit für Fähigkeit umstellen. Weil die Migrationen dieselben Namen, Tabellen und Spalten wie laravel-pbac tragen, können eine PHP- und eine Go-Anwendung gegen dieselbe Datenbank autorisieren."
+                }
+              ]
+            },
+            {
+              "key": "quickstart",
+              "blocks": [
+                {
+                  "type": "code",
+                  "language": "go",
+                  "code": "editor, err := pbac.FindOrCreateRole(ctx, \"editor\")\nerr = editor.GivePermissionTo(ctx, \"posts.update\")\nerr = pbac.AssignRole(ctx, &user, editor)\n\npbac.Allows(ctx, &user, \"posts.update\")                       // true, für jeden Beitrag\npbac.Allows(ctx, &user, \"posts.update\", pbac.TargetOf(&post)) // true\npbac.Inspect(ctx, &user, \"posts.update\")                      // *Decision samt Entscheidungsweg"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Jedes Modell kann Rollen tragen: Das Paket liest dessen Morph-Typ und Primärschlüssel, ohne Einbettung oder Interface."
+                }
+              ]
+            },
+            {
+              "key": "features",
+              "blocks": [
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "term": "Rollen und Berechtigungen",
+                      "text": "Vergaben gelten für alle Modelle oder für ein einzelnes Zielmodell, mit Integer-, UUID- oder ULID-Schlüsseln."
+                    },
+                    {
+                      "term": "Mandantentrennung",
+                      "text": "die Organisation reist im Context mit, sodass ein Geltungsbereich mit seinem Context endet und nie in eine andere Anfrage überläuft."
+                    },
+                    {
+                      "term": "Einbindung in Policies",
+                      "text": "pbac.Ability und pbac.AbilityOr liefern eine fertige auth.Ability; Fähigkeiten ohne Berechtigungszeile bleiben bei der eigenen Regel."
+                    },
+                    {
+                      "term": "Cache je Anfrage",
+                      "text": "wiederholte Prüfungen innerhalb einer Anfrage, eines Jobs oder Befehls kosten nichts, und jeder Schreibvorgang über das Paket verwirft sie."
+                    },
+                    {
+                      "term": "Nachvollziehbare Entscheidungen",
+                      "text": "jede Entscheidung trägt ihren Grund und die Schritte dahin, in Produktion geschwärzt; strukturiertes Logging über slog ist optional."
+                    },
+                    {
+                      "term": "Konfigurierbares Schema",
+                      "text": "Tabellennamen, Spaltennamen und Schlüsseltypen, gelesen beim Ausführen der Migrationen."
+                    },
+                    {
+                      "term": "Gemeinsame Datenbank mit laravel-pbac",
+                      "text": "dieselben Tabellen, dieselben Migrationsnamen; abzustimmen ist nur der Morph-Typ."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "key": "scope",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Einen Gate-Hook gibt es nicht, denn Laravel for Go prüft Fähigkeiten über Policy-Funktionen: Eine Policy muss pbac.Ability oder pbac.AbilityOr aufrufen, um eine Antwort zu bekommen. Der Cache lebt nur für eine Arbeitseinheit und hat keinen gemeinsamen Store dahinter. Wird ein Modell mit Rollen gelöscht, bleiben seine Rollenzuweisungen stehen, weil kein Fremdschlüssel eine polymorphe Spalte erreicht; sie lassen sich beim Löschen mit pbac.SyncRoles entfernen oder regelmäßig aufräumen."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Wer von spatie/laravel-permission umsteigt, findet einen optionalen Konsolenbefehl für die Datenübernahme und einen eigenen Leitfaden zu den Unterschieden."
+                }
+              ]
+            },
+            {
+              "key": "install",
+              "blocks": [
+                {
+                  "type": "code",
+                  "language": "bash",
+                  "code": "go get github.com/kirchDev/laravel-go-pbac"
+                },
+                {
+                  "type": "code",
+                  "language": "go",
+                  "code": "// bootstrap/app.go\nPackages: []laravel.Package{pbac.New()},"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Die Migrationen laufen beim nächsten laravel migrate mit den eigenen. Tabellennamen, Spaltennamen und Schlüsseltypen gehören vorher in die Konfiguration, weil die Migrationen sie fest ins Schema schreiben."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "tagline": "Policy-based access control for Laravel for Go",
+          "description": "Roles, permissions, tenant scoping and decision traces for Laravel for Go, on the same schema as the PHP package laravel-pbac.",
+          "summary": [
+            {
+              "type": "paragraph",
+              "text": "Roles, permissions, tenant scoping and decision traces for Laravel for Go, on the same schema as the PHP package laravel-pbac."
+            }
+          ],
+          "sections": [
+            {
+              "key": "why",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Permission checks spread through a Go application just as they do in PHP: a role lookup in one handler, an organisation comparison in the next. Laravel for Go has no global gate to hook a central answer into, so the decision has to reach the policies themselves."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "This package gives them that answer. A policy asks PBAC and keeps its own rule for every ability PBAC does not manage yet, so the switch can happen one ability at a time. Since the migrations carry the same names, tables and columns as laravel-pbac, a PHP and a Go application can authorize against one database."
+                }
+              ]
+            },
+            {
+              "key": "quickstart",
+              "blocks": [
+                {
+                  "type": "code",
+                  "language": "go",
+                  "code": "editor, err := pbac.FindOrCreateRole(ctx, \"editor\")\nerr = editor.GivePermissionTo(ctx, \"posts.update\")\nerr = pbac.AssignRole(ctx, &user, editor)\n\npbac.Allows(ctx, &user, \"posts.update\")                       // true, for every post\npbac.Allows(ctx, &user, \"posts.update\", pbac.TargetOf(&post)) // true\npbac.Inspect(ctx, &user, \"posts.update\")                      // *Decision with a trace"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Any model can hold roles: the package reads its morph type and primary key, with no embedding or interface required."
+                }
+              ]
+            },
+            {
+              "key": "features",
+              "blocks": [
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "term": "Roles and permissions",
+                      "text": "grants apply to every model or to a single target model, with integer, UUID or ULID keys."
+                    },
+                    {
+                      "term": "Tenant scoping",
+                      "text": "the organisation travels in the context, so a scope ends with the context it lives in and never leaks into another request."
+                    },
+                    {
+                      "term": "Policy integration",
+                      "text": "pbac.Ability and pbac.AbilityOr return a ready auth.Ability; abilities without a permission row stay with your own rule."
+                    },
+                    {
+                      "term": "Per-request cache",
+                      "text": "repeated checks in one request, job or command are free, and every write through the package forgets them."
+                    },
+                    {
+                      "term": "Decision trace",
+                      "text": "every decision carries its reason and the steps behind it, redacted in production; structured logging through slog is opt-in."
+                    },
+                    {
+                      "term": "Configurable schema",
+                      "text": "table names, column names and key types, read when the migrations run."
+                    },
+                    {
+                      "term": "Shared database with laravel-pbac",
+                      "text": "same tables, same migration names; only the morph type needs aligning."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "key": "scope",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "There is no gate hook, because Laravel for Go checks abilities through policy functions: a policy has to call pbac.Ability or pbac.AbilityOr to get an answer. The cache lives for one unit of work only and has no shared store behind it. Deleting a model that holds roles leaves its role assignments behind, since no foreign key reaches a polymorphic column; remove them with pbac.SyncRoles on delete or prune them periodically."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "If you are coming from spatie/laravel-permission, an optional console command moves the data across, and a dedicated guide works through the differences."
+                }
+              ]
+            },
+            {
+              "key": "install",
+              "blocks": [
+                {
+                  "type": "code",
+                  "language": "bash",
+                  "code": "go get github.com/kirchDev/laravel-go-pbac"
+                },
+                {
+                  "type": "code",
+                  "language": "go",
+                  "code": "// bootstrap/app.go\nPackages: []laravel.Package{pbac.New()},"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "The migrations run with your own on the next laravel migrate. Table names, column names and key types belong in the config before that, because the migrations bake them into the schema."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
       "slug": "laravel-notification-delivery",
       "owner": "kirchDev",
       "kind": "oss",
@@ -2052,7 +2921,7 @@
       "technologies": ["php", "laravel", "pest"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-10-03",
+      "updatedAt": "2026-12-02",
       "archived": false,
       "repository": "https://github.com/kirchDev/laravel-notification-delivery",
       "links": [
@@ -2264,7 +3133,7 @@
       "technologies": ["php", "laravel"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-10-08",
+      "updatedAt": "2026-12-02",
       "archived": false,
       "repository": "https://github.com/kirchDev/laravel-pbac",
       "links": [
@@ -2477,6 +3346,762 @@
       }
     },
     {
+      "slug": "laravel-rust-device-sessions",
+      "owner": "kirchDev",
+      "kind": "oss",
+      "category": "laravel",
+      "technologies": ["rust", "laravel"],
+      "license": "MIT",
+      "stars": 0,
+      "updatedAt": "2026-12-02",
+      "archived": false,
+      "repository": "https://github.com/kirchDev/laravel-rust-device-sessions",
+      "links": [
+        {
+          "type": "docs",
+          "url": "https://docs.rs/laravel-rust-device-sessions"
+        }
+      ],
+      "i18n": {
+        "de": {
+          "tagline": "Gerätegebundene Login-Sessions für laravel-rust",
+          "description": "Ein Remember-Me-Token je Gerät statt eines einzigen pro Benutzer, mit Geräteliste, gezieltem Abmelden und Umbenennen. Das Schema teilt das Crate mit dem PHP-Paket laravel-device-sessions, sodass ein in einer Anwendung widerrufenes Gerät auch in der anderen widerrufen ist.",
+          "summary": [
+            {
+              "type": "paragraph",
+              "text": "Ein Remember-Me-Token je Gerät statt eines einzigen pro Benutzer, mit Geräteliste, gezieltem Abmelden und Umbenennen. Das Schema teilt das Crate mit dem PHP-Paket laravel-device-sessions, sodass ein in einer Anwendung widerrufenes Gerät auch in der anderen widerrufen ist."
+            }
+          ],
+          "sections": [
+            {
+              "key": "why",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Wie Laravel merkt sich laravel-rust genau ein Remember-Me-Token je Benutzer, in einer einzelnen Spalte. Daraus folgen zwei Ärgernisse: Wer sich auf dem Telefon abmeldet, fliegt auch am Rechner raus, und niemand kann sehen, welche Geräte überhaupt angemeldet sind. Nach einem verlorenen Laptop bleibt nur, das Passwort zu ändern und zu hoffen."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Dieses Crate bindet je Gerät ein eigenes Token an eine Gerätezeile und ein Cookie, ohne die eigenen Login-Handler anzufassen. Damit wird die Liste der angemeldeten Geräte darstellbar, einzelne lassen sich gezielt abmelden, und die üblichen Daten dazu, also System, Name und IP, werden datensparsam behandelt."
+                }
+              ]
+            },
+            {
+              "key": "quickstart",
+              "blocks": [
+                {
+                  "type": "code",
+                  "language": "rust",
+                  "code": "use laravel_device_sessions::{list_devices, rename_device, revoke_device, revoke_other_devices};\n\nlet devices = list_devices(&user).await?;                  // aktive Geräte, zuletzt gesehene zuerst\nrevoke_device(&user, &device_id).await?;                   // eines widerrufen, samt Tokens\nrevoke_other_devices(&user, current_id.as_deref()).await?; // nur das aktuelle Gerät behalten\nrename_device(&user, &device_id, \"Work Laptop\").await?;"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Jede Operation ist eine schlichte Funktion für die eigenen Handler; user.current_device_id() markiert das Gerät, von dem die Anfrage kommt."
+                }
+              ]
+            },
+            {
+              "key": "features",
+              "blocks": [
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "term": "Gerätegebundenes Remember-Me",
+                      "text": "je Gerät ein aktives Token, das bei jeder Anmeldung rotiert; eine Abmeldung betrifft nur dieses Gerät, und eine Passwortänderung über Auth::update_password widerruft alle anderen."
+                    },
+                    {
+                      "term": "Wo bin ich angemeldet",
+                      "text": "aktive Geräte auflisten samt System, sprechendem Namen, maskierter IP und letztem Zugriff; einzeln abmelden, alle anderen abmelden oder umbenennen."
+                    },
+                    {
+                      "term": "Datensparsam",
+                      "text": "IP-Adressen werden standardmäßig maskiert, IPv4 auf /24 und IPv6 auf /48."
+                    },
+                    {
+                      "term": "Unabhängig vom Login-Ablauf",
+                      "text": "funktioniert unter jedem Login-Handler; bind_device überbrückt einen Zwei-Faktor-Schritt, der den Benutzer kennt, bevor die Anmeldung abgeschlossen ist."
+                    },
+                    {
+                      "term": "Überall überschreibbar",
+                      "text": "Namensauswertung, System-Erkennung, Cookie-Verhalten, IP-Maskierung und Token-Hashing sind Verträge mit brauchbaren Voreinstellungen, und eine eigene Registrierung ersetzt sie."
+                    },
+                    {
+                      "term": "Fügt sich ins vorhandene Schema",
+                      "text": "Tabellennamen, die Benutzerspalte und Schlüsseltypen id, uuid oder ulid sind konfigurierbar, und der Provider prüft sie beim Start, sodass eine unbrauchbare Einstellung das Deployment stoppt statt der ersten Anfrage."
+                    },
+                    {
+                      "term": "Ereignisgesteuert",
+                      "text": "ein DeviceTouched-Ereignis bei jedem gedrosselten Schreiben des letzten Zugriffs erlaubt eigene Reaktionen, ohne dass das Paket Annahmen über das übrige Schema trifft."
+                    },
+                    {
+                      "term": "Gemeinsame Datenbank mit laravel-device-sessions",
+                      "text": "gleiche Tabellen, gleiche Migrationsnamen und dasselbe Token-Hashing, daher kann jede der beiden Anwendungen zuerst migrieren."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "key": "scope",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Widerrufen trennt die Remember-Me-Ebene, nicht die laufende Session: Der Browser kommt über sein Cookie nicht wieder herein, aber eine dort noch offene Session läuft weiter. Einen Browser sofort abzumelden ist Sache von laravel-rust selbst, über Auth::update_password. Routen oder ein UI liefert das Crate ebenso wenig mit; Auflisten, Widerrufen und Umbenennen sind Funktionen für die eigenen Handler, und der Prune-Befehl für widerrufene Geräte muss selbst eingeplant werden."
+                }
+              ]
+            },
+            {
+              "key": "install",
+              "blocks": [
+                {
+                  "type": "code",
+                  "language": "bash",
+                  "code": "cargo add laravel-rust-device-sessions"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Einen eigenen Datenbanktreiber bringt das Crate nicht mit; es nutzt den, den die Anwendung in laravel-rust aktiviert. Danach wird der Provider registriert und der User-Provider des Session-Guards in DeviceAwareUsers gehüllt:"
+                },
+                {
+                  "type": "code",
+                  "language": "rust",
+                  "code": "Application::configure()\n    .with_providers(|providers| {\n        providers.add(DeviceSessionsServiceProvider);\n    })\n    .with_auth(|auth, _| {\n        auth.session::<DeviceAwareUsers<model::Users<User>>>();\n    })\n    .run()"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Anschließend erfasst eine Middleware das Gerät auf den angemeldeten Routen:"
+                },
+                {
+                  "type": "code",
+                  "language": "rust",
+                  "code": "route\n    .middleware((Authenticate, TrackDevice::<User>::new()))\n    .group(|route| { /* … */ });"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Die Migrationen laufen beim nächsten migrate mit den eigenen. Tabellennamen, Benutzerspalte und Schlüsseltypen gehören vorher in die Konfiguration, weil die Migrationen sie fest ins Schema schreiben."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "tagline": "Device-bound login sessions for laravel-rust",
+          "description": "One remember-me token per device instead of a single one per user, with a device list, targeted revoke and rename. The crate shares its schema with the PHP package laravel-device-sessions, so a device revoked in one application is revoked in the other.",
+          "summary": [
+            {
+              "type": "paragraph",
+              "text": "One remember-me token per device instead of a single one per user, with a device list, targeted revoke and rename. The crate shares its schema with the PHP package laravel-device-sessions, so a device revoked in one application is revoked in the other."
+            }
+          ],
+          "sections": [
+            {
+              "key": "why",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Like Laravel, laravel-rust remembers exactly one remember-me token per user, in a single column. Two annoyances follow: signing out on your phone signs you out on your desktop too, and nobody can see which devices are signed in at all. After a lost laptop all you can do is change the password and hope."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "This crate binds a token per device to a device row and a cookie, without touching your login handlers. That lets you show the list of signed-in devices and revoke a single one, while the usual details, OS, name and IP, are stored with restraint."
+                }
+              ]
+            },
+            {
+              "key": "quickstart",
+              "blocks": [
+                {
+                  "type": "code",
+                  "language": "rust",
+                  "code": "use laravel_device_sessions::{list_devices, rename_device, revoke_device, revoke_other_devices};\n\nlet devices = list_devices(&user).await?;                  // active devices, most recently seen first\nrevoke_device(&user, &device_id).await?;                   // revoke one, tokens included\nrevoke_other_devices(&user, current_id.as_deref()).await?; // keep only the current device\nrename_device(&user, &device_id, \"Work Laptop\").await?;"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Every operation is a plain function you call from your own handlers; user.current_device_id() flags the device the request came from."
+                }
+              ]
+            },
+            {
+              "key": "features",
+              "blocks": [
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "term": "Device-bound remember-me",
+                      "text": "one live token per device, rotated on every login; a logout signs out only that device, and a password change through Auth::update_password revokes all the others."
+                    },
+                    {
+                      "term": "Where am I signed in",
+                      "text": "list active devices with OS, a friendly name, a masked IP and last-seen; revoke one, revoke all others, or rename."
+                    },
+                    {
+                      "term": "Privacy-respecting",
+                      "text": "IP masking is on by default, IPv4 to /24 and IPv6 to /48."
+                    },
+                    {
+                      "term": "Login-flow agnostic",
+                      "text": "works under any login handler; bind_device bridges a two-factor step that knows the user before the login completes."
+                    },
+                    {
+                      "term": "Overridable everywhere",
+                      "text": "name parsing, OS detection, cookie policy, IP masking and token hashing are contracts with sensible defaults, and registering your own replaces them."
+                    },
+                    {
+                      "term": "Fits the schema you have",
+                      "text": "table names, the user column and key types id, uuid or ulid are configurable, and the provider checks them at boot, so an unusable setting stops the deploy instead of the first request."
+                    },
+                    {
+                      "term": "Event-driven",
+                      "text": "a DeviceTouched event fires on every throttled last-seen write, so you can react without the package assuming anything about the rest of your schema."
+                    },
+                    {
+                      "term": "Shared database with laravel-device-sessions",
+                      "text": "same tables, same migration names and the same token hashing, so either application can migrate first."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "key": "scope",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Revoking cuts the remember-me layer, not a live session: the browser cannot come back through its cookie, but a session still open there keeps running. Signing a browser out right away is laravel-rust's own job through Auth::update_password. Nor does the crate ship routes or a UI; listing, revoking and renaming are functions for your own handlers, and the prune command for revoked devices ships unscheduled."
+                }
+              ]
+            },
+            {
+              "key": "install",
+              "blocks": [
+                {
+                  "type": "code",
+                  "language": "bash",
+                  "code": "cargo add laravel-rust-device-sessions"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "The crate brings no database driver of its own and uses whichever one the application enables on laravel-rust. Register the provider and wrap the session guard's user provider in DeviceAwareUsers:"
+                },
+                {
+                  "type": "code",
+                  "language": "rust",
+                  "code": "Application::configure()\n    .with_providers(|providers| {\n        providers.add(DeviceSessionsServiceProvider);\n    })\n    .with_auth(|auth, _| {\n        auth.session::<DeviceAwareUsers<model::Users<User>>>();\n    })\n    .run()"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Then track the device on your authenticated routes:"
+                },
+                {
+                  "type": "code",
+                  "language": "rust",
+                  "code": "route\n    .middleware((Authenticate, TrackDevice::<User>::new()))\n    .group(|route| { /* … */ });"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "The migrations run with your own on the next migrate. Table names, the user column and key types belong in the config before that, because the migrations bake them into the schema."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "laravel-rust-notification-delivery",
+      "owner": "kirchDev",
+      "kind": "oss",
+      "category": "laravel",
+      "technologies": ["rust", "laravel"],
+      "license": "MIT",
+      "stars": 0,
+      "updatedAt": "2026-12-02",
+      "archived": false,
+      "repository": "https://github.com/kirchDev/laravel-rust-notification-delivery",
+      "links": [
+        {
+          "type": "docs",
+          "url": "https://docs.rs/laravel-rust-notification-delivery"
+        }
+      ],
+      "i18n": {
+        "de": {
+          "tagline": "Zustellregeln und Inbox für laravel-rust-Benachrichtigungen",
+          "description": "Ergänzt die Benachrichtigungen von laravel-rust um eine gespeicherte Inbox, Lesezustand und Zustellpräferenzen je Empfänger. Eine Kette von Regeln entscheidet über die Zustellung, bevor eine Benachrichtigung ihre Kanäle wählt; das Schema teilt das Crate mit dem PHP-Paket laravel-notification-delivery.",
+          "summary": [
+            {
+              "type": "paragraph",
+              "text": "Ergänzt die Benachrichtigungen von laravel-rust um eine gespeicherte Inbox, Lesezustand und Zustellpräferenzen je Empfänger. Eine Kette von Regeln entscheidet über die Zustellung, bevor eine Benachrichtigung ihre Kanäle wählt; das Schema teilt das Crate mit dem PHP-Paket laravel-notification-delivery."
+            }
+          ],
+          "sections": [
+            {
+              "key": "why",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Sobald eine Anwendung eine Benachrichtigungsglocke braucht, baut sie diese Schicht selbst, meist zweimal und nie ganz gleich. laravel-rust bringt Benachrichtigungen und Kanäle mit, aber keine Speicherung, keinen Lesezustand und keine Präferenzen."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Dieses Crate liefert diese Schicht und nichts weiter. Jede Benachrichtigung bleibt eine #[notification] von laravel-rust und jeder Kanal ein Kanal von laravel-rust; nur die Entscheidung über Inbox, Live-Hinweis, E-Mail und spätere Zustellung wechselt den Besitzer. Weil die Tabellen denen des PHP-Pakets entsprechen, können eine Rust- und eine Laravel-Anwendung mit derselben Datenbank arbeiten."
+                }
+              ]
+            },
+            {
+              "key": "quickstart",
+              "blocks": [
+                {
+                  "type": "code",
+                  "language": "rust",
+                  "code": "laravel_notification_delivery::to(&user).send(MemberInvited { organisation }).await?;\n\nuser.unread_notification_count().await?; // 1, aus einem Speicher, den laravel-rust nie geführt hat"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Die Benachrichtigung wird gespeichert, die Glocke aktualisiert sich, der Toast erscheint, wenn der Empfänger ihn möchte, und die E-Mail geht raus, sofern er nichts anderes eingestellt hat. Entschieden wird all das, bevor die Benachrichtigung ihre Kanäle wählt."
+                }
+              ]
+            },
+            {
+              "key": "features",
+              "blocks": [
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "term": "Persistente Inbox",
+                      "text": "gespeicherte Benachrichtigungen mit Gelesen-Status, geführt unter einem stabilen Typ-Schlüssel statt eines Struct-Namens, damit alte Zeilen ein Refactoring überstehen."
+                    },
+                    {
+                      "term": "Präferenzen auf drei Ebenen",
+                      "text": "ein Typ, seine Gruppe oder die Vorgabe des Typs bestimmen die Kanäle; gespeichert wird nur Abweichendes, daher brauchen neue Typen kein Backfill."
+                    },
+                    {
+                      "term": "Regeln vor der Kanalwahl",
+                      "text": "Verfügbarkeit, gesperrte Kanäle, Empfängerwahl und eine eigene Unterdrückungsregel entscheiden in fester Reihenfolge; eine optionale mitgelieferte Regel hält E-Mails zurück, solange der Empfänger ein kürzlich aktives Gerät hat."
+                    },
+                    {
+                      "term": "Erweiterbare Kanäle",
+                      "text": "Kanäle sind ein Trait, kein Enum; Inbox, Live und E-Mail sind enthalten, Push, SMS und alles Weitere lassen sich selbst ergänzen."
+                    },
+                    {
+                      "term": "Aufschiebbare Zustellung",
+                      "text": "ein zurückgehaltener Kanal wird zu einem Job in der Queue, der nur sendet, wenn die Nachricht dann noch ungelesen ist."
+                    },
+                    {
+                      "term": "Ein Broadcast, zwei Aufgaben",
+                      "text": "dasselbe Ereignis trägt den Datenabgleich und die Unterbrechung, sodass die Glocke aktuell bleibt, auch wenn der Toast abgeschaltet ist."
+                    },
+                    {
+                      "term": "Konfigurierbares Schema",
+                      "text": "Tabellennamen, die Morph-Schlüsselspalte und Schlüsseltypen als Integer, UUID oder ULID; der Provider prüft Namen und doppelte Typ-Schlüssel beim Start."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "key": "scope",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Das Crate liefert weder eine fertige Oberfläche noch Routen. Auflisten, als gelesen Markieren und Präferenzen sind Funktionen für die eigenen Handler, und die Form der Antwort bleibt in eigener Hand."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Gelöscht wird standardmäßig nichts: Der Prune-Befehl kennt getrennte Fristen für gelesene und ungelesene Benachrichtigungen, beide sind leer, und einplanen muss man ihn selbst."
+                }
+              ]
+            },
+            {
+              "key": "install",
+              "blocks": [
+                {
+                  "type": "code",
+                  "language": "bash",
+                  "code": "cargo add laravel-rust-notification-delivery"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Einen eigenen Datenbanktreiber bringt das Crate nicht mit; es nutzt den, den die Anwendung in laravel-rust aktiviert. Danach wird der Provider registriert, zusammen mit den eigenen Benachrichtigungstypen und jedem Paar, das später zugestellt werden darf:"
+                },
+                {
+                  "type": "code",
+                  "language": "rust",
+                  "code": "Application::configure()\n    .with_providers(|providers| {\n        providers.add(NotificationDeliveryServiceProvider);\n    })\n    .with_config(|config, _| {\n        let delivery = config.section_mut::<NotificationDeliveryConfig>();\n        delivery.types.extend(OrganisationNotification::ALL);\n        delivery.deferrable.add::<MemberInvited, User>();\n    })\n    .run()"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Die Migrationen laufen beim nächsten migrate mit den eigenen. Tabellennamen, Morph-Schlüsselspalte und Schlüsseltypen gehören vorher in die Konfiguration, weil die Migrationen sie fest ins Schema schreiben; der Morph-Schlüsseltyp muss zu den benachrichtigten Modellen passen."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "tagline": "Delivery rules and an inbox for laravel-rust notifications",
+          "description": "Adds a stored inbox, read state and recipient-specific delivery preferences to laravel-rust notifications. A chain of gates decides delivery before a notification picks its channels, and the crate shares its schema with the PHP package laravel-notification-delivery.",
+          "summary": [
+            {
+              "type": "paragraph",
+              "text": "Adds a stored inbox, read state and recipient-specific delivery preferences to laravel-rust notifications. A chain of gates decides delivery before a notification picks its channels, and the crate shares its schema with the PHP package laravel-notification-delivery."
+            }
+          ],
+          "sections": [
+            {
+              "key": "why",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Every application that needs a notification bell grows this layer itself, usually twice and never quite the same way. laravel-rust brings notifications and channels, but no store, no read state and no preferences."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "This crate is that layer and nothing else. Every notification stays a laravel-rust #[notification] and every channel a laravel-rust channel; only the decision over inbox, live notice, mail and deferred delivery changes hands. Because the tables match the PHP package, a Rust and a Laravel application can work against one database."
+                }
+              ]
+            },
+            {
+              "key": "quickstart",
+              "blocks": [
+                {
+                  "type": "code",
+                  "language": "rust",
+                  "code": "laravel_notification_delivery::to(&user).send(MemberInvited { organisation }).await?;\n\nuser.unread_notification_count().await?; // 1, from a store laravel-rust never kept"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "The notification is stored, the bell updates, the toast fires if the recipient wants it, and the mail goes out unless they said otherwise. All of it is decided before the notification picks its channels."
+                }
+              ]
+            },
+            {
+              "key": "features",
+              "blocks": [
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "term": "Persistent inbox",
+                      "text": "stored notifications with read state, keyed by a stable type string rather than a struct name, so historical rows survive a refactor."
+                    },
+                    {
+                      "term": "Preferences at three levels",
+                      "text": "a type, its group or the type's own default determines the channels; storage is sparse, so a new type needs no backfill."
+                    },
+                    {
+                      "term": "Gates before channel selection",
+                      "text": "availability, locked channels, the recipient's choice and your own suppression policy decide in a fixed order; an optional bundled policy holds mail back while the recipient has a recently seen device."
+                    },
+                    {
+                      "term": "Extensible channels",
+                      "text": "channels are a trait, not an enum; inbox, live and mail are included, push, SMS and the rest are yours to add."
+                    },
+                    {
+                      "term": "Deferred delivery",
+                      "text": "a held-back channel becomes a queued job that delivers only if the notification is still unread."
+                    },
+                    {
+                      "term": "One broadcast, two jobs",
+                      "text": "the same event carries the data sync and the interruption, so switching the toast off never leaves the bell stale."
+                    },
+                    {
+                      "term": "Configurable schema",
+                      "text": "table names, the morph key column and key types as integer, UUID or ULID; the provider checks names and duplicate type keys at boot."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "key": "scope",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "The crate ships neither a ready-made interface nor routes. Listing, marking as read and preferences are functions you call from your own handlers, and the response shape stays yours."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Nothing is deleted by default: the prune command knows separate windows for read and unread notifications, both unset, and it ships unscheduled."
+                }
+              ]
+            },
+            {
+              "key": "install",
+              "blocks": [
+                {
+                  "type": "code",
+                  "language": "bash",
+                  "code": "cargo add laravel-rust-notification-delivery"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "The crate brings no database driver of its own and uses whichever one the application enables on laravel-rust. Register the provider together with your notification types and every pair that may be delivered later:"
+                },
+                {
+                  "type": "code",
+                  "language": "rust",
+                  "code": "Application::configure()\n    .with_providers(|providers| {\n        providers.add(NotificationDeliveryServiceProvider);\n    })\n    .with_config(|config, _| {\n        let delivery = config.section_mut::<NotificationDeliveryConfig>();\n        delivery.types.extend(OrganisationNotification::ALL);\n        delivery.deferrable.add::<MemberInvited, User>();\n    })\n    .run()"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "The migrations run with your own on the next migrate. Table names, the morph key column and key types belong in the config before that, because the migrations bake them into the schema; the morph key type has to match the models you notify."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "laravel-rust-pbac",
+      "owner": "kirchDev",
+      "kind": "oss",
+      "category": "laravel",
+      "technologies": ["rust", "laravel"],
+      "license": "MIT",
+      "stars": 0,
+      "updatedAt": "2026-12-02",
+      "archived": false,
+      "repository": "https://github.com/kirchDev/laravel-rust-pbac",
+      "links": [
+        {
+          "type": "docs",
+          "url": "https://docs.rs/laravel-rust-pbac"
+        }
+      ],
+      "i18n": {
+        "de": {
+          "tagline": "Policy-basierte Zugriffssteuerung für laravel-rust",
+          "description": "Rollen und Berechtigungen für laravel-rust-Anwendungen, mit Mandantentrennung, einem Cache je Anfrage und einem Entscheidungsweg hinter jeder Prüfung. Das Schema teilt das Crate mit dem PHP-Paket laravel-pbac, sodass eine Rust- und eine PHP-Anwendung gegen dieselbe Datenbank autorisieren können.",
+          "summary": [
+            {
+              "type": "paragraph",
+              "text": "Rollen und Berechtigungen für laravel-rust-Anwendungen, mit Mandantentrennung, einem Cache je Anfrage und einem Entscheidungsweg hinter jeder Prüfung. Das Schema teilt das Crate mit dem PHP-Paket laravel-pbac, sodass eine Rust- und eine PHP-Anwendung gegen dieselbe Datenbank autorisieren können."
+            }
+          ],
+          "sections": [
+            {
+              "key": "why",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Sobald eine Anwendung mehr als eine Rolle kennt, wachsen die Berechtigungsprüfungen in den Code hinein: hier eine Abfrage auf die Rolle, dort ein Vergleich auf die Organisation, dazu die eine oder andere Sonderregel. Wer später beantworten soll, warum ein Benutzer etwas darf, muss die halbe Anwendung lesen."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Dieses Crate bündelt die Entscheidung in einem Service. laravel-rust hat kein globales Gate, also fragt eine Policy über Pbac::access nach und behält ihre eigene Regel für jede Fähigkeit, die keine Berechtigungszeile nennt. Vorhandene Policies entscheiden weiter, bis eine Berechtigung übernimmt."
+                }
+              ]
+            },
+            {
+              "key": "quickstart",
+              "blocks": [
+                {
+                  "type": "code",
+                  "language": "rust",
+                  "code": "use laravel_pbac::{HasRoles, Pbac, Role, Target};\n\nlet editor = Role::find_or_create(\"editor\", None).await?;\neditor.give_permission_to(\"posts.update\", None).await?;\nuser.assign_role(&editor).await?;\n\nlet pbac = laravel::resolve::<Pbac>().await?;\npbac.allows(&user, \"posts.update\", None).await?;                    // true\npbac.allows(&user, \"posts.update\", Some(Target::of(&post))).await?; // true: die Freigabe gilt für jeden Beitrag\npbac.inspect(&user, \"posts.update\", None).await?;                   // Some(Decision) samt Entscheidungsweg"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Jedes #[model] trägt Rollen über das Trait HasRoles, ohne Derive und ohne Attribut. Eine Freigabe kann statt aller Modelle auch ein einzelnes betreffen."
+                }
+              ]
+            },
+            {
+              "key": "features",
+              "blocks": [
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "term": "Mandantentrennung",
+                      "text": "organisationsgebundene Rollen gelten innerhalb von with_organisation zusätzlich zu den globalen; der Geltungsbereich hängt am Task, endet mit dem umschlossenen Future und läuft nie in eine andere Anfrage über."
+                    },
+                    {
+                      "term": "Policy-Anbindung",
+                      "text": "Pbac::access liefert ein Access von laravel-rust, das eine #[policy]-Methode direkt zurückgeben kann."
+                    },
+                    {
+                      "term": "Entscheidungs-Cache je Anfrage",
+                      "text": "wiederholte Prüfungen innerhalb einer Anfrage kosten nichts; jeder Schreibvorgang über das Crate verwirft den Cache, und Queue-Jobs oder Befehle können ihn ebenfalls nutzen."
+                    },
+                    {
+                      "term": "Nachvollziehbare Entscheidungen",
+                      "text": "jede Entscheidung trägt einen Grund-Code und die Schritte dorthin, in Produktion geschwärzt, auf Wunsch strukturiert protokolliert, nur Ablehnungen oder alle."
+                    },
+                    {
+                      "term": "Befehle für den Start",
+                      "text": "pbac:role:assign und pbac:role:revoke vergeben und entziehen Rollen auf der Kommandozeile, sodass der erste Administrator eine Datenoperation ist und keine Migration; sind Organisationen aktiviert, wird der Geltungsbereich immer angegeben, nie erraten."
+                    },
+                    {
+                      "term": "Konfigurierbares Schema",
+                      "text": "Tabellennamen, Spaltennamen und Schlüsseltypen als Integer, UUID oder ULID; der Provider prüft die Namen beim Start, sodass ein unbrauchbarer das Deployment stoppt statt der ersten Anfrage."
+                    },
+                    {
+                      "term": "Gemeinsame Datenbank mit laravel-pbac",
+                      "text": "gleiche Tabellen, gleiche Migrationsnamen, daher kann jede der beiden Anwendungen zuerst migrieren; abzustimmen ist nur der Morph-Typ der Benutzer."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "key": "scope",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Das Crate gibt sich nicht als Gate aus. Policies fragen es ausdrücklich, und eine Fähigkeit ohne Berechtigungszeile bleibt unentschieden, damit die eigenen Regeln weiter greifen; wer manage_existing_permissions_only abschaltet, verweigert solche Fähigkeiten stattdessen. Die Suche einer Rolle nach Namen überschreitet nie den Geltungsbereich: Sind Organisationen aktiviert, schlägt sie außerhalb von with_organisation fehl, statt still eine gleichnamige globale Rolle zu greifen."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Wird ein Benutzer gelöscht, verschwinden seine Rollenzuweisungen nicht automatisch, weil die polymorphe Seite keinen Fremdschlüssel hat, über den gelöscht werden könnte. Sie gehören beim Löschen mit entfernt oder regelmäßig aufgeräumt."
+                }
+              ]
+            },
+            {
+              "key": "install",
+              "blocks": [
+                {
+                  "type": "code",
+                  "language": "bash",
+                  "code": "cargo add laravel-rust-pbac"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Einen eigenen Datenbanktreiber bringt das Crate nicht mit; es nutzt den, den die Anwendung in laravel-rust aktiviert. Danach wird der Provider registriert, der Konfiguration, Migrationen, beide Befehle, den Cache je Anfrage und den Pbac-Service mitbringt:"
+                },
+                {
+                  "type": "code",
+                  "language": "rust",
+                  "code": "use laravel::prelude::*;\n\nfn main() -> ExitCode {\n    Application::configure()\n        .with_providers(|providers| {\n            providers.add(laravel_pbac::PbacServiceProvider);\n        })\n        .run()\n}"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Die Migrationen laufen beim nächsten migrate mit den eigenen. Tabellennamen, Spaltennamen und Schlüsseltypen gehören vorher in die Konfiguration, weil die Migrationen sie fest ins Schema schreiben."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "tagline": "Policy-based access control for laravel-rust",
+          "description": "Roles and permissions for laravel-rust applications, with organisation scoping, a per-request cache and a trace behind every decision. The crate shares its schema with the PHP package laravel-pbac, so a Rust and a PHP application can authorize against one database.",
+          "summary": [
+            {
+              "type": "paragraph",
+              "text": "Roles and permissions for laravel-rust applications, with organisation scoping, a per-request cache and a trace behind every decision. The crate shares its schema with the PHP package laravel-pbac, so a Rust and a PHP application can authorize against one database."
+            }
+          ],
+          "sections": [
+            {
+              "key": "why",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "As soon as an application knows more than one role, permission checks creep into the code: a role lookup here, an organisation comparison there, and the odd special case on top. Anyone later asked why a user is allowed to do something has to read half the application."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "This crate consolidates the decision in one service. laravel-rust has no global gate, so a policy asks it through Pbac::access and keeps its own rule for every ability no permission row names. Existing policies keep deciding until a permission takes over."
+                }
+              ]
+            },
+            {
+              "key": "quickstart",
+              "blocks": [
+                {
+                  "type": "code",
+                  "language": "rust",
+                  "code": "use laravel_pbac::{HasRoles, Pbac, Role, Target};\n\nlet editor = Role::find_or_create(\"editor\", None).await?;\neditor.give_permission_to(\"posts.update\", None).await?;\nuser.assign_role(&editor).await?;\n\nlet pbac = laravel::resolve::<Pbac>().await?;\npbac.allows(&user, \"posts.update\", None).await?;                    // true\npbac.allows(&user, \"posts.update\", Some(Target::of(&post))).await?; // true: the grant covers every post\npbac.inspect(&user, \"posts.update\", None).await?;                   // Some(Decision) with its trace"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Every #[model] holds roles through the HasRoles trait, without a derive or an attribute. A grant can also target a single model instead of all of them."
+                }
+              ]
+            },
+            {
+              "key": "features",
+              "blocks": [
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "term": "Tenant scoping",
+                      "text": "organisation-bound roles apply on top of the global ones inside with_organisation; the scope is task-local, so it ends with the future it wraps and never leaks into another request."
+                    },
+                    {
+                      "term": "Policy integration",
+                      "text": "Pbac::access returns a laravel-rust Access, ready to hand back from a #[policy] method."
+                    },
+                    {
+                      "term": "Per-request decision cache",
+                      "text": "repeated checks within one request are free; every write through the crate forgets the cache, and queued jobs or commands can opt in too."
+                    },
+                    {
+                      "term": "Traceable decisions",
+                      "text": "every decision carries a reason code and the steps that led to it, redacted in production, with optional structured logging of denials or of every decision."
+                    },
+                    {
+                      "term": "Bootstrap commands",
+                      "text": "pbac:role:assign and pbac:role:revoke assign and withdraw roles from the command line, so the first administrator is a data operation rather than a migration; while organisations are enabled, the scope is always stated, never inferred."
+                    },
+                    {
+                      "term": "Configurable schema",
+                      "text": "table names, column names and key types as integer, UUID or ULID; the provider checks the names at boot, so an unusable one stops the deploy instead of the first request."
+                    },
+                    {
+                      "term": "Shared database with laravel-pbac",
+                      "text": "same tables, same migration names, so either application can migrate first; only the morph type for users needs aligning."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "key": "scope",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "The crate does not pretend to be a gate. Policies ask it explicitly, and an ability without a permission row stays undecided so your own rules still apply; switching off manage_existing_permissions_only denies those instead. Looking up a role by name never crosses scopes: while organisations are enabled, a lookup outside with_organisation fails rather than silently picking a global role of the same name."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Deleting a user does not remove its role assignments automatically, because the polymorphic side has no foreign key to cascade from. Remove them on delete, or prune them periodically."
+                }
+              ]
+            },
+            {
+              "key": "install",
+              "blocks": [
+                {
+                  "type": "code",
+                  "language": "bash",
+                  "code": "cargo add laravel-rust-pbac"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "The crate brings no database driver of its own and uses whichever one the application enables on laravel-rust. Register the provider; it brings the config, the migrations, both commands, the per-request cache and the Pbac service:"
+                },
+                {
+                  "type": "code",
+                  "language": "rust",
+                  "code": "use laravel::prelude::*;\n\nfn main() -> ExitCode {\n    Application::configure()\n        .with_providers(|providers| {\n            providers.add(laravel_pbac::PbacServiceProvider);\n        })\n        .run()\n}"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "The migrations run with your own on the next migrate. Table names, column names and key types belong in the config before that, because the migrations bake them into the schema."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
       "slug": "linear-github-sync",
       "owner": "kirchDev",
       "kind": "own",
@@ -2615,7 +4240,7 @@
       "technologies": ["typescript", "vue", "laravel", "pnpm"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-10-04",
+      "updatedAt": "2026-12-02",
       "archived": false,
       "repository": "https://github.com/kirchDev/pinia-colada-plugin-laravel-echo",
       "links": [
@@ -2956,7 +4581,7 @@
       "technologies": ["javascript", "node", "pnpm", "oxc", "github-actions"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-10-12",
+      "updatedAt": "2026-12-02",
       "archived": false,
       "repository": "https://github.com/TitusKirch/scaffold",
       "links": [],
@@ -3150,8 +4775,8 @@
       "category": "ai",
       "technologies": ["typescript", "node", "pnpm", "claude-code", "opencode"],
       "license": "MIT",
-      "stars": 2,
-      "updatedAt": "2026-10-12",
+      "stars": 3,
+      "updatedAt": "2026-12-02",
       "archived": false,
       "repository": "https://github.com/TitusKirch/skills",
       "links": [
@@ -3384,8 +5009,8 @@
       "category": "iac",
       "technologies": ["go", "terraform", "opentofu", "discord"],
       "license": "MIT",
-      "stars": 2,
-      "updatedAt": "2026-10-11",
+      "stars": 3,
+      "updatedAt": "2026-12-02",
       "archived": false,
       "repository": "https://github.com/kirchDev/terraform-provider-discord",
       "links": [
@@ -3543,7 +5168,7 @@
       "technologies": ["go", "terraform", "opentofu"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-10-12",
+      "updatedAt": "2026-12-02",
       "archived": false,
       "repository": "https://github.com/kirchDev/terraform-provider-hetznerrobot",
       "links": [
@@ -3731,7 +5356,7 @@
       "technologies": ["go", "terraform", "opentofu", "laravel-forge"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-10-11",
+      "updatedAt": "2026-12-02",
       "archived": false,
       "repository": "https://github.com/kirchDev/terraform-provider-laravelforge",
       "links": [
@@ -3889,7 +5514,7 @@
       "technologies": ["go", "terraform", "opentofu", "linear"],
       "license": "MIT",
       "stars": 2,
-      "updatedAt": "2026-10-11",
+      "updatedAt": "2026-12-02",
       "archived": false,
       "repository": "https://github.com/kirchDev/terraform-provider-linear",
       "links": [
@@ -4085,7 +5710,7 @@
       "technologies": ["go", "terraform", "opentofu"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-10-11",
+      "updatedAt": "2026-12-02",
       "archived": false,
       "repository": "https://github.com/kirchDev/terraform-provider-tcpshield",
       "links": [
@@ -4273,7 +5898,7 @@
       "technologies": ["typescript", "vite", "node", "vitest", "pnpm"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-10-03",
+      "updatedAt": "2026-12-02",
       "archived": false,
       "repository": "https://github.com/kirchDev/vite-plugin-iconify-bundle",
       "links": [
@@ -4495,7 +6120,7 @@
       "technologies": ["github-actions", "github", "typescript", "node"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-10-12",
+      "updatedAt": "2026-12-02",
       "archived": false,
       "repository": "https://github.com/kirchDev/workflows",
       "links": [],
