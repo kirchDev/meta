@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03",
+  "generatedAt": "2026-12-04",
   "locales": ["de", "en"],
   "projects": [
     {
@@ -11,7 +11,7 @@
       "maturity": "wip",
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-02",
+      "updatedAt": "2026-12-03",
       "archived": false,
       "repository": "https://github.com/TitusKirch/amber",
       "links": [],
@@ -563,7 +563,7 @@
       ],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-03",
+      "updatedAt": "2026-12-04",
       "archived": false,
       "repository": "https://github.com/kirchDev/duxt",
       "links": [
@@ -922,7 +922,7 @@
       "technologies": ["typescript", "bun", "opentui"],
       "license": "MIT",
       "stars": 1,
-      "updatedAt": "2026-12-02",
+      "updatedAt": "2026-12-03",
       "archived": false,
       "repository": "https://github.com/TitusKirch/envprism",
       "links": [
@@ -1142,7 +1142,7 @@
       "technologies": ["typescript", "node", "github", "gitlab", "git"],
       "license": "MIT",
       "stars": 1,
-      "updatedAt": "2026-12-03",
+      "updatedAt": "2026-12-04",
       "archived": false,
       "repository": "https://github.com/TitusKirch/forgemap",
       "links": [
@@ -1788,7 +1788,7 @@
       "technologies": ["typescript", "vue", "vite", "vitest", "node", "pnpm"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-02",
+      "updatedAt": "2026-12-03",
       "archived": false,
       "repository": "https://github.com/TitusKirch/hike-recap",
       "links": [],
@@ -4581,7 +4581,7 @@
       "technologies": ["javascript", "node", "pnpm", "oxc", "github-actions"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-03",
+      "updatedAt": "2026-12-04",
       "archived": false,
       "repository": "https://github.com/TitusKirch/scaffold",
       "links": [],
@@ -4776,7 +4776,7 @@
       "technologies": ["typescript", "node", "pnpm", "claude-code", "opencode"],
       "license": "MIT",
       "stars": 3,
-      "updatedAt": "2026-12-03",
+      "updatedAt": "2026-12-04",
       "archived": false,
       "repository": "https://github.com/TitusKirch/skills",
       "links": [
