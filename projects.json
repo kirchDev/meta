@@ -1995,7 +1995,7 @@
       "technologies": ["php", "laravel"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-12",
+      "updatedAt": "2026-12-13",
       "archived": false,
       "repository": "https://github.com/kirchDev/laravel-device-sessions",
       "links": [
@@ -2921,7 +2921,7 @@
       "technologies": ["php", "laravel", "pest"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-12",
+      "updatedAt": "2026-12-13",
       "archived": false,
       "repository": "https://github.com/kirchDev/laravel-notification-delivery",
       "links": [
@@ -4240,7 +4240,7 @@
       "technologies": ["typescript", "vue", "laravel", "pnpm"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-09",
+      "updatedAt": "2026-12-13",
       "archived": false,
       "repository": "https://github.com/kirchDev/pinia-colada-plugin-laravel-echo",
       "links": [
@@ -5168,7 +5168,7 @@
       "technologies": ["go", "terraform", "opentofu"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-09",
+      "updatedAt": "2026-12-13",
       "archived": false,
       "repository": "https://github.com/kirchDev/terraform-provider-hetznerrobot",
       "links": [
