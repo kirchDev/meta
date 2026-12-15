@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14",
+  "generatedAt": "2026-12-15",
   "locales": ["de", "en"],
   "projects": [
     {
@@ -11,7 +11,7 @@
       "maturity": "wip",
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-12",
+      "updatedAt": "2026-12-15",
       "archived": false,
       "repository": "https://github.com/TitusKirch/amber",
       "links": [],
@@ -563,7 +563,7 @@
       ],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-14",
+      "updatedAt": "2026-12-15",
       "archived": false,
       "repository": "https://github.com/kirchDev/duxt",
       "links": [
@@ -767,7 +767,7 @@
       "technologies": ["typescript", "nuxt", "vue", "pnpm"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-10",
+      "updatedAt": "2026-12-14",
       "archived": false,
       "repository": "https://github.com/kirchDev/duxt-starter",
       "links": [],
@@ -1142,7 +1142,7 @@
       "technologies": ["typescript", "node", "github", "gitlab", "git"],
       "license": "MIT",
       "stars": 1,
-      "updatedAt": "2026-12-14",
+      "updatedAt": "2026-12-15",
       "archived": false,
       "repository": "https://github.com/TitusKirch/forgemap",
       "links": [
@@ -1788,7 +1788,7 @@
       "technologies": ["typescript", "vue", "vite", "vitest", "node", "pnpm"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-09",
+      "updatedAt": "2026-12-15",
       "archived": false,
       "repository": "https://github.com/TitusKirch/hike-recap",
       "links": [],
@@ -3863,7 +3863,7 @@
       "technologies": ["rust", "laravel"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-11",
+      "updatedAt": "2026-12-15",
       "archived": false,
       "repository": "https://github.com/kirchDev/laravel-rust-pbac",
       "links": [
@@ -4776,7 +4776,7 @@
       "technologies": ["typescript", "node", "pnpm", "claude-code", "opencode"],
       "license": "MIT",
       "stars": 3,
-      "updatedAt": "2026-12-14",
+      "updatedAt": "2026-12-15",
       "archived": false,
       "repository": "https://github.com/TitusKirch/skills",
       "links": [
@@ -5010,7 +5010,7 @@
       "technologies": ["go", "terraform", "opentofu", "discord"],
       "license": "MIT",
       "stars": 3,
-      "updatedAt": "2026-12-09",
+      "updatedAt": "2026-12-15",
       "archived": false,
       "repository": "https://github.com/kirchDev/terraform-provider-discord",
       "links": [
