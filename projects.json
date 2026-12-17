@@ -1576,7 +1576,7 @@
       ],
       "license": "MIT",
       "stars": 2,
-      "updatedAt": "2026-12-10",
+      "updatedAt": "2026-12-17",
       "archived": false,
       "repository": "https://github.com/TitusKirch/glimpse",
       "version": "v0.16.3",
@@ -2207,7 +2207,7 @@
       "technologies": ["go", "laravel"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-10",
+      "updatedAt": "2026-12-17",
       "archived": false,
       "repository": "https://github.com/kirchDev/laravel-go-device-sessions",
       "links": [
@@ -2445,7 +2445,7 @@
       "technologies": ["go", "laravel"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-10",
+      "updatedAt": "2026-12-17",
       "archived": false,
       "repository": "https://github.com/kirchDev/laravel-go-notification-delivery",
       "links": [
@@ -2683,7 +2683,7 @@
       "technologies": ["go", "laravel"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-11",
+      "updatedAt": "2026-12-17",
       "archived": false,
       "repository": "https://github.com/kirchDev/laravel-go-pbac",
       "links": [
@@ -3617,7 +3617,7 @@
       "technologies": ["rust", "laravel"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-10",
+      "updatedAt": "2026-12-17",
       "archived": false,
       "repository": "https://github.com/kirchDev/laravel-rust-notification-delivery",
       "links": [
@@ -3863,7 +3863,7 @@
       "technologies": ["rust", "laravel"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "archived": false,
       "repository": "https://github.com/kirchDev/laravel-rust-pbac",
       "links": [
