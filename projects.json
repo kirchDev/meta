@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16",
+  "generatedAt": "2026-12-17",
   "locales": ["de", "en"],
   "projects": [
     {
@@ -563,7 +563,7 @@
       ],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-16",
+      "updatedAt": "2026-12-17",
       "archived": false,
       "repository": "https://github.com/kirchDev/duxt",
       "links": [
@@ -767,7 +767,7 @@
       "technologies": ["typescript", "nuxt", "vue", "pnpm"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-14",
+      "updatedAt": "2026-12-17",
       "archived": false,
       "repository": "https://github.com/kirchDev/duxt-starter",
       "links": [],
@@ -3133,7 +3133,7 @@
       "technologies": ["php", "laravel"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-16",
+      "updatedAt": "2026-12-17",
       "archived": false,
       "repository": "https://github.com/kirchDev/laravel-pbac",
       "links": [
@@ -3353,7 +3353,7 @@
       "technologies": ["rust", "laravel"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-10",
+      "updatedAt": "2026-12-17",
       "archived": false,
       "repository": "https://github.com/kirchDev/laravel-rust-device-sessions",
       "links": [
@@ -4776,7 +4776,7 @@
       "technologies": ["typescript", "node", "pnpm", "claude-code", "opencode"],
       "license": "MIT",
       "stars": 3,
-      "updatedAt": "2026-12-16",
+      "updatedAt": "2026-12-17",
       "archived": false,
       "repository": "https://github.com/TitusKirch/skills",
       "links": [
@@ -6120,7 +6120,7 @@
       "technologies": ["github-actions", "github", "typescript", "node"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-14",
+      "updatedAt": "2026-12-17",
       "archived": false,
       "repository": "https://github.com/kirchDev/workflows",
       "links": [],
