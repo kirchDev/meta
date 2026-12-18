@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17",
+  "generatedAt": "2026-12-18",
   "locales": ["de", "en"],
   "projects": [
     {
@@ -1142,7 +1142,7 @@
       "technologies": ["typescript", "node", "github", "gitlab", "git"],
       "license": "MIT",
       "stars": 1,
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-18",
       "archived": false,
       "repository": "https://github.com/TitusKirch/forgemap",
       "links": [
