@@ -563,7 +563,7 @@
       ],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-17",
+      "updatedAt": "2026-12-18",
       "archived": false,
       "repository": "https://github.com/kirchDev/duxt",
       "links": [
@@ -3132,7 +3132,7 @@
       "category": "laravel",
       "technologies": ["php", "laravel"],
       "license": "MIT",
-      "stars": 0,
+      "stars": 1,
       "updatedAt": "2026-12-17",
       "archived": false,
       "repository": "https://github.com/kirchDev/laravel-pbac",
@@ -4776,7 +4776,7 @@
       "technologies": ["typescript", "node", "pnpm", "claude-code", "opencode"],
       "license": "MIT",
       "stars": 3,
-      "updatedAt": "2026-12-17",
+      "updatedAt": "2026-12-18",
       "archived": false,
       "repository": "https://github.com/TitusKirch/skills",
       "links": [
