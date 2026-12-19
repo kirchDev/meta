@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18",
+  "generatedAt": "2026-12-19",
   "locales": ["de", "en"],
   "projects": [
     {
@@ -563,7 +563,7 @@
       ],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-18",
+      "updatedAt": "2026-12-19",
       "archived": false,
       "repository": "https://github.com/kirchDev/duxt",
       "links": [
@@ -4581,7 +4581,7 @@
       "technologies": ["javascript", "node", "pnpm", "oxc", "github-actions"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-11",
+      "updatedAt": "2026-12-18",
       "archived": false,
       "repository": "https://github.com/TitusKirch/scaffold",
       "links": [],
@@ -4776,7 +4776,7 @@
       "technologies": ["typescript", "node", "pnpm", "claude-code", "opencode"],
       "license": "MIT",
       "stars": 3,
-      "updatedAt": "2026-12-18",
+      "updatedAt": "2026-12-19",
       "archived": false,
       "repository": "https://github.com/TitusKirch/skills",
       "links": [
