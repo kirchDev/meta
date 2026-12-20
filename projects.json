@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19",
+  "generatedAt": "2026-12-20",
   "locales": ["de", "en"],
   "projects": [
     {
@@ -563,7 +563,7 @@
       ],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-19",
+      "updatedAt": "2026-12-20",
       "archived": false,
       "repository": "https://github.com/kirchDev/duxt",
       "links": [
@@ -4776,7 +4776,7 @@
       "technologies": ["typescript", "node", "pnpm", "claude-code", "opencode"],
       "license": "MIT",
       "stars": 3,
-      "updatedAt": "2026-12-19",
+      "updatedAt": "2026-12-20",
       "archived": false,
       "repository": "https://github.com/TitusKirch/skills",
       "links": [
@@ -5514,7 +5514,7 @@
       "technologies": ["go", "terraform", "opentofu", "linear"],
       "license": "MIT",
       "stars": 3,
-      "updatedAt": "2026-12-14",
+      "updatedAt": "2026-12-20",
       "archived": false,
       "repository": "https://github.com/kirchDev/terraform-provider-linear",
       "links": [
