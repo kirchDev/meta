@@ -4240,7 +4240,7 @@
       "technologies": ["typescript", "vue", "laravel", "pnpm"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-13",
+      "updatedAt": "2026-12-20",
       "archived": false,
       "repository": "https://github.com/kirchDev/pinia-colada-plugin-laravel-echo",
       "links": [
