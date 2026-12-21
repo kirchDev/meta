@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20",
+  "generatedAt": "2026-12-21",
   "locales": ["de", "en"],
   "projects": [
     {
@@ -563,7 +563,7 @@
       ],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-20",
+      "updatedAt": "2026-12-21",
       "archived": false,
       "repository": "https://github.com/kirchDev/duxt",
       "links": [
@@ -767,8 +767,8 @@
       "technologies": ["typescript", "nuxt", "vue", "pnpm"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-17",
-      "archived": false,
+      "updatedAt": "2026-12-21",
+      "archived": true,
       "repository": "https://github.com/kirchDev/duxt-starter",
       "links": [],
       "i18n": {
@@ -1141,7 +1141,7 @@
       "category": "cli",
       "technologies": ["typescript", "node", "github", "gitlab", "git"],
       "license": "MIT",
-      "stars": 1,
+      "stars": 2,
       "updatedAt": "2026-12-18",
       "archived": false,
       "repository": "https://github.com/TitusKirch/forgemap",
@@ -4776,7 +4776,7 @@
       "technologies": ["typescript", "node", "pnpm", "claude-code", "opencode"],
       "license": "MIT",
       "stars": 3,
-      "updatedAt": "2026-12-20",
+      "updatedAt": "2026-12-21",
       "archived": false,
       "repository": "https://github.com/TitusKirch/skills",
       "links": [
@@ -6120,7 +6120,7 @@
       "technologies": ["github-actions", "github", "typescript", "node"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-19",
+      "updatedAt": "2026-12-20",
       "archived": false,
       "repository": "https://github.com/kirchDev/workflows",
       "links": [],
