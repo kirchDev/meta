@@ -51,7 +51,7 @@ jobs:
     name: Rebuild projects.json
     permissions:
       contents: read
-    uses: kirchDev/workflows/.github/workflows/_open-regenerated-pr.yml@4767c07534dcf886d6a387f29dc70a097b44c591 # v0.14.0
+    uses: kirchDev/workflows/.github/workflows/_open-regenerated-pr.yml@794ad086b9cf6f31d468d3c8db3439153a351bda # v0.27.0
     with:
       # The entries have to be sound before their facts are worth fetching — a
       # rebuild off a broken entry would propose a PR that drops a project.
@@ -59,9 +59,10 @@ jobs:
       paths: projects.json
       branch: bot/sync-projects
       title: 'chore: sync projects.json'
-      # kirchDev Release — the App whose PEM the kirchDev-ci Bitwarden project
-      # mirrors (infrastructure: tofu/release-app-token.tf).
+      # kirchDev Release. kirchDev/infrastructure writes its key into the
+      # `release` environment, which admits only `main`.
       app-id: '3831936'
+      environment: release
       body: |
         Automated rebuild of `projects.json` from the curated entries under `projects/` plus live GitHub repository metadata.
       # Two comparisons against main, asking two different questions. The body
@@ -118,8 +119,10 @@ jobs:
           echo "Something beyond the moving facts changed — assigning TitusKirch."
           echo "assignee=TitusKirch" >> "$GITHUB_OUTPUT"
         fi
+    # From the `release` environment. GitHub hands a called workflow an
+    # environment secret only if the caller names it.
     secrets:
-      BWS_ACCESS_TOKEN: ${{ secrets.BWS_ACCESS_TOKEN }}
+      RELEASE_APP_PRIVATE_KEY: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
 
   # Auto-merge rather than waiting for a human: `main` requires a pull request
   # but no approving review, so the only gate left is CI. The PR still exists as
