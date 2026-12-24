@@ -1142,7 +1142,7 @@
       "technologies": ["typescript", "node", "github", "gitlab", "git"],
       "license": "MIT",
       "stars": 2,
-      "updatedAt": "2026-12-23",
+      "updatedAt": "2026-12-24",
       "archived": false,
       "repository": "https://github.com/TitusKirch/forgemap",
       "links": [
@@ -1576,7 +1576,7 @@
       ],
       "license": "MIT",
       "stars": 2,
-      "updatedAt": "2026-12-22",
+      "updatedAt": "2026-12-24",
       "archived": false,
       "repository": "https://github.com/TitusKirch/glimpse",
       "version": "v0.16.3",
@@ -1994,7 +1994,7 @@
       "category": "laravel",
       "technologies": ["php", "laravel"],
       "license": "MIT",
-      "stars": 0,
+      "stars": 1,
       "updatedAt": "2026-12-23",
       "archived": false,
       "repository": "https://github.com/kirchDev/laravel-device-sessions",
@@ -2207,7 +2207,7 @@
       "technologies": ["go", "laravel"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-23",
+      "updatedAt": "2026-12-24",
       "archived": false,
       "repository": "https://github.com/kirchDev/laravel-go-device-sessions",
       "links": [
@@ -2445,7 +2445,7 @@
       "technologies": ["go", "laravel"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-23",
+      "updatedAt": "2026-12-24",
       "archived": false,
       "repository": "https://github.com/kirchDev/laravel-go-notification-delivery",
       "links": [
@@ -2683,7 +2683,7 @@
       "technologies": ["go", "laravel"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-23",
+      "updatedAt": "2026-12-24",
       "archived": false,
       "repository": "https://github.com/kirchDev/laravel-go-pbac",
       "links": [
@@ -3617,7 +3617,7 @@
       "technologies": ["rust", "laravel"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-22",
+      "updatedAt": "2026-12-24",
       "archived": false,
       "repository": "https://github.com/kirchDev/laravel-rust-notification-delivery",
       "links": [
