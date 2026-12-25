@@ -562,8 +562,8 @@
         "pnpm"
       ],
       "license": "MIT",
-      "stars": 0,
-      "updatedAt": "2026-12-24",
+      "stars": 1,
+      "updatedAt": "2026-12-25",
       "archived": false,
       "repository": "https://github.com/kirchDev/duxt",
       "links": [
@@ -4581,7 +4581,7 @@
       "technologies": ["javascript", "node", "pnpm", "oxc", "github-actions"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-23",
+      "updatedAt": "2026-12-25",
       "archived": false,
       "repository": "https://github.com/TitusKirch/scaffold",
       "links": [],
