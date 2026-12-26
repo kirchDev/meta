@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25",
+  "generatedAt": "2026-12-26",
   "locales": ["de", "en"],
   "projects": [
     {
@@ -922,7 +922,7 @@
       "technologies": ["typescript", "bun", "opentui"],
       "license": "MIT",
       "stars": 1,
-      "updatedAt": "2026-12-23",
+      "updatedAt": "2026-12-25",
       "archived": false,
       "repository": "https://github.com/TitusKirch/envprism",
       "links": [
