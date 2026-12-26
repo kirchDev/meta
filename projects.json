@@ -5356,7 +5356,7 @@
       "technologies": ["go", "terraform", "opentofu", "laravel-forge"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-23",
+      "updatedAt": "2026-12-26",
       "archived": false,
       "repository": "https://github.com/kirchDev/terraform-provider-laravelforge",
       "links": [
@@ -5710,7 +5710,7 @@
       "technologies": ["go", "terraform", "opentofu"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-22",
+      "updatedAt": "2026-12-26",
       "archived": false,
       "repository": "https://github.com/kirchDev/terraform-provider-tcpshield",
       "links": [
