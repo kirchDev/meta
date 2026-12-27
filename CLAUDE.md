@@ -265,7 +265,7 @@ codex execpolicy check --pretty --rules .codex/rules/default.rules -- git push -
 - **Conventional Commits enforced** via commitlint and the husky `commit-msg` hook. Don't `--no-verify` unless explicitly asked.
 - **Husky pre-commit** runs `lint-staged`. Beyond per-file lint/format it runs `pnpm validate` and `pnpm typecheck` as whole-repo commands, because an entry is only ever wrong *in relation to its neighbours*.
 - **Workflows** pin `actions/checkout@v7`, `actions/setup-node@v7`, `pnpm/action-setup@v6`, `github/codeql-action/{init,analyze}@v4`. Dependabot bumps them monthly.
-- **`.tituskirch-skills.json`** configures the [TitusKirch skills](https://github.com/TitusKirch/skills). `release` and `docs` are set to `false` here — there are no releases, and a data set of this size does not need a `docs/` tree. Regenerate it with the `tituskirch-skills-config` skill.
+- The [TitusKirch skills](https://github.com/TitusKirch/skills) use their defaults. Use `update-tituskirch-skills` to reconcile `.tituskirch-skills.json`. This repo has no releases or `docs/` tree.
 
 ## House style for READMEs and meta files
 
