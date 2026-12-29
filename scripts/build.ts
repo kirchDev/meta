@@ -5,6 +5,7 @@ import {
   LOCALES,
   type Locale,
   ROOT,
+  assertProjectAllowed,
   loadProjects
 } from './projects.ts';
 
@@ -48,6 +49,8 @@ const fetchRepo = async (owner: string, slug: string): Promise<RepoFacts> => {
   }
 
   const repo = (await response.json()) as {
+    full_name: string;
+    fork: boolean;
     private: boolean;
     archived: boolean;
     pushed_at: string;
@@ -60,6 +63,8 @@ const fetchRepo = async (owner: string, slug: string): Promise<RepoFacts> => {
       `${owner}/${slug} is private, but its entry does not set "github": false`
     );
   }
+
+  assertProjectAllowed(repo.full_name, repo.fork);
 
   return {
     license: repo.license?.spdx_id ?? 'NOASSERTION',
