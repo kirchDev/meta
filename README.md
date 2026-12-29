@@ -31,6 +31,8 @@ Categories and technologies travel as **keys** (`cli`, `typescript`), never as l
 
 ## 🚀 Adding a project
 
+Exclude forks and projects whose owner is `tkirchDev` or matches `*-archive`. The offline validator checks the owner in the path. The build also checks the current owner and fork status on GitHub, including after a transfer.
+
 One directory per project. Creating it *is* the act of inclusion — there is no topic scanning and no discovery, so the default is "does not appear" rather than "appears by accident".
 
 ```bash

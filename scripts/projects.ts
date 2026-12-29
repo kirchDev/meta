@@ -24,6 +24,8 @@ export type CategoryKey =
   | 'desktop'
   | 'app'
   | 'laravel'
+  | 'library'
+  | 'ci'
   | 'iac'
   | 'template'
   | 'ai'
@@ -419,6 +421,15 @@ export const entryPaths = (): { owner: string; slug: string }[] =>
     directories(join(PROJECTS_DIR, owner)).map((slug) => ({ owner, slug }))
   );
 
+/** Check the declared path offline and the resolved repository after a transfer. */
+export const assertProjectAllowed = (fullName: string, fork = false): void => {
+  const owner = fullName.split('/')[0]!.toLowerCase();
+  if (owner === 'tkirchdev' || owner.endsWith('-archive')) {
+    throw new Error(`${fullName}: projects from this owner are excluded`);
+  }
+  if (fork) throw new Error(`${fullName}: forks are excluded`);
+};
+
 /**
  * Reads one entry. Throws on malformed JSON or Markdown.
  *
@@ -427,6 +438,7 @@ export const entryPaths = (): { owner: string; slug: string }[] =>
  * other nine, and fixing them becomes one round trip each.
  */
 export const loadEntry = (owner: string, slug: string): Entry => {
+  assertProjectAllowed(`${owner}/${slug}`);
   const dir = join(PROJECTS_DIR, owner, slug);
   const read = (file: string): string => readFileSync(join(dir, file), 'utf8');
 

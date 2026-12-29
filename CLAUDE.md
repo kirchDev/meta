@@ -73,6 +73,8 @@ projects.json                GENERATED — the file the app fetches. Never edit 
 
 ## Adding a project
 
+**Never suggest or list forks, projects owned by `tkirchDev`, or projects whose owner ends in `-archive`.** Match owners case-insensitively and check the destination after a transfer. GitHub’s `archived` flag alone does not exclude a project.
+
 1. `mkdir -p projects/<owner>/<slug>` — the slug is the repository name.
 2. Write `project.json`. Point `$schema` at `../../../schema/project.schema.json` so the editor completes the enums.
 3. Write `de.md` and `en.md`. **Both are mandatory** — a missing file is an error, not a fallback to the other language.
