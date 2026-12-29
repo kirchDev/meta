@@ -1,0 +1,7 @@
+{
+  "$schema": "../../../schema/project.schema.json",
+  "kind": "oss",
+  "category": "laravel",
+  "technologies": ["rust", "laravel"],
+  "links": [{ "type": "docs", "url": "https://docs.rs/laravel-rust-pbac" }]
+}

@@ -53,6 +53,8 @@ export interface ProjectLink {
 export const LANGUAGES = [
   'bash',
   'php',
+  'go',
+  'rust',
   'hcl',
   'ts',
   'json',
