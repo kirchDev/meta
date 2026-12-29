@@ -152,6 +152,200 @@
       }
     },
     {
+      "slug": "bumpthis",
+      "owner": "kirchDev",
+      "kind": "oss",
+      "category": "cli",
+      "technologies": ["rust", "git", "github", "gitlab", "github-actions"],
+      "license": "MIT",
+      "stars": 0,
+      "updatedAt": "2026-12-29",
+      "archived": false,
+      "repository": "https://github.com/kirchDev/bumpthis",
+      "links": [
+        {
+          "type": "docs",
+          "url": "https://bumpthis.dev/"
+        },
+        {
+          "type": "npm",
+          "url": "https://www.npmjs.com/package/bumpthis"
+        }
+      ],
+      "i18n": {
+        "de": {
+          "tagline": "Welcher Commit bestimmt die nächste Version?",
+          "description": "bumpthis liest Git-Tags und Conventional Commits, ermittelt die nächste Version und zeigt, welcher Commit den Ausschlag gibt. Aus denselben Änderungen entstehen das Changelog und der Release-PR.",
+          "summary": [
+            {
+              "type": "paragraph",
+              "text": "bumpthis liest Git-Tags und Conventional Commits, ermittelt die nächste Version und zeigt, welcher Commit den Ausschlag gibt. Aus denselben Änderungen entstehen das Changelog und der Release-PR."
+            }
+          ],
+          "sections": [
+            {
+              "key": "why",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Ein Bugfix und ein neues Feature sind seit dem letzten Release gelandet. Die Versionsnummer hängt jetzt davon ab, welche Regeln für die beiden Commits gelten und welche Pakete sie betreffen. Mit bumpthis lässt sich die Entscheidung schon vor dem nächsten CI-Lauf lokal prüfen."
+                }
+              ]
+            },
+            {
+              "key": "quickstart",
+              "blocks": [
+                {
+                  "type": "code",
+                  "language": "bash",
+                  "code": "bumpthis next\nbumpthis explain\nbumpthis changelog"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Folgen auf den Tag v1.3.2 ein fix und ein feat, schlägt next mit den Standardregeln 1.4.0 vor. explain nennt das Feature als Grund, im Changelog stehen beide Änderungen."
+                }
+              ]
+            },
+            {
+              "key": "features",
+              "blocks": [
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "term": "Vorschau",
+                      "text": "Version und Release Notes lassen sich im lokalen Checkout ohne Zugang zur GitHub-API prüfen."
+                    },
+                    {
+                      "term": "Monorepos",
+                      "text": "Pakete bekommen eigene Versionen oder teilen sich eine Versionsreihe. Abhängigkeiten zwischen den Paketen fließen in die Planung ein."
+                    },
+                    {
+                      "term": "Release-PR",
+                      "text": "Versionsdateien, Lockdateien und Changelog lassen sich zusammen prüfen. Nach dem Merge kann bumpthis den Tag setzen und das Release veröffentlichen."
+                    },
+                    {
+                      "term": "Für Coding-Agenten",
+                      "text": "Über den MCP-Server können Agenten die Versionsentscheidung und die geplanten Änderungen abfragen. Die Werkzeuge lesen nur."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "key": "install",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Vorausgesetzt wird Git. Für die Installation genügt einer der folgenden Befehle."
+                },
+                {
+                  "type": "code",
+                  "language": "bash",
+                  "code": "brew install kirchdev/tap/bumpthis"
+                },
+                {
+                  "type": "code",
+                  "language": "npm",
+                  "code": "npm install -g bumpthis"
+                },
+                {
+                  "type": "code",
+                  "language": "bash",
+                  "code": "cargo install --locked bumpthis"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "tagline": "Which commit decides the next version?",
+          "description": "bumpthis reads Git tags and Conventional Commits, predicts the next version and shows which commit decided it. The same changes feed the changelog and release pull request.",
+          "summary": [
+            {
+              "type": "paragraph",
+              "text": "bumpthis reads Git tags and Conventional Commits, predicts the next version and shows which commit decided it. The same changes feed the changelog and release pull request."
+            }
+          ],
+          "sections": [
+            {
+              "key": "why",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "A bug fix and a new feature have landed since the last release. The version now depends on the rules for those commits and the packages they affect. With bumpthis you can check the decision locally before the next CI run."
+                }
+              ]
+            },
+            {
+              "key": "quickstart",
+              "blocks": [
+                {
+                  "type": "code",
+                  "language": "bash",
+                  "code": "bumpthis next\nbumpthis explain\nbumpthis changelog"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "If a fix and a feat follow the v1.3.2 tag, next proposes 1.4.0 under the default rules. The explain command points to the feature, and the changelog includes both changes."
+                }
+              ]
+            },
+            {
+              "key": "features",
+              "blocks": [
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "term": "Preview",
+                      "text": "Check the version and release notes in a local checkout without access to the GitHub API."
+                    },
+                    {
+                      "term": "Monorepos",
+                      "text": "Give packages independent versions or a shared version line. The release plan accounts for dependencies between packages."
+                    },
+                    {
+                      "term": "Release pull request",
+                      "text": "Review version files, lockfiles and the changelog together. After the merge, bumpthis can tag the commit and publish the release."
+                    },
+                    {
+                      "term": "Coding agents",
+                      "text": "Agents can inspect the version decision and planned changes through the read-only MCP server."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "key": "install",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Git is required. Choose one of the following installation commands."
+                },
+                {
+                  "type": "code",
+                  "language": "bash",
+                  "code": "brew install kirchdev/tap/bumpthis"
+                },
+                {
+                  "type": "code",
+                  "language": "npm",
+                  "code": "npm install -g bumpthis"
+                },
+                {
+                  "type": "code",
+                  "language": "bash",
+                  "code": "cargo install --locked bumpthis"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
       "slug": "contentstash",
       "owner": "contentstash",
       "kind": "oss",
@@ -541,6 +735,153 @@
                   "type": "code",
                   "language": "npm",
                   "code": "npm install -D @kirchdev/coverage-report"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "dotfiles",
+      "owner": "TitusKirch",
+      "kind": "oss",
+      "category": "other",
+      "technologies": ["linux", "git", "node", "pnpm", "claude-code"],
+      "license": "MIT",
+      "stars": 0,
+      "updatedAt": "2026-12-29",
+      "archived": false,
+      "repository": "https://github.com/TitusKirch/dotfiles",
+      "links": [],
+      "i18n": {
+        "de": {
+          "tagline": "Meine Shell auf Workstation und Laptop",
+          "description": "Mit chezmoi halte ich Zsh, den Starship-Prompt und meine Kommandozeilenwerkzeuge auf beiden Rechnern auf demselben Stand. Einstellungen für ein einzelnes Gerät bleiben lokal.",
+          "summary": [
+            {
+              "type": "paragraph",
+              "text": "Mit chezmoi halte ich Zsh, den Starship-Prompt und meine Kommandozeilenwerkzeuge auf beiden Rechnern auf demselben Stand. Einstellungen für ein einzelnes Gerät bleiben lokal."
+            }
+          ],
+          "sections": [
+            {
+              "key": "why",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Ein Alias, den ich am Schreibtisch ergänze, fehlt mir unterwegs auf dem Laptop. Mit den Dotfiles kann ich die Änderung einmal einchecken und auf dem anderen Rechner vor dem Übernehmen prüfen."
+                }
+              ]
+            },
+            {
+              "key": "quickstart",
+              "blocks": [
+                {
+                  "type": "code",
+                  "language": "bash",
+                  "code": "chezmoi init TitusKirch\nchezmoi diff"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Bei einer frischen Einrichtung mit installiertem chezmoi zeigt der Vergleich, welche Dateien sich im Home-Verzeichnis ändern würden."
+                }
+              ]
+            },
+            {
+              "key": "features",
+              "blocks": [
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "term": "Prompt",
+                      "text": "Starship zeigt Host, Pfad, Git-Status, die aktive Node- oder PHP-Version und die Laufzeit des letzten Befehls."
+                    },
+                    {
+                      "term": "Werkzeuge",
+                      "text": "mise verwaltet unter anderem Node, pnpm, fzf, zoxide und die kirchDev-CLIs."
+                    },
+                    {
+                      "term": "Lokale Anpassungen",
+                      "text": "Zsh liest gerätespezifische Werte aus ~/.config/shell/local.sh. Die Datei bleibt außerhalb des Repositorys."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "key": "scope",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Das ist meine persönliche Konfiguration. Ein chezmoi apply ersetzt unter anderem ~/.zshrc und ~/.zprofile. Wer nur den Prompt oder einzelne Aliase übernehmen möchte, kann die jeweiligen Dateien separat kopieren."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "tagline": "My shell on the workstation and laptop",
+          "description": "I use chezmoi to keep Zsh, the Starship prompt and my command-line tools in sync across both machines. Settings that belong to one device stay local.",
+          "summary": [
+            {
+              "type": "paragraph",
+              "text": "I use chezmoi to keep Zsh, the Starship prompt and my command-line tools in sync across both machines. Settings that belong to one device stay local."
+            }
+          ],
+          "sections": [
+            {
+              "key": "why",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "An alias I add at my desk is missing when I reach for it on the laptop. With these dotfiles I can commit the change once and review it on the other machine before applying it."
+                }
+              ]
+            },
+            {
+              "key": "quickstart",
+              "blocks": [
+                {
+                  "type": "code",
+                  "language": "bash",
+                  "code": "chezmoi init TitusKirch\nchezmoi diff"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "On a fresh setup with chezmoi installed, the diff shows which files would change in the home directory."
+                }
+              ]
+            },
+            {
+              "key": "features",
+              "blocks": [
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "term": "Prompt",
+                      "text": "Starship shows the host, path, Git status, active Node or PHP version and the duration of the last command."
+                    },
+                    {
+                      "term": "Tools",
+                      "text": "mise manages Node, pnpm, fzf, zoxide and the kirchDev CLIs among other tools."
+                    },
+                    {
+                      "term": "Local settings",
+                      "text": "Zsh reads machine-specific values from ~/.config/shell/local.sh. That file stays outside the repository."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "key": "scope",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "These are my personal settings. Running chezmoi apply replaces files including ~/.zshrc and ~/.zprofile. If you only want the prompt or a few aliases, you can copy those files individually."
                 }
               ]
             }
@@ -1781,6 +2122,181 @@
       }
     },
     {
+      "slug": "herdr-steeple",
+      "owner": "TitusKirch",
+      "kind": "oss",
+      "category": "desktop",
+      "technologies": ["javascript", "linux", "claude-code"],
+      "license": "MIT",
+      "stars": 0,
+      "updatedAt": "2026-12-27",
+      "archived": false,
+      "repository": "https://github.com/TitusKirch/herdr-steeple",
+      "links": [],
+      "i18n": {
+        "de": {
+          "tagline": "Rechner und Coding-Agenten in Herdr im Blick behalten",
+          "description": "Steeple zeigt in Herdr, welcher Agent auf eine Antwort wartet, wie stark die verbundenen Rechner ausgelastet sind und ob das Kontingent für Claude und Codex bis zum nächsten Reset reicht.",
+          "summary": [
+            {
+              "type": "paragraph",
+              "text": "Steeple zeigt in Herdr, welcher Agent auf eine Antwort wartet, wie stark die verbundenen Rechner ausgelastet sind und ob das Kontingent für Claude und Codex bis zum nächsten Reset reicht."
+            }
+          ],
+          "sections": [
+            {
+              "key": "why",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Wer mehrere Agenten in verschiedenen Terminals laufen lässt, sieht eine Rückfrage oft erst beim Wechsel in den betreffenden Tab. Steeple sammelt Fragen und Freigaben in einem gemeinsamen Posteingang. Dort lassen sie sich direkt beantworten."
+                }
+              ]
+            },
+            {
+              "key": "quickstart",
+              "blocks": [
+                {
+                  "type": "code",
+                  "language": "bash",
+                  "code": "herdr-app do layout.switch --name steeple"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Nach der Installation wechselt Herdr damit zu Steeple. Mit Strg+Umschalt+L kommst du zum bisherigen Layout zurück."
+                }
+              ]
+            },
+            {
+              "key": "features",
+              "blocks": [
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "term": "Posteingang",
+                      "text": "Zeigt auch die Rückfragen von Unteragenten und den Anfang der Ergebnisse abgeschlossener Aufgaben."
+                    },
+                    {
+                      "term": "Auslastung",
+                      "text": "Für jeden Linux-Rechner siehst du CPU, Arbeitsspeicher und Plattenplatz. Der Verlauf der letzten Stunde ist sofort verfügbar, mit sysstat reicht er bis zu 30 Tage zurück."
+                    },
+                    {
+                      "term": "Verbrauch",
+                      "text": "Die Prognose zeigt, ob du beim aktuellen Tempo vor dem nächsten Reset an ein Limit stößt."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "key": "scope",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Unter WSL beziehen sich die Messwerte auf die Linux-Umgebung. Für die Anzeige des Claude-Kontingents richtest du einmalig über Show limits die Statuszeile von Claude Code ein."
+                }
+              ]
+            },
+            {
+              "key": "install",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Herdr muss bereits installiert sein. Kopiere das Layout und die Erweiterungen in sein Konfigurationsverzeichnis."
+                },
+                {
+                  "type": "code",
+                  "language": "bash",
+                  "code": "git clone https://github.com/TitusKirch/herdr-steeple\ncp -r herdr-steeple/layouts herdr-steeple/mods ~/.config/herdr-app/"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "tagline": "Keep track of machines and coding agents in Herdr",
+          "description": "Steeple shows you which agents are waiting for an answer, how busy your connected machines are and whether your Claude and Codex quotas will last until the next reset.",
+          "summary": [
+            {
+              "type": "paragraph",
+              "text": "Steeple shows you which agents are waiting for an answer, how busy your connected machines are and whether your Claude and Codex quotas will last until the next reset."
+            }
+          ],
+          "sections": [
+            {
+              "key": "why",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "When agents run in separate terminals, a question can sit unanswered until you switch back to that tab. Steeple collects questions and permission requests in one inbox where you can answer them directly."
+                }
+              ]
+            },
+            {
+              "key": "quickstart",
+              "blocks": [
+                {
+                  "type": "code",
+                  "language": "bash",
+                  "code": "herdr-app do layout.switch --name steeple"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "After installation, this switches Herdr to Steeple. Press Ctrl+Shift+L to switch back to your previous layout."
+                }
+              ]
+            },
+            {
+              "key": "features",
+              "blocks": [
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "term": "Inbox",
+                      "text": "See questions from subagents and the first few lines of results from completed tasks."
+                    },
+                    {
+                      "term": "Resource usage",
+                      "text": "Check CPU, memory and disk usage on each Linux machine. The last hour is available immediately, and sysstat extends the history to 30 days."
+                    },
+                    {
+                      "term": "Forecast",
+                      "text": "See whether you will hit a limit before the next reset at your current rate of use."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "key": "scope",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "On WSL the readings cover the Linux environment. To display your Claude quota, click Show limits once to set up the Claude Code status line."
+                }
+              ]
+            },
+            {
+              "key": "install",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "With Herdr installed, copy the layout and extensions into its configuration directory."
+                },
+                {
+                  "type": "code",
+                  "language": "bash",
+                  "code": "git clone https://github.com/TitusKirch/herdr-steeple\ncp -r herdr-steeple/layouts herdr-steeple/mods ~/.config/herdr-app/"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
       "slug": "hike-recap",
       "owner": "TitusKirch",
       "kind": "oss",
@@ -1788,7 +2304,7 @@
       "technologies": ["typescript", "vue", "vite", "vitest", "node", "pnpm"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-27",
+      "updatedAt": "2026-12-29",
       "archived": false,
       "repository": "https://github.com/TitusKirch/hike-recap",
       "links": [],
@@ -1980,6 +2496,147 @@
                 {
                   "type": "paragraph",
                   "text": "Node 24 or newer, pnpm 11 and ffmpeg are required. Elevation data and the OpenStreetMap extract are not in the repository, because they only ever apply to one region; the first of the three steps above builds them from your own tracks."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "homebrew-tap",
+      "owner": "kirchDev",
+      "kind": "oss",
+      "category": "other",
+      "technologies": ["github-actions", "github", "linux"],
+      "license": "MIT",
+      "stars": 0,
+      "updatedAt": "2026-12-29",
+      "archived": false,
+      "repository": "https://github.com/kirchDev/homebrew-tap",
+      "links": [],
+      "i18n": {
+        "de": {
+          "tagline": "kirchDev-Werkzeuge mit Homebrew installieren",
+          "description": "Der Tap liefert fertige Programme für macOS und Linux. Homebrew wählt für bumpthis, forgemap und gitignore-sync die passende Variante für Intel oder ARM aus.",
+          "summary": [
+            {
+              "type": "paragraph",
+              "text": "Der Tap liefert fertige Programme für macOS und Linux. Homebrew wählt für bumpthis, forgemap und gitignore-sync die passende Variante für Intel oder ARM aus."
+            }
+          ],
+          "sections": [
+            {
+              "key": "why",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Wer mehrere Kommandozeilenwerkzeuge nutzt, möchte sie zusammen mit den anderen Paketen aktualisieren. Über den Tap lassen sich die Programme mit brew installieren und auf dem üblichen Weg aktuell halten."
+                }
+              ]
+            },
+            {
+              "key": "quickstart",
+              "blocks": [
+                {
+                  "type": "code",
+                  "language": "bash",
+                  "code": "brew install kirchdev/tap/bumpthis\nbumpthis --version"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Der vollständige Name gibt Homebrew den Tap und die gewünschte Formel an. Ein separater Aufruf von brew tap entfällt."
+                }
+              ]
+            },
+            {
+              "key": "features",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Für jedes Werkzeug gibt es fertige Binärdateien für x86-64 und ARM64. Homebrew prüft den Download anhand der SHA-256-Prüfsumme in der Formel. Bei gitignore-sync steht zusätzlich der Kurzname gis zur Verfügung."
+                }
+              ]
+            },
+            {
+              "key": "install",
+              "blocks": [
+                {
+                  "type": "code",
+                  "language": "bash",
+                  "code": "brew install kirchdev/tap/forgemap\nbrew install kirchdev/tap/gitignore-sync"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Die Werkzeuge lassen sich einzeln aktualisieren."
+                },
+                {
+                  "type": "code",
+                  "language": "bash",
+                  "code": "brew update && brew upgrade kirchdev/tap/forgemap"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "tagline": "Install kirchDev tools with Homebrew",
+          "description": "The tap provides prebuilt versions of bumpthis, forgemap and gitignore-sync for macOS and Linux. Homebrew selects the right build for Intel or ARM.",
+          "summary": [
+            {
+              "type": "paragraph",
+              "text": "The tap provides prebuilt versions of bumpthis, forgemap and gitignore-sync for macOS and Linux. Homebrew selects the right build for Intel or ARM."
+            }
+          ],
+          "sections": [
+            {
+              "key": "why",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "When you use several command-line tools, it helps to update them alongside the rest of your packages. The tap brings the kirchDev tools into the same brew install and upgrade workflow."
+                }
+              ]
+            },
+            {
+              "key": "quickstart",
+              "blocks": [
+                {
+                  "type": "code",
+                  "language": "bash",
+                  "code": "brew install kirchdev/tap/bumpthis\nbumpthis --version"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "The full name tells Homebrew which tap and formula to use. You can skip the separate brew tap step."
+                }
+              ]
+            },
+            {
+              "key": "features",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Each tool has binaries for x86-64 and ARM64. Homebrew checks the download against the SHA-256 checksum in the formula. You can also run gitignore-sync under the shorter name gis."
+                }
+              ]
+            },
+            {
+              "key": "install",
+              "blocks": [
+                {
+                  "type": "code",
+                  "language": "bash",
+                  "code": "brew install kirchdev/tap/forgemap\nbrew install kirchdev/tap/gitignore-sync"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "You can update the tools individually."
+                },
+                {
+                  "type": "code",
+                  "language": "bash",
+                  "code": "brew update && brew upgrade kirchdev/tap/forgemap"
                 }
               ]
             }
@@ -2430,6 +3087,194 @@
                 {
                   "type": "paragraph",
                   "text": "Then add devicesessions.Track to the middleware of your authenticated routes. Table names and key types belong in the config before the next migrate, because the migrations bake them into the schema."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "laravel-go-lexware-office",
+      "owner": "kirchDev",
+      "kind": "oss",
+      "category": "laravel",
+      "technologies": ["go", "laravel"],
+      "license": "MIT",
+      "stars": 0,
+      "updatedAt": "2026-12-29",
+      "archived": false,
+      "repository": "https://github.com/kirchDev/laravel-go-lexware-office",
+      "links": [
+        {
+          "type": "docs",
+          "url": "https://pkg.go.dev/github.com/kirchDev/laravel-go-lexware-office"
+        }
+      ],
+      "i18n": {
+        "de": {
+          "tagline": "Lexware Office für Laravel in Go",
+          "description": "Fragt offene Posten ab, schreibt Rechnungen und verarbeitet signierte Webhooks. Der Client steht in Handlern, Jobs und Konsolenbefehlen über den Laravel-Kontext bereit.",
+          "summary": [
+            {
+              "type": "paragraph",
+              "text": "Fragt offene Posten ab, schreibt Rechnungen und verarbeitet signierte Webhooks. Der Client steht in Handlern, Jobs und Konsolenbefehlen über den Laravel-Kontext bereit."
+            }
+          ],
+          "sections": [
+            {
+              "key": "why",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Ein Job soll alle offenen Belege einer Organisation durchgehen. Die API liefert die Treffer seitenweise, und andere Worker nutzen denselben API-Schlüssel. Der Client lädt die nächste Seite bei Bedarf und stimmt das Anfragelimit über einen gemeinsamen Cache ab."
+                }
+              ]
+            },
+            {
+              "key": "quickstart",
+              "blocks": [
+                {
+                  "type": "code",
+                  "language": "go",
+                  "code": "client := lexwareoffice.From(ctx)\nopen, err := client.Voucherlist.List(ctx, lexwareoffice.VoucherlistOptions{\n\tStatuses: []lexwareoffice.VoucherStatus{lexwareoffice.VoucherStatusOpen},\n})\nif err != nil {\n\treturn err\n}\nfor entry, err := range open {\n\tif err != nil {\n\t\treturn err\n\t}\n\tif entry.OpenAmount != nil {\n\t\tfmt.Println(entry.ID, *entry.OpenAmount)\n\t}\n}"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Die Schleife gibt für jeden offenen Beleg mit Restbetrag die ID und den Betrag aus. Auch beim Nachladen einer Seite kann ein Fehler auftreten, deshalb prüft die Schleife err erneut."
+                }
+              ]
+            },
+            {
+              "key": "features",
+              "blocks": [
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "term": "Belegsuche",
+                      "text": "Nach Status, Belegart, Kontakt oder Zeitraum filtern und die Treffer direkt mit range durchlaufen."
+                    },
+                    {
+                      "term": "Dezimalwerte",
+                      "text": "Beträge, Mengen und Steuersätze behalten beim Lesen und Schreiben ihre Nachkommastellen."
+                    },
+                    {
+                      "term": "Verkaufsbelege",
+                      "text": "Angebote und Rechnungen als Entwurf anlegen, abschließen und als Datei abrufen."
+                    },
+                    {
+                      "term": "Statusänderungen",
+                      "text": "Der Webhook-Empfänger prüft die Signatur und reicht das Ereignis an registrierte Listener weiter."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "key": "scope",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Lexware liefert höchstens 10.000 Einträge pro Abfrage der Belegliste. Für größere Exporte lässt sich der Zeitraum in mehrere Abfragen aufteilen."
+                }
+              ]
+            },
+            {
+              "key": "install",
+              "blocks": [
+                {
+                  "type": "code",
+                  "language": "bash",
+                  "code": "go get github.com/kirchDev/laravel-go-lexware-office"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Das Paket setzt Go ab 1.27 und Laravel für Go voraus. In bootstrap/app.go wird lexwareoffice.New() in die Liste der Packages aufgenommen. LEXWARE_OFFICE_API_KEY enthält den API-Schlüssel der Organisation."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "tagline": "Lexware Office for Laravel in Go",
+          "description": "Look up outstanding balances, issue invoices and handle signed webhooks. Handlers, jobs and console commands can all get the client from the Laravel context.",
+          "summary": [
+            {
+              "type": "paragraph",
+              "text": "Look up outstanding balances, issue invoices and handle signed webhooks. Handlers, jobs and console commands can all get the client from the Laravel context."
+            }
+          ],
+          "sections": [
+            {
+              "key": "why",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "A job needs to go through every open voucher for an organisation. The API returns one page at a time, and other workers use the same API key. The client fetches the next page on demand and coordinates the request limit through a shared cache."
+                }
+              ]
+            },
+            {
+              "key": "quickstart",
+              "blocks": [
+                {
+                  "type": "code",
+                  "language": "go",
+                  "code": "client := lexwareoffice.From(ctx)\nopen, err := client.Voucherlist.List(ctx, lexwareoffice.VoucherlistOptions{\n\tStatuses: []lexwareoffice.VoucherStatus{lexwareoffice.VoucherStatusOpen},\n})\nif err != nil {\n\treturn err\n}\nfor entry, err := range open {\n\tif err != nil {\n\t\treturn err\n\t}\n\tif entry.OpenAmount != nil {\n\t\tfmt.Println(entry.ID, *entry.OpenAmount)\n\t}\n}"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "The loop prints the ID and outstanding amount for each open voucher that reports a balance. Fetching another page can fail, so the loop checks err again."
+                }
+              ]
+            },
+            {
+              "key": "features",
+              "blocks": [
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "term": "Voucher search",
+                      "text": "Filter by status, document type, contact or date range and iterate over the results with range."
+                    },
+                    {
+                      "term": "Decimal values",
+                      "text": "Amounts, quantities and tax rates retain their decimal places when read and written."
+                    },
+                    {
+                      "term": "Sales documents",
+                      "text": "Create draft quotations and invoices, finalise them and download the files."
+                    },
+                    {
+                      "term": "Status changes",
+                      "text": "The webhook receiver verifies the signature and passes the event to registered listeners."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "key": "scope",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Lexware returns at most 10,000 entries per voucher list query. Split larger exports into several date ranges."
+                }
+              ]
+            },
+            {
+              "key": "install",
+              "blocks": [
+                {
+                  "type": "code",
+                  "language": "bash",
+                  "code": "go get github.com/kirchDev/laravel-go-lexware-office"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "The package requires Go 1.27 or later and Laravel for Go. Add lexwareoffice.New() to Packages in bootstrap/app.go and set LEXWARE_OFFICE_API_KEY to the organisation’s API key."
                 }
               ]
             }
@@ -2906,6 +3751,194 @@
                 {
                   "type": "paragraph",
                   "text": "The migrations run with your own on the next laravel migrate. Table names, column names and key types belong in the config before that, because the migrations bake them into the schema."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "laravel-lexware-office",
+      "owner": "kirchDev",
+      "kind": "oss",
+      "category": "laravel",
+      "technologies": ["php", "laravel"],
+      "license": "MIT",
+      "stars": 0,
+      "updatedAt": "2026-12-29",
+      "archived": false,
+      "repository": "https://github.com/kirchDev/laravel-lexware-office",
+      "links": [
+        {
+          "type": "packagist",
+          "url": "https://packagist.org/packages/kirchdev/laravel-lexware-office"
+        }
+      ],
+      "i18n": {
+        "de": {
+          "tagline": "Lexware Office aus Laravel ansprechen",
+          "description": "Legt Kontakte und Rechnungen in Lexware Office an, lädt Belege herunter und meldet Änderungen am Rechnungsstatus als Laravel-Events.",
+          "summary": [
+            {
+              "type": "paragraph",
+              "text": "Legt Kontakte und Rechnungen in Lexware Office an, lädt Belege herunter und meldet Änderungen am Rechnungsstatus als Laravel-Events."
+            }
+          ],
+          "sections": [
+            {
+              "key": "why",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Eine Bestellung wird im Shop erfasst, die Rechnung in Lexware Office geschrieben. Der Shop braucht später das PDF und den aktuellen Zahlungsstatus. Der Client verbindet die beiden Seiten über die API und prüft eingehende Webhooks, bevor ein Listener darauf reagiert."
+                }
+              ]
+            },
+            {
+              "key": "quickstart",
+              "blocks": [
+                {
+                  "type": "code",
+                  "language": "php",
+                  "code": "use KirchDev\\LexwareOffice\\Facades\\LexwareOffice;\n\n$invoice = LexwareOffice::invoices()->get($invoiceId);\n$gross = $invoice->totalPrice->totalGrossAmount?->value;"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Liefert Lexware einen Bruttobetrag, steht er in $gross als exakter Dezimalwert in Textform. Fehlt der Betrag, bleibt $gross null."
+                }
+              ]
+            },
+            {
+              "key": "features",
+              "blocks": [
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "term": "Verkaufsbelege",
+                      "text": "Angebote, Rechnungen und Gutschriften als Entwurf anlegen oder direkt abschließen. Für den Download stehen je nach Beleg PDF und E-Rechnung zur Verfügung."
+                    },
+                    {
+                      "term": "Buchhaltung",
+                      "text": "Belege erfassen, Dateien anhängen und Zahlungen zu einem Beleg abrufen."
+                    },
+                    {
+                      "term": "Gemeinsames Anfragelimit",
+                      "text": "Worker mit demselben API-Schlüssel zählen ihre Anfragen über einen gemeinsamen Cache."
+                    },
+                    {
+                      "term": "Webhooks",
+                      "text": "Bei einer Statusänderung erhält der Listener mit InvoiceStatusChanged die ID der betroffenen Rechnung."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "key": "scope",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Ein Webhook kann mehrfach eintreffen. Der Listener entscheidet, welche Folgeaktion für die jeweilige Rechnung noch aussteht."
+                }
+              ]
+            },
+            {
+              "key": "install",
+              "blocks": [
+                {
+                  "type": "code",
+                  "language": "bash",
+                  "code": "composer require kirchdev/laravel-lexware-office"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Das Paket braucht PHP ab 8.4 mit OpenSSL und Laravel 13. Laravel registriert den Service Provider automatisch. Der API-Schlüssel der Organisation gehört in LEXWARE_OFFICE_API_KEY."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "tagline": "Connect Laravel to Lexware Office",
+          "description": "Create contacts and invoices in Lexware Office, download documents and receive invoice status changes as Laravel events.",
+          "summary": [
+            {
+              "type": "paragraph",
+              "text": "Create contacts and invoices in Lexware Office, download documents and receive invoice status changes as Laravel events."
+            }
+          ],
+          "sections": [
+            {
+              "key": "why",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "A shop takes the order and Lexware Office issues the invoice. The shop later needs the PDF and the current payment status. The client connects the two through the API and verifies incoming webhooks before a listener acts on them."
+                }
+              ]
+            },
+            {
+              "key": "quickstart",
+              "blocks": [
+                {
+                  "type": "code",
+                  "language": "php",
+                  "code": "use KirchDev\\LexwareOffice\\Facades\\LexwareOffice;\n\n$invoice = LexwareOffice::invoices()->get($invoiceId);\n$gross = $invoice->totalPrice->totalGrossAmount?->value;"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "If Lexware returns a gross amount, $gross holds its exact decimal representation as a string. Otherwise $gross is null."
+                }
+              ]
+            },
+            {
+              "key": "features",
+              "blocks": [
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "term": "Sales documents",
+                      "text": "Create quotations, invoices and credit notes as drafts or finalise them straight away. Download a PDF or an electronic invoice where supported."
+                    },
+                    {
+                      "term": "Bookkeeping",
+                      "text": "Record vouchers, attach files and look up payments for a voucher."
+                    },
+                    {
+                      "term": "Shared rate limit",
+                      "text": "Workers using the same API key count requests through a shared cache."
+                    },
+                    {
+                      "term": "Webhooks",
+                      "text": "When the status changes, the InvoiceStatusChanged event gives the listener the ID of the affected invoice."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "key": "scope",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "A webhook may arrive more than once. The listener decides which follow-up action is still due for that invoice."
+                }
+              ]
+            },
+            {
+              "key": "install",
+              "blocks": [
+                {
+                  "type": "code",
+                  "language": "bash",
+                  "code": "composer require kirchdev/laravel-lexware-office"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "The package requires PHP 8.4 or later with OpenSSL and Laravel 13. Laravel registers the service provider automatically. Set LEXWARE_OFFICE_API_KEY to the organisation’s API key."
                 }
               ]
             }
@@ -3602,6 +4635,186 @@
                 {
                   "type": "paragraph",
                   "text": "The migrations run with your own on the next migrate. Table names, the user column and key types belong in the config before that, because the migrations bake them into the schema."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "laravel-rust-lexware-office",
+      "owner": "kirchDev",
+      "kind": "oss",
+      "category": "laravel",
+      "technologies": ["rust", "laravel"],
+      "license": "MIT",
+      "stars": 0,
+      "updatedAt": "2026-12-29",
+      "archived": false,
+      "repository": "https://github.com/kirchDev/laravel-rust-lexware-office",
+      "links": [
+        {
+          "type": "docs",
+          "url": "https://docs.rs/laravel-rust-lexware-office"
+        }
+      ],
+      "i18n": {
+        "de": {
+          "tagline": "Lexware Office für Laravel in Rust",
+          "description": "Verbindet Laravel für Rust mit Lexware Office. Über den asynchronen Client lassen sich Kontakte pflegen, Rechnungen erstellen und die zugehörigen Dokumente als PDF oder XML abrufen.",
+          "summary": [
+            {
+              "type": "paragraph",
+              "text": "Verbindet Laravel für Rust mit Lexware Office. Über den asynchronen Client lassen sich Kontakte pflegen, Rechnungen erstellen und die zugehörigen Dokumente als PDF oder XML abrufen."
+            }
+          ],
+          "sections": [
+            {
+              "key": "why",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Ein Kundenportal soll Rechnungen zum Download anbieten. Bei einer XRechnung kann die API XML liefern, während das PDF als Vorschau dient. Der Client gibt die Datei zusammen mit ihrem Medientyp zurück, damit das Portal sie mit dem passenden Dateinamen ausliefern kann."
+                }
+              ]
+            },
+            {
+              "key": "quickstart",
+              "blocks": [
+                {
+                  "type": "code",
+                  "language": "rust",
+                  "code": "use laravel_lexware_office::{Client, enums::MediaType};\n\nlet client = Client::resolve().await?;\nlet file = client.invoices().download(invoice_id, MediaType::Any).await?;\nprintln!(\"{} ({} Bytes)\", file.content_type, file.contents.len());"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "MediaType::Any lässt das Format offen. Der Aufruf gibt den empfangenen Medientyp und die Dateigröße aus. Für eine PDF-Vorschau lässt sich MediaType::Pdf anfordern."
+                }
+              ]
+            },
+            {
+              "key": "features",
+              "blocks": [
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "term": "Typisierte Belege",
+                      "text": "Angebote, Rechnungen und Gutschriften haben eigene Datentypen. Decimal erhält die Genauigkeit von Preisen, Mengen und Steuersätzen."
+                    },
+                    {
+                      "term": "Abfragen als Stream",
+                      "text": "Kontakte und Belege nach Bedarf seitenweise laden und den Stream nach dem gesuchten Treffer beenden."
+                    },
+                    {
+                      "term": "Gemeinsames Anfragelimit",
+                      "text": "Worker können die Anfragen pro API-Schlüssel über denselben Cache zählen."
+                    },
+                    {
+                      "term": "Webhooks",
+                      "text": "Nach der Signaturprüfung erhält ein Listener etwa bei einer Statusänderung die ID der betroffenen Rechnung."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "key": "install",
+              "blocks": [
+                {
+                  "type": "code",
+                  "language": "bash",
+                  "code": "cargo add laravel-rust-lexware-office"
+                },
+                {
+                  "type": "code",
+                  "language": "rust",
+                  "code": "use laravel::Application;\nuse laravel_lexware_office::LexwareOfficeServiceProvider;\n\nlet application = Application::configure().with_providers(|providers| {\n    providers.add(LexwareOfficeServiceProvider);\n});"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Das Crate braucht Rust ab 1.99, Laravel für Rust 0.7 und die OpenSSL-Entwicklungsbibliotheken. Der API-Schlüssel der Organisation gehört in LEXWARE_OFFICE_API_KEY."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "tagline": "Lexware Office for Laravel in Rust",
+          "description": "Connect Laravel for Rust to Lexware Office. The asynchronous client lets you manage contacts, issue invoices and download the corresponding documents as PDF or XML.",
+          "summary": [
+            {
+              "type": "paragraph",
+              "text": "Connect Laravel for Rust to Lexware Office. The asynchronous client lets you manage contacts, issue invoices and download the corresponding documents as PDF or XML."
+            }
+          ],
+          "sections": [
+            {
+              "key": "why",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "A customer portal needs to offer invoices for download. For an XRechnung, the API can return XML while the PDF serves as a preview. The client returns the file and its media type together so the portal can serve it with the right filename."
+                }
+              ]
+            },
+            {
+              "key": "quickstart",
+              "blocks": [
+                {
+                  "type": "code",
+                  "language": "rust",
+                  "code": "use laravel_lexware_office::{Client, enums::MediaType};\n\nlet client = Client::resolve().await?;\nlet file = client.invoices().download(invoice_id, MediaType::Any).await?;\nprintln!(\"{} ({} bytes)\", file.content_type, file.contents.len());"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "MediaType::Any leaves the format open. The example prints the media type received and the file size. Request MediaType::Pdf for a PDF preview."
+                }
+              ]
+            },
+            {
+              "key": "features",
+              "blocks": [
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "term": "Typed documents",
+                      "text": "Quotations, invoices and credit notes have distinct types. Decimal preserves the precision of prices, quantities and tax rates."
+                    },
+                    {
+                      "term": "Streaming queries",
+                      "text": "Fetch contacts and vouchers one page at a time and stop the stream when you find the record you need."
+                    },
+                    {
+                      "term": "Shared rate limit",
+                      "text": "Workers can count requests per API key through the same cache."
+                    },
+                    {
+                      "term": "Webhooks",
+                      "text": "Once the receiver has verified the signature, a listener can pick up the invoice ID from a status change event."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "key": "install",
+              "blocks": [
+                {
+                  "type": "code",
+                  "language": "bash",
+                  "code": "cargo add laravel-rust-lexware-office"
+                },
+                {
+                  "type": "code",
+                  "language": "rust",
+                  "code": "use laravel::Application;\nuse laravel_lexware_office::LexwareOfficeServiceProvider;\n\nlet application = Application::configure().with_providers(|providers| {\n    providers.add(LexwareOfficeServiceProvider);\n});"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "The crate requires Rust 1.99 or later, Laravel for Rust 0.7 and the OpenSSL development libraries. Set LEXWARE_OFFICE_API_KEY to the organisation’s API key."
                 }
               ]
             }
@@ -4437,143 +5650,6 @@
       }
     },
     {
-      "slug": "saas-template",
-      "owner": "TitusKirch-archive",
-      "kind": "oss",
-      "category": "template",
-      "technologies": [
-        "php",
-        "typescript",
-        "laravel",
-        "nuxt",
-        "vue",
-        "pnpm",
-        "docker",
-        "cloudflare",
-        "github-actions"
-      ],
-      "license": "MIT",
-      "stars": 6,
-      "updatedAt": "2026-05-21",
-      "archived": true,
-      "repository": "https://github.com/TitusKirch-archive/saas-template",
-      "links": [],
-      "i18n": {
-        "de": {
-          "tagline": "Vorlage für SaaS-Anwendungen mit Laravel und Nuxt",
-          "description": "Eine Repository-Vorlage, die Laravel als Backend und Nuxt als Frontend in einem Monorepo zusammenbringt, samt fertigen Wegen zum Ausliefern.",
-          "summary": [
-            {
-              "type": "paragraph",
-              "text": "Eine Repository-Vorlage, die Laravel als Backend und Nuxt als Frontend in einem Monorepo zusammenbringt, samt fertigen Wegen zum Ausliefern."
-            }
-          ],
-          "sections": [
-            {
-              "key": "why",
-              "blocks": [
-                {
-                  "type": "paragraph",
-                  "text": "Eine SaaS-Anwendung beginnt selten bei der Fachlichkeit. Zuerst sind zwei Anwendungen aufzusetzen, Typen zwischen beiden zu teilen, Docker-Images zu bauen und zwei verschiedene Ziele zu beliefern: Das Frontend geht auf ein CDN, das Backend auf einen Server. Diese Arbeit fällt bei jedem neuen Projekt wieder an."
-                },
-                {
-                  "type": "paragraph",
-                  "text": "Die Vorlage nimmt sie vorweg. Backend, Frontend, geteilte Pakete und die Auslieferung sind verdrahtet, sodass ein neues Projekt bei der Fachlichkeit anfängt."
-                }
-              ]
-            },
-            {
-              "key": "features",
-              "blocks": [
-                {
-                  "type": "list",
-                  "items": [
-                    {
-                      "term": "Laravel und Nuxt in einem Repository",
-                      "text": "Services und Apps liegen nebeneinander statt in zwei Repositories, die man synchron halten muss; pnpm-Workspaces und Turborepo verdrahten die Abhängigkeiten zwischen den Teilen, sodass Builds in der richtigen Reihenfolge und gecacht laufen."
-                    },
-                    {
-                      "term": "Geteilte Pakete",
-                      "text": "ESLint-, TypeScript- und Basis-Konfiguration liegen einmal unter packages und werden von den Apps gemeinsam genutzt."
-                    },
-                    {
-                      "term": "Auslieferung vorbereitet",
-                      "text": "Workflows bauen Docker-Images für die GitHub Container Registry; die Apps gehen nach Cloudflare Pages, der API-Service zu Laravel Forge, getrennt nach Entwicklung, Stage und Produktion."
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "key": "scope",
-              "blocks": [
-                {
-                  "type": "paragraph",
-                  "text": "Die Vorlage bleibt als Referenz online, für den Zuschnitt eines Laravel-und-Nuxt-Monorepos und die Auslieferungswege dazu; Abhängigkeiten und Workflows stehen auf dem Stand, zu dem die Weiterentwicklung endete, und werden seither nicht mehr aktualisiert."
-                }
-              ]
-            }
-          ]
-        },
-        "en": {
-          "tagline": "SaaS application template built on Laravel and Nuxt",
-          "description": "A repository template that brings Laravel as the backend and Nuxt as the frontend together in one monorepo, with the paths to ship it already wired up.",
-          "summary": [
-            {
-              "type": "paragraph",
-              "text": "A repository template that brings Laravel as the backend and Nuxt as the frontend together in one monorepo, with the paths to ship it already wired up."
-            }
-          ],
-          "sections": [
-            {
-              "key": "why",
-              "blocks": [
-                {
-                  "type": "paragraph",
-                  "text": "A SaaS application rarely starts with the domain. First there are two applications to set up, shared types to pass between them, Docker images to build and two different targets to deliver to: the frontend goes to a CDN, the backend to a server. That work comes up again with every new project."
-                },
-                {
-                  "type": "paragraph",
-                  "text": "The template does that work up front. Backend, frontend, shared packages and delivery are wired up, so a new project starts at the domain."
-                }
-              ]
-            },
-            {
-              "key": "features",
-              "blocks": [
-                {
-                  "type": "list",
-                  "items": [
-                    {
-                      "term": "Laravel and Nuxt in one repository",
-                      "text": "services and apps live side by side instead of in two repositories that have to be kept in step; pnpm workspaces and Turborepo wire up the dependencies between them, so builds run in the right order and get cached."
-                    },
-                    {
-                      "term": "Shared packages",
-                      "text": "ESLint, TypeScript and base configuration live once under packages and are shared by the apps."
-                    },
-                    {
-                      "term": "Delivery prepared",
-                      "text": "workflows build Docker images for the GitHub Container Registry; the apps go to Cloudflare Pages, the API service to Laravel Forge, split into development, staging and production."
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "key": "scope",
-              "blocks": [
-                {
-                  "type": "paragraph",
-                  "text": "The template stays online as a reference for the shape of a Laravel-and-Nuxt monorepo and the delivery paths that go with it; dependencies and workflows are frozen at the point development stopped and have not been updated since."
-                }
-              ]
-            }
-          ]
-        }
-      }
-    },
-    {
       "slug": "scaffold",
       "owner": "TitusKirch",
       "kind": "oss",
@@ -5168,7 +6244,7 @@
       "technologies": ["go", "terraform", "opentofu"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-27",
+      "updatedAt": "2026-12-29",
       "archived": false,
       "repository": "https://github.com/kirchDev/terraform-provider-hetznerrobot",
       "links": [
@@ -5356,7 +6432,7 @@
       "technologies": ["go", "terraform", "opentofu", "laravel-forge"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-27",
+      "updatedAt": "2026-12-29",
       "archived": false,
       "repository": "https://github.com/kirchDev/terraform-provider-laravelforge",
       "links": [
@@ -5514,7 +6590,7 @@
       "technologies": ["go", "terraform", "opentofu", "linear"],
       "license": "MIT",
       "stars": 3,
-      "updatedAt": "2026-12-28",
+      "updatedAt": "2026-12-29",
       "archived": false,
       "repository": "https://github.com/kirchDev/terraform-provider-linear",
       "links": [
@@ -5710,7 +6786,7 @@
       "technologies": ["go", "terraform", "opentofu"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-27",
+      "updatedAt": "2026-12-29",
       "archived": false,
       "repository": "https://github.com/kirchDev/terraform-provider-tcpshield",
       "links": [
@@ -6284,6 +7360,118 @@
                 {
                   "type": "paragraph",
                   "text": "What belongs in the calling repository stays there as well: the deploy jobs, and the manual trigger that lands a queue. A reusable workflow cannot be dispatched, which is why that particular human gate provably sits in the repository it protects."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "zunder",
+      "owner": "kirchDev",
+      "kind": "oss",
+      "category": "library",
+      "technologies": ["rust"],
+      "maturity": "wip",
+      "license": "MIT",
+      "stars": 0,
+      "updatedAt": "2026-12-29",
+      "archived": false,
+      "repository": "https://github.com/kirchDev/zunder",
+      "links": [],
+      "i18n": {
+        "de": {
+          "tagline": "Gemeinsames Rust-Framework für die kirchDev-CLIs",
+          "description": "zunder bündelt die Verarbeitung von Argumenten, Ausgaben und Fehlern für Rust-CLIs. Damit sollen sich forgemap, bumpthis und gitignore-sync im Terminal und in Skripten einheitlich verhalten.",
+          "summary": [
+            {
+              "type": "paragraph",
+              "text": "zunder bündelt die Verarbeitung von Argumenten, Ausgaben und Fehlern für Rust-CLIs. Damit sollen sich forgemap, bumpthis und gitignore-sync im Terminal und in Skripten einheitlich verhalten."
+            }
+          ],
+          "sections": [
+            {
+              "key": "why",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Für die drei Werkzeuge ist dieselbe Arbeit mehrfach angefallen. Jedes liest Konfigurationsdateien, liefert JSON für Skripte und muss sich aktualisieren können. Ändert sich etwa die Struktur einer Fehlermeldung, müssen bisher drei Implementierungen nachziehen."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Ein Befehl gibt sein Ergebnis an zunder zurück. Das Framework wählt den Ausgabekanal und den Exit-Code. So kann ein Skript unterscheiden, ob eine Prüfung etwas gefunden hat oder ob die Prüfung selbst fehlgeschlagen ist."
+                }
+              ]
+            },
+            {
+              "key": "quickstart",
+              "blocks": [
+                {
+                  "type": "code",
+                  "language": "bash",
+                  "code": "git clone --branch dev https://github.com/kirchDev/zunder.git\ncd zunder\ncargo run --locked --example demo -- count 'zwei Wörter'"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Das Beispiel zählt die Wörter und gibt 2 aus. zunder liest die Argumente ein und schreibt das Ergebnis ins Terminal."
+                }
+              ]
+            },
+            {
+              "key": "scope",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Das Beispiel liegt auf dem Entwicklungsbranch dev. Die Bibliothek auf crates.io und das Kommandozeilenwerkzeug auf npm sind noch nicht veröffentlicht."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "tagline": "A shared Rust framework for the kirchDev CLIs",
+          "description": "zunder handles arguments, output and errors for Rust CLIs. The goal is for forgemap, bumpthis and gitignore-sync to behave consistently in terminals and scripts.",
+          "summary": [
+            {
+              "type": "paragraph",
+              "text": "zunder handles arguments, output and errors for Rust CLIs. The goal is for forgemap, bumpthis and gitignore-sync to behave consistently in terminals and scripts."
+            }
+          ],
+          "sections": [
+            {
+              "key": "why",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "The three tools have grown separate implementations of the same tasks. Each reads configuration files, produces JSON for scripts and needs a way to update itself. Changing the shape of an error message can mean updating three implementations."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "A command returns its result to zunder. The framework chooses the output stream and exit code so a script can tell the difference between a check that found something and a check that failed to run."
+                }
+              ]
+            },
+            {
+              "key": "quickstart",
+              "blocks": [
+                {
+                  "type": "code",
+                  "language": "bash",
+                  "code": "git clone --branch dev https://github.com/kirchDev/zunder.git\ncd zunder\ncargo run --locked --example demo -- count 'two words'"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "The example counts the words and prints 2. zunder parses the arguments and writes the result to the terminal."
+                }
+              ]
+            },
+            {
+              "key": "scope",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "The example lives on the dev branch. The library has yet to ship on crates.io and the CLI on npm."
                 }
               ]
             }
