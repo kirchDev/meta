@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29",
+  "generatedAt": "2026-12-30",
   "locales": ["de", "en"],
   "projects": [
     {
@@ -159,7 +159,7 @@
       "technologies": ["rust", "git", "github", "gitlab", "github-actions"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-29",
+      "updatedAt": "2026-12-30",
       "archived": false,
       "repository": "https://github.com/kirchDev/bumpthis",
       "links": [
@@ -1483,7 +1483,7 @@
       "technologies": ["typescript", "node", "github", "gitlab", "git"],
       "license": "MIT",
       "stars": 2,
-      "updatedAt": "2026-12-29",
+      "updatedAt": "2026-12-30",
       "archived": false,
       "repository": "https://github.com/TitusKirch/forgemap",
       "links": [
@@ -2511,7 +2511,7 @@
       "technologies": ["github-actions", "github", "linux"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-29",
+      "updatedAt": "2026-12-30",
       "archived": false,
       "repository": "https://github.com/kirchDev/homebrew-tap",
       "links": [],
@@ -2864,7 +2864,7 @@
       "technologies": ["go", "laravel"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-29",
+      "updatedAt": "2026-12-30",
       "archived": false,
       "repository": "https://github.com/kirchDev/laravel-go-device-sessions",
       "links": [
@@ -3102,7 +3102,7 @@
       "technologies": ["go", "laravel"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-29",
+      "updatedAt": "2026-12-30",
       "archived": false,
       "repository": "https://github.com/kirchDev/laravel-go-lexware-office",
       "links": [
@@ -3290,7 +3290,7 @@
       "technologies": ["go", "laravel"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-29",
+      "updatedAt": "2026-12-30",
       "archived": false,
       "repository": "https://github.com/kirchDev/laravel-go-notification-delivery",
       "links": [
@@ -5852,7 +5852,7 @@
       "technologies": ["typescript", "node", "pnpm", "claude-code", "opencode"],
       "license": "MIT",
       "stars": 3,
-      "updatedAt": "2026-12-29",
+      "updatedAt": "2026-12-30",
       "archived": false,
       "repository": "https://github.com/TitusKirch/skills",
       "links": [
@@ -6086,7 +6086,7 @@
       "technologies": ["go", "terraform", "opentofu", "discord"],
       "license": "MIT",
       "stars": 3,
-      "updatedAt": "2026-12-29",
+      "updatedAt": "2026-12-30",
       "archived": false,
       "repository": "https://github.com/kirchDev/terraform-provider-discord",
       "links": [
@@ -6244,7 +6244,7 @@
       "technologies": ["go", "terraform", "opentofu"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-29",
+      "updatedAt": "2026-12-30",
       "archived": false,
       "repository": "https://github.com/kirchDev/terraform-provider-hetznerrobot",
       "links": [
@@ -6432,7 +6432,7 @@
       "technologies": ["go", "terraform", "opentofu", "laravel-forge"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-29",
+      "updatedAt": "2026-12-30",
       "archived": false,
       "repository": "https://github.com/kirchDev/terraform-provider-laravelforge",
       "links": [
@@ -6590,7 +6590,7 @@
       "technologies": ["go", "terraform", "opentofu", "linear"],
       "license": "MIT",
       "stars": 3,
-      "updatedAt": "2026-12-29",
+      "updatedAt": "2026-12-30",
       "archived": false,
       "repository": "https://github.com/kirchDev/terraform-provider-linear",
       "links": [
@@ -6786,7 +6786,7 @@
       "technologies": ["go", "terraform", "opentofu"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-29",
+      "updatedAt": "2026-12-30",
       "archived": false,
       "repository": "https://github.com/kirchDev/terraform-provider-tcpshield",
       "links": [
@@ -7196,7 +7196,7 @@
       "technologies": ["github-actions", "github", "typescript", "node"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-29",
+      "updatedAt": "2026-12-30",
       "archived": false,
       "repository": "https://github.com/kirchDev/workflows",
       "links": [],
@@ -7376,7 +7376,7 @@
       "maturity": "wip",
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-29",
+      "updatedAt": "2026-12-30",
       "archived": false,
       "repository": "https://github.com/kirchDev/zunder",
       "links": [],
