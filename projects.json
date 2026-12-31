@@ -159,7 +159,7 @@
       "technologies": ["rust", "git", "github", "gitlab", "github-actions"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-30",
+      "updatedAt": "2026-12-31",
       "archived": false,
       "repository": "https://github.com/kirchDev/bumpthis",
       "links": [
@@ -904,7 +904,7 @@
       ],
       "license": "MIT",
       "stars": 1,
-      "updatedAt": "2026-12-30",
+      "updatedAt": "2026-12-31",
       "archived": false,
       "repository": "https://github.com/kirchDev/duxt",
       "links": [
@@ -1722,7 +1722,7 @@
       "maturity": "wip",
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-29",
+      "updatedAt": "2026-12-31",
       "archived": false,
       "repository": "https://github.com/kirchDev/gitignore-sync",
       "links": [],
@@ -1917,7 +1917,7 @@
       ],
       "license": "MIT",
       "stars": 2,
-      "updatedAt": "2026-12-28",
+      "updatedAt": "2026-12-31",
       "archived": false,
       "repository": "https://github.com/TitusKirch/glimpse",
       "version": "v0.16.3",
@@ -2864,7 +2864,7 @@
       "technologies": ["go", "laravel"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-30",
+      "updatedAt": "2026-12-31",
       "archived": false,
       "repository": "https://github.com/kirchDev/laravel-go-device-sessions",
       "links": [
@@ -3528,7 +3528,7 @@
       "technologies": ["go", "laravel"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-29",
+      "updatedAt": "2026-12-31",
       "archived": false,
       "repository": "https://github.com/kirchDev/laravel-go-pbac",
       "links": [
@@ -4166,7 +4166,7 @@
       "technologies": ["php", "laravel"],
       "license": "MIT",
       "stars": 1,
-      "updatedAt": "2026-12-29",
+      "updatedAt": "2026-12-31",
       "archived": false,
       "repository": "https://github.com/kirchDev/laravel-pbac",
       "links": [
@@ -4830,7 +4830,7 @@
       "technologies": ["rust", "laravel"],
       "license": "MIT",
       "stars": 0,
-      "updatedAt": "2026-12-29",
+      "updatedAt": "2026-12-31",
       "archived": false,
       "repository": "https://github.com/kirchDev/laravel-rust-notification-delivery",
       "links": [
