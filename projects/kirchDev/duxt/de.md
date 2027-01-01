@@ -1,6 +1,6 @@
-# Versionsübergreifende Dokumentation für Nuxt-Projekte
+# Versionierte Dokumentation aus den Repositories, die du schon hast
 
-Eine Nuxt-Schicht für Dokumentation aus mehreren Repositories und Versionen. Eine Quellenliste erzeugt Collections, URLs, Versionswechsel und Navigation, ohne dass jedes Projekt diese Struktur selbst aufbauen muss.
+Erweitere dein Nuxt-Projekt um duxt und aus den Markdown-Dateien in docs/ wird eine Website mit Theme, Suche und llms.txt. Binde weitere Repositories ein und veröffentliche mehrere Versionen nebeneinander.
 
 ## why
 

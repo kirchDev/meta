@@ -1,6 +1,6 @@
-# Welcher Commit bestimmt die nächste Version?
+# Wissen, was du veröffentlichst
 
-bumpthis liest Git-Tags und Conventional Commits, ermittelt die nächste Version und zeigt, welcher Commit den Ausschlag gibt. Aus denselben Änderungen entstehen das Changelog und der Release-PR.
+bumpthis liest Conventional Commits, sagt die nächste Version voraus, erklärt den Versionssprung und veröffentlicht das Release.
 
 ## why
 

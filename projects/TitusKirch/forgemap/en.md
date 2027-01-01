@@ -1,6 +1,6 @@
-# CLI for a tidy local repo layout
+# Every repository in its place
 
-Manages local clones in a fixed layout of server, organisation and repository name and builds search, mass sync and safe cleanup on top of it.
+forgemap clones each repository to <root>/<forge>/<namespace>/<repo>, across GitHub, GitLab, Gitea, Azure DevOps and plain Git, and finds it again from anywhere.
 
 ## why
 

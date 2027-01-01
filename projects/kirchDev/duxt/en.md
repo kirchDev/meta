@@ -1,6 +1,6 @@
-# Versioned documentation for Nuxt projects
+# Versioned docs, from the repositories you already have
 
-A Nuxt layer for documentation from multiple repositories and versions. One source list generates collections, URLs, version switching and navigation, without every project rebuilding that structure.
+Extend your Nuxt project with duxt and the Markdown in docs/ becomes a site with a theme, search and llms.txt. Bring in other repositories and publish several versions side by side.
 
 ## why
 

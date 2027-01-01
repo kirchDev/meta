@@ -1,6 +1,6 @@
-# Which commit decides the next version?
+# Know what you're releasing
 
-bumpthis reads Git tags and Conventional Commits, predicts the next version and shows which commit decided it. The same changes feed the changelog and release pull request.
+bumpthis reads Conventional Commits to predict the next version, explain the bump, and publish your release.
 
 ## why
 
