@@ -145,6 +145,7 @@
             "enum": [
               "npm",
               "packagist",
+              "crates",
               "opentofu",
               "terraform",
               "website",

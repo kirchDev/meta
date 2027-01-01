@@ -34,6 +34,7 @@ export type CategoryKey =
 export type LinkType =
   | 'npm'
   | 'packagist'
+  | 'crates'
   | 'opentofu'
   | 'terraform'
   | 'website'
