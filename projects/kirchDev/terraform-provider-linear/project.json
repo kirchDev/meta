@@ -5,6 +5,10 @@
   "technologies": ["go", "terraform", "opentofu", "linear"],
   "links": [
     {
+      "type": "opentofu",
+      "url": "https://search.opentofu.org/provider/kirchdev/linear"
+    },
+    {
       "type": "terraform",
       "url": "https://registry.terraform.io/providers/kirchDev/linear"
     }

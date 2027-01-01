@@ -3,5 +3,11 @@
   "kind": "oss",
   "category": "library",
   "maturity": "wip",
-  "technologies": ["rust"]
+  "technologies": ["rust"],
+  "links": [
+    {
+      "type": "crates",
+      "url": "https://crates.io/crates/zunder"
+    }
+  ]
 }

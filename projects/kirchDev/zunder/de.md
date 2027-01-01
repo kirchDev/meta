@@ -20,4 +20,4 @@ Das Beispiel zählt die Wörter und gibt 2 aus. zunder liest die Argumente ein u
 
 ## scope
 
-Das Beispiel liegt auf dem Entwicklungsbranch dev. Die Bibliothek auf crates.io und das Kommandozeilenwerkzeug auf npm sind noch nicht veröffentlicht.
+Das Beispiel liegt auf dem Entwicklungsbranch dev. Die Bibliothek gibt es auf crates.io, das Kommandozeilenwerkzeug auf npm ist noch nicht veröffentlicht.

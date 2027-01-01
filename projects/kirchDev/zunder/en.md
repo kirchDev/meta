@@ -20,4 +20,4 @@ The example counts the words and prints 2. zunder parses the arguments and write
 
 ## scope
 
-The example lives on the dev branch. The library has yet to ship on crates.io and the CLI on npm.
+The example lives on the dev branch. The library is on crates.io, the CLI has yet to ship on npm.

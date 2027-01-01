@@ -3,5 +3,11 @@
   "kind": "oss",
   "category": "cli",
   "maturity": "wip",
-  "technologies": ["typescript", "node", "pnpm", "git"]
+  "technologies": ["typescript", "node", "pnpm", "git"],
+  "links": [
+    {
+      "type": "crates",
+      "url": "https://crates.io/crates/gitignore-sync"
+    }
+  ]
 }

@@ -7,6 +7,10 @@
     {
       "type": "docs",
       "url": "https://docs.rs/laravel-rust-lexware-office"
+    },
+    {
+      "type": "crates",
+      "url": "https://crates.io/crates/laravel-rust-lexware-office"
     }
   ]
 }

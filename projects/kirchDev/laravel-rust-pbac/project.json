@@ -3,5 +3,14 @@
   "kind": "oss",
   "category": "laravel",
   "technologies": ["rust", "laravel"],
-  "links": [{ "type": "docs", "url": "https://docs.rs/laravel-rust-pbac" }]
+  "links": [
+    {
+      "type": "docs",
+      "url": "https://docs.rs/laravel-rust-pbac"
+    },
+    {
+      "type": "crates",
+      "url": "https://crates.io/crates/laravel-rust-pbac"
+    }
+  ]
 }
