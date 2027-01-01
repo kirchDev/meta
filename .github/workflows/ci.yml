@@ -22,4 +22,4 @@ permissions:
 jobs:
   check:
     name: CI
-    uses: kirchDev/workflows/.github/workflows/_ci-check.yml@17381dcb03641c3e720449c345afeefa1365a329 # v0.17.0
+    uses: kirchDev/workflows/.github/workflows/_ci-check.yml@794ad086b9cf6f31d468d3c8db3439153a351bda # v0.27.0
