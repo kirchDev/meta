@@ -1,6 +1,6 @@
-# Which commit decides the next version?
+# Know what you're releasing
 
-bumpthis reads Git tags and Conventional Commits, predicts the next version and shows which commit decided it. The same changes feed the changelog and release pull request.
+bumpthis reads Conventional Commits to predict the next version, explain the bump, and publish your release.
 
 ## why
 
@@ -27,14 +27,20 @@ If a fix and a feat follow the v1.3.2 tag, next proposes 1.4.0 under the default
 
 Git is required. Choose one of the following installation commands.
 
-```bash
+```brew
 brew install kirchdev/tap/bumpthis
+```
+
+```script
+curl -fsSL https://raw.githubusercontent.com/kirchDev/bumpthis/main/install.sh | sh
 ```
 
 ```npm
 npm install -g bumpthis
 ```
 
-```bash
+```cargo
 cargo install --locked bumpthis
 ```
+
+The script and Homebrew work on Linux and macOS. The script verifies where the download comes from and needs cosign and jq for that.

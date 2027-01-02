@@ -1,28 +1,27 @@
-# Schlanker, git-nativer Desktop-Client
+# Desktop-Client für Git mit Unterstützung für WSL
 
-Der vollständige Branch-Graph, Diffs und der git-Alltag in einer Oberfläche, die das echte git aufruft, WSL eingeschlossen.
+glimpse zeigt Branches, Verlauf und Diffs eines Repositorys und deckt die tägliche Arbeit mit Git ab. Die Anwendung nutzt dafür das Git, das auf deinem Rechner installiert ist.
 
 ## why
 
-Die meisten git-Oberflächen bauen git nach: Sie bringen eine eigene Implementierung mit und weichen dort ab, wo die eigene Konfiguration, Hooks oder Anmeldedaten ins Spiel kommen. Die anderen liefern einen kompletten Browser mit, nur um den Verlauf anzuzeigen.
+Manche Git-Oberflächen bringen eine eigene Git-Implementierung mit. Hooks, Signaturen oder Anmeldedaten können sich dort anders verhalten als im Terminal. Unter Windows kommt hinzu, dass Repositories oft in WSL liegen und mit dem Git der jeweiligen Distribution bearbeitet werden sollen.
 
-glimpse ruft das echte git-Binary auf und liest dessen Ausgabe. Damit gelten die eigene Konfiguration, die Hooks und die hinterlegten Anmeldedaten weiter, Signaturen funktionieren wie eingerichtet, und der Client speichert selbst keine Geheimnisse.
+glimpse ruft das installierte Git auf und liest dessen Ausgabe. Deine Konfiguration, Hooks und Anmeldedaten gelten damit unverändert. Zugangsdaten speichert glimpse nicht.
 
 ## features
 
-- **Klein und schnell** — die Anwendung nutzt die WebView des Betriebssystems, statt einen eigenen Browser mitzubringen; das spart Platz auf der Platte und Arbeitsspeicher im Betrieb.
-- **Git-nativ** — es wird nichts an git vorbeigeschrieben; Signaturen mit GPG oder SSH greifen, wenn sie eingerichtet sind, und per LFS verwaltete Dateien werden erkannt.
-- **WSL ohne Einrichtung** — ein Repository unter \\wsl$ wird automatisch über das git der jeweiligen Distribution bedient, eines unter einem Windows-Pfad über das Windows-git.
-- **Graph und Verlauf** — der vollständige Mehr-Branch-Graph, Suche nach Nachricht oder nach Inhalt, Signaturprüfung je Commit und eine Statistik über Beitragende und Aktivität.
-- **Diffs in jeder Form** — nebeneinander, vereinheitlicht oder als ganze Datei, mit Syntaxhervorhebung, Wort-Diff, einklappbaren unveränderten Bereichen, Bild-Diffs, Blame und Dateiverlauf.
-- **Bis auf die Zeile stagen** — nach Datei, Hunk oder einzelner Zeile, dazu Amend und ein Drei-Wege-Editor, der Konflikte Abschnitt für Abschnitt auflöst.
-- **Changelists** — offene Änderungen in benannte Gruppen legen und eine davon committen; die Zuordnung liegt als lesbare JSON-Datei im .git-Verzeichnis des Repositorys und ist über eine mitgelieferte CLI auch für Skripte und Agenten erreichbar.
-- **Fortgeschrittenes git** — Rebase interaktiv oder auf eine Referenz, geführtes Bisect, eine Reflog-Ansicht, die verlorene Stände zurückholt und die letzte Aktion rückgängig macht, Patches exportieren und anwenden, dazu Worktrees, Submodule und Sparse-Checkout.
+- **WSL** — Für ein Repository unter \\wsl$ verwendet glimpse automatisch das Git der passenden Distribution, für Windows-Pfade das Git von Windows.
+- **Graph und Verlauf** — Der Graph zeigt alle Branches. Commits lassen sich nach Nachricht oder geändertem Inhalt durchsuchen, und glimpse prüft ihre Signaturen.
+- **Diffs** — Änderungen siehst du nebeneinander, untereinander oder in der ganzen Datei, mit Syntaxhervorhebung und auch für Bilder. Blame und der Verlauf einzelner Dateien sind ebenfalls verfügbar.
+- **Stagen und Konflikte** — Du kannst ganze Dateien, Abschnitte oder einzelne Zeilen stagen. Konflikte löst du Abschnitt für Abschnitt in einem Drei-Wege-Editor.
+- **Changelists** — Offene Änderungen lassen sich in benannte Gruppen aufteilen und einzeln committen.
+- **Rebase und Wiederherstellung** — glimpse unterstützt interaktives Rebase, Bisect, Worktrees und Submodule. Über das Reflog holst du verlorene Stände zurück.
+- **Kommandozeile** — Die meisten Funktionen gibt es auch als Befehl mit JSON-Ausgabe, etwa für Skripte und Coding-Agenten.
 
 ## scope
 
-Ein git-Client, kein Forge-Client: Mit dem Remote spricht glimpse ausschließlich über git, also fetch, pull und push. Pull Requests und Issues bekommen keine Ansicht; die bleiben im Browser.
+glimpse ist ein Client für Git und nicht für GitHub oder GitLab. Mit dem Server kommuniziert es nur über Git-Befehle wie fetch, pull und push. Pull Requests und Issues bearbeitest du weiterhin im Browser.
 
 ## install
 
-Die zum System passende Datei herunterladen und ausführen; ab da hält sich die Anwendung über den eingebauten Updater selbst aktuell. Einen Paketmanager-Eintrag gibt es nicht.
+Lade die Datei für dein System herunter und installiere sie. Neue Versionen spielt glimpse danach über den eingebauten Updater ein. Die Windows-Version ist noch nicht signiert, deshalb kann beim ersten Start eine Warnung von SmartScreen erscheinen.

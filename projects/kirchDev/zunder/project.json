@@ -2,6 +2,15 @@
   "$schema": "../../../schema/project.schema.json",
   "kind": "oss",
   "category": "library",
-  "maturity": "wip",
-  "technologies": ["rust"]
+  "technologies": ["rust"],
+  "links": [
+    {
+      "type": "docs",
+      "url": "https://docs.rs/zunder"
+    },
+    {
+      "type": "crates",
+      "url": "https://crates.io/crates/zunder"
+    }
+  ]
 }

@@ -5,6 +5,10 @@
   "technologies": ["php", "laravel"],
   "links": [
     {
+      "type": "docs",
+      "url": "https://laravel-pbac.duxt.page/php"
+    },
+    {
       "type": "packagist",
       "url": "https://packagist.org/packages/kirchdev/laravel-pbac"
     }

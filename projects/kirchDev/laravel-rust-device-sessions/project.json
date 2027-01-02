@@ -4,6 +4,13 @@
   "category": "laravel",
   "technologies": ["rust", "laravel"],
   "links": [
-    { "type": "docs", "url": "https://docs.rs/laravel-rust-device-sessions" }
+    {
+      "type": "docs",
+      "url": "https://docs.rs/laravel-rust-device-sessions"
+    },
+    {
+      "type": "crates",
+      "url": "https://crates.io/crates/laravel-rust-device-sessions"
+    }
   ]
 }

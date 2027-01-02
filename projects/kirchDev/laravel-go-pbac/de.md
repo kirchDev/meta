@@ -1,42 +1,42 @@
-# Policy-basierte Zugriffssteuerung für Laravel for Go
+# Rollen und Berechtigungen für Laravel for Go, global oder je Team
 
-Rollen, Berechtigungen, Mandantentrennung und nachvollziehbare Entscheidungen für Laravel for Go, auf demselben Schema wie das PHP-Paket laravel-pbac.
+Mit laravel-go-pbac vergibst du Rollen für die ganze Anwendung, eine Organisation oder ein Team. Deine Policies fragen das Paket, ob ein Zugriff erlaubt ist.
 
 ## why
 
-Berechtigungsprüfungen wachsen in einer Go-Anwendung genauso in den Code hinein wie in PHP: hier eine Abfrage auf die Rolle, im nächsten Handler ein Vergleich auf die Organisation. Laravel for Go kennt kein globales Gate, an das sich eine zentrale Antwort hängen ließe, also muss die Entscheidung bis in die Policies selbst reichen.
+Jemand ist Mitglied in einem Team, leitet ein anderes und darf im Rest der Organisation nur lesen. Sind solche Regeln über Handler und Policies verteilt, lässt sich später schwer beantworten, warum ein Zugriff erlaubt war.
 
-Dieses Paket liefert ihnen diese Antwort. Eine Policy fragt PBAC und behält ihre eigene Regel für jede Fähigkeit, die PBAC noch nicht verwaltet; so lässt sich Fähigkeit für Fähigkeit umstellen. Weil die Migrationen dieselben Namen, Tabellen und Spalten wie laravel-pbac tragen, können eine PHP- und eine Go-Anwendung gegen dieselbe Datenbank autorisieren.
+laravel-go-pbac speichert Rollen und Berechtigungen in der Datenbank und beantwortet die Prüfungen aus deinen Policies. Was dort nicht als Berechtigung angelegt ist, entscheidet weiterhin deine eigene Regel. So kannst du eine bestehende Anwendung schrittweise umstellen.
 
 ## quickstart
 
 ```go
-editor, err := pbac.FindOrCreateRole(ctx, "editor")
-err = editor.GivePermissionTo(ctx, "posts.update")
-err = pbac.AssignRole(ctx, &user, editor)
+// Fehlerprüfungen sind hier ausgelassen
+member, err := pbac.FindOrCreateRoleIn(ctx, pbac.In(team), "member")
+err = member.GivePermissionTo(ctx, "repositories.write")
+err = pbac.AssignRoleIn(ctx, pbac.In(team), dana, member)
 
-pbac.Allows(ctx, &user, "posts.update")                       // true, für jeden Beitrag
-pbac.Allows(ctx, &user, "posts.update", pbac.TargetOf(&post)) // true
-pbac.Inspect(ctx, &user, "posts.update")                      // *Decision samt Entscheidungsweg
+inTeam, err := pbac.WithContexts(ctx, team)
+allowed, err := pbac.Allows(inTeam, dana, "repositories.write", pbac.TargetOf(repository)) // true
 ```
 
-Jedes Modell kann Rollen tragen: Das Paket liest dessen Morph-Typ und Primärschlüssel, ohne Einbettung oder Interface.
+Dana ist Mitglied des Teams und darf deshalb in dessen Repositories schreiben. Mit WithContexts gibst du an, in welchem Kontext geprüft wird.
 
 ## features
 
-- **Rollen und Berechtigungen** — Vergaben gelten für alle Modelle oder für ein einzelnes Zielmodell, mit Integer-, UUID- oder ULID-Schlüsseln.
-- **Mandantentrennung** — die Organisation reist im Context mit, sodass ein Geltungsbereich mit seinem Context endet und nie in eine andere Anfrage überläuft.
-- **Einbindung in Policies** — pbac.Ability und pbac.AbilityOr liefern eine fertige auth.Ability; Fähigkeiten ohne Berechtigungszeile bleiben bei der eigenen Regel.
-- **Cache je Anfrage** — wiederholte Prüfungen innerhalb einer Anfrage, eines Jobs oder Befehls kosten nichts, und jeder Schreibvorgang über das Paket verwirft sie.
-- **Nachvollziehbare Entscheidungen** — jede Entscheidung trägt ihren Grund und die Schritte dahin, in Produktion geschwärzt; strukturiertes Logging über slog ist optional.
-- **Konfigurierbares Schema** — Tabellennamen, Spaltennamen und Schlüsseltypen, gelesen beim Ausführen der Migrationen.
-- **Gemeinsame Datenbank mit laravel-pbac** — dieselben Tabellen, dieselben Migrationsnamen; abzustimmen ist nur der Morph-Typ.
+- **Rollen je Kontext** — Eine Rolle gilt überall oder gehört zu einer Organisation, einem Team oder einem anderen Modell. Zwei Teams können je eine Rolle member mit unterschiedlichen Berechtigungen haben.
+- **Begrenzte Berechtigungen** — Eine Berechtigung lässt sich auf einen einzelnen Datensatz begrenzen oder an eine Bedingung knüpfen, zum Beispiel nur für eigene Beiträge.
+- **Regeln für alle** — Gespeicherte Regeln verbieten oder erlauben etwas unabhängig von der Rolle. Ein Verbot gilt auch für Administratoren und lässt sich ohne Deployment abschalten.
+- **Vererbung über Teams** — Ist die Vererbung aktiviert, gibt ein Team seine Rollen an die Mitglieder weiter, auf Wunsch nur an die Teamleitung.
+- **Begründete Entscheidungen** — Zu jeder Entscheidung kannst du den Grund und die einzelnen Schritte abrufen. In Produktion sind die Details standardmäßig ausgeblendet.
+- **Cache je Anfrage** — Wiederholte Prüfungen nutzen gemerkte Ergebnisse. Eine entzogene Berechtigung wirkt spätestens bei der nächsten Anfrage.
+- **Gemeinsame Datenbank** — Eine PHP-Anwendung mit laravel-pbac und eine Go-Anwendung können dieselben Rollen und Berechtigungen nutzen. Schema-Einstellungen und Modellnamen müssen dafür übereinstimmen.
 
 ## scope
 
-Einen Gate-Hook gibt es nicht, denn Laravel for Go prüft Fähigkeiten über Policy-Funktionen: Eine Policy muss pbac.Ability oder pbac.AbilityOr aufrufen, um eine Antwort zu bekommen. Der Cache lebt nur für eine Arbeitseinheit und hat keinen gemeinsamen Store dahinter. Wird ein Modell mit Rollen gelöscht, bleiben seine Rollenzuweisungen stehen, weil kein Fremdschlüssel eine polymorphe Spalte erreicht; sie lassen sich beim Löschen mit pbac.SyncRoles entfernen oder regelmäßig aufräumen.
+Berechtigungen vergibst du über Rollen; eine direkte Vergabe an einzelne Benutzer und Wildcards gibt es nicht. Welches Team zu welcher Organisation gehört, weiß das Paket nicht. Deine Anwendung gibt bei jeder Prüfung an, welcher Kontext zählt.
 
-Wer von spatie/laravel-permission umsteigt, findet einen optionalen Konsolenbefehl für die Datenübernahme und einen eigenen Leitfaden zu den Unterschieden.
+Für den Umstieg von spatie/laravel-permission gibt es eine Anleitung und einen Befehl, der die Daten übernimmt.
 
 ## install
 
@@ -49,4 +49,4 @@ go get github.com/kirchDev/laravel-go-pbac
 Packages: []laravel.Package{pbac.New()},
 ```
 
-Die Migrationen laufen beim nächsten laravel migrate mit den eigenen. Tabellennamen, Spaltennamen und Schlüsseltypen gehören vorher in die Konfiguration, weil die Migrationen sie fest ins Schema schreiben.
+Das Paket braucht Go ab 1.27. Lege Tabellennamen und Schlüsseltypen fest, bevor du laravel migrate ausführst, weil sie fest ins Schema übernommen werden.

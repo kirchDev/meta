@@ -1,12 +1,12 @@
-# OpenTofu / Terraform provider for Linear
+# OpenTofu and Terraform provider for Linear
 
-Manage your Linear workspace as code: teams, labels, workflow states, views, git automation and workspace settings, reconciled by OpenTofu.
+With this provider for OpenTofu and Terraform you manage a Linear workspace as code. This includes teams, labels, statuses, views, Git automation and webhooks.
 
 ## why
 
-A Linear team is more than its name: its own workflow states, labels at several levels, shared views and git automation per event. Setting up another team the same way means clicking all of it again in the UI.
+A team in Linear has its own statuses, labels, views and rules for Git automation. For another team with the same structure, you have to create all of that again in the UI.
 
-As code a team is a module: described once, applied again with different values for the next one. And what makes up a team sits together; the UI spreads it across several settings dialogs.
+With the provider you describe this structure once and use it for several teams. Before every change, the plan shows what will change in Linear.
 
 ## quickstart
 
@@ -22,19 +22,19 @@ resource "linear_custom_view" "in_review" {
 }
 ```
 
-A shared view as code, versioned and reviewable like the rest of the infrastructure.
+The example creates a shared view with all started issues for a team.
 
 ## features
 
-- **Views included** — with team, project and initiative scope; filters are expressed as JSON and compared semantically, so a server-normalised filter does not read as drift.
-- **Full workspace settings** — every field the API accepts, not just a convenient subset of them.
-- **Git automation per event** — draft, start, review, mergeable and merge are one resource instance each instead of one block for all five, and each can be imported individually.
-- **Webhooks as resources** — the callback Linear fires when subscribed resources change is declared like everything else, scoped to a single team or to every public team.
-- **Releases covered** — release pipelines and their stages are resources too.
+- **Views** — You specify filters for issues, projects and initiatives as JSON. A different notation of the same filter does not count as a change.
+- **Git automation** — For every pull request event you define which status the issue gets. Separate rules are possible for individual target branches.
+- **Workspace settings** — You specify only the settings you want to manage. All others stay unchanged.
+- **Webhooks** — Webhooks apply to a single team or to all public teams.
+- **Releases** — Release pipelines and their stages are available as resources too.
 
 ## scope
 
-The provider covers workspace configuration and stops there. Issues, projects, initiatives, documents and comments are content: they belong in Linear's UI and its API, not in a state file.
+The provider manages the configuration of the workspace. You still edit content such as issues, projects, documents and comments in Linear. An API key is valid for one workspace. For further ones you set up the provider several times.
 
 ## install
 
@@ -42,13 +42,12 @@ The provider covers workspace configuration and stops there. Issues, projects, i
 terraform {
   required_providers {
     linear = {
-      source  = "kirchdev/linear"
-      version = "~> 0.1"
+      source = "kirchdev/linear"
     }
   }
 }
 
-provider "linear" {
-  token = var.linear_token # or set LINEAR_TOKEN
-}
+provider "linear" {} # reads LINEAR_TOKEN
 ```
+
+Then run tofu init or terraform init. The provider has not reached version 1.0 yet, so you should specify a fixed version in production.

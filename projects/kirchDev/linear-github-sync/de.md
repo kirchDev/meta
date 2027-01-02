@@ -1,20 +1,21 @@
-# Schließt die Lücken der Linear-GitHub-Synchronisation
+# Ergänzung zur Synchronisation zwischen Linear und GitHub
 
-Ein Cloudflare Worker, der nachträgt, was der eingebaute Abgleich zwischen Linear und GitHub nicht überträgt: von der Priorität bis zum Stand der Agenten-Arbeit.
+linear-github-sync überträgt Angaben, die bei der eingebauten Synchronisation von Linear und GitHub fehlen, etwa die Priorität eines Issues. Der Dienst läuft als Cloudflare Worker.
 
 ## why
 
-Der native Abgleich spiegelt Issues, Labels und Status. Was auf der einen Seite ein Feld und auf der anderen ein Label ist, hat dabei kein Gegenstück: Die in Linear gepflegte Priorität taucht auf GitHub nicht auf, und wenn mehrere Repositories in dasselbe Linear-Team synchronisieren, ist dort nicht erkennbar, aus welchem ein Issue stammt.
+Linear kann Issues und Labels mit GitHub synchronisieren. Die Priorität ist in Linear aber ein eigenes Feld, für das es auf GitHub keine Entsprechung gibt. Synchronisieren mehrere Repositories mit demselben Linear-Team, ist dort außerdem nicht zu sehen, aus welchem Repository ein Issue stammt.
 
-Der Worker trägt das nach. Er hört auf Linears Webhooks, gleicht bei jeder Änderung ab und schreibt, was dem jeweils anderen System fehlt: Felder werden zu Labels, Labels zu Workflow-States, die Herkunft zu einem Label am Linear-Issue.
+Der Worker ergänzt diese Angaben als Labels. Dazu prüft er ein Issue bei jeder Änderung in Linear und schreibt nur, was auf einer der beiden Seiten abweicht.
 
 ## features
 
-- **Priorität als Label, auf beiden Seiten** — die in Linear gesetzte Priorität wird als priority-Label auf das GitHub-Issue und das Linear-Issue geschrieben; bringt ein neues GitHub-Issue schon eines mit, füllt es umgekehrt das Linear-Feld.
-- **Quell-Repository als Linear-Label** — synchronisierte Issues erhalten ein repo-Label mit Eigentümer und Name, ohne zusätzliche Konfiguration.
-- **Brücke zum Agenten-Workflow** — ai-Labels, mit denen Coding-Agents ihren Bearbeitungsstand am GitHub-Issue markieren, spiegeln sich in Linear-Workflow-States und auf den verknüpften Pull Requests; abgeschlossene Issues räumen ihre ai-Labels auf beiden Seiten ab.
-- **Webhook plus Backstop** — ein Linear-Webhook gleicht Änderungen sofort ab, ein Lauf alle fünf Minuten fängt verlorene Ereignisse.
+- **Priorität** — Die in Linear gesetzte Priorität erscheint auf GitHub als Label. Hat ein neues GitHub-Issue bereits ein solches Label, übernimmt Linear den Wert.
+- **Herkunft** — Synchronisierte Issues erhalten in Linear ein Label mit dem Namen ihres Repositories.
+- **Status von Coding-Agenten** — Coding-Agenten markieren ihren Bearbeitungsstand mit Labels. Der Worker setzt den passenden Status in Linear und überträgt das Label auf offene Pull Requests.
+- **Triage** — Wird ein Issue auf GitHub eingeordnet, verlässt es auch in Linear die Triage.
+- **Regelmäßiger Abgleich** — Änderungen verarbeitet der Worker sofort über einen Webhook. Alle fünf Minuten holt er Ereignisse nach, die dabei verloren gegangen sind.
 
 ## scope
 
-Ersetzt den nativen Abgleich nicht, sondern setzt ihn voraus: Issues spiegelt weiterhin Linears eigene GitHub-Integration, und die Verknüpfung der beiden Seiten stellt der Worker nicht selbst her. Er liest sie nur und holt nach, was auf dem Weg verloren geht.
+Die Issues selbst überträgt weiterhin die GitHub-Integration von Linear. Der Worker nutzt die Verknüpfungen, die sie anlegt, und erstellt keine eigenen.

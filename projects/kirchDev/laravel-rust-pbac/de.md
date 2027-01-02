@@ -1,45 +1,42 @@
-# Policy-basierte Zugriffssteuerung für laravel-rust
+# Rollen und Berechtigungen für Laravel for Rust, global oder je Team
 
-Rollen und Berechtigungen für laravel-rust-Anwendungen, mit Mandantentrennung, einem Cache je Anfrage und einem Entscheidungsweg hinter jeder Prüfung. Das Schema teilt das Crate mit dem PHP-Paket laravel-pbac, sodass eine Rust- und eine PHP-Anwendung gegen dieselbe Datenbank autorisieren können.
+Mit laravel-rust-pbac vergibst du Rollen für die ganze Anwendung, eine Organisation oder ein Team. Deine Policies fragen das Paket, ob ein Zugriff erlaubt ist.
 
 ## why
 
-Sobald eine Anwendung mehr als eine Rolle kennt, wachsen die Berechtigungsprüfungen in den Code hinein: hier eine Abfrage auf die Rolle, dort ein Vergleich auf die Organisation, dazu die eine oder andere Sonderregel. Wer später beantworten soll, warum ein Benutzer etwas darf, muss die halbe Anwendung lesen.
+Jemand ist Mitglied in einem Team, leitet ein anderes und darf im Rest der Organisation nur lesen. Sind solche Regeln über Handler und Policies verteilt, lässt sich später schwer beantworten, warum ein Zugriff erlaubt war.
 
-Dieses Crate bündelt die Entscheidung in einem Service. laravel-rust hat kein globales Gate, also fragt eine Policy über Pbac::access nach und behält ihre eigene Regel für jede Fähigkeit, die keine Berechtigungszeile nennt. Vorhandene Policies entscheiden weiter, bis eine Berechtigung übernimmt.
+laravel-rust-pbac speichert Rollen und Berechtigungen in der Datenbank und beantwortet die Prüfungen aus deinen Policies. Was dort nicht als Berechtigung angelegt ist, entscheidet weiterhin deine eigene Regel. So kannst du eine bestehende Anwendung schrittweise umstellen.
 
 ## quickstart
 
 ```rust
-use laravel_pbac::{HasRoles, Pbac, Role, Target};
+use laravel_pbac::{HasRoles, Pbac, Place, Role, Target, with_contexts};
 
-let editor = Role::find_or_create("editor", None).await?;
-editor.give_permission_to("posts.update", None).await?;
-user.assign_role(&editor).await?;
+let member = Role::find_or_create("member", Place::of(&team)).await?;
+member.give_permission_to("repositories.write", None).await?;
+dana.assign_role(&member, Place::of(&team)).await?;
 
 let pbac = laravel::resolve::<Pbac>().await?;
-pbac.allows(&user, "posts.update", None).await?;                    // true
-pbac.allows(&user, "posts.update", Some(Target::of(&post))).await?; // true: die Freigabe gilt für jeden Beitrag
-pbac.inspect(&user, "posts.update", None).await?;                   // Some(Decision) samt Entscheidungsweg
+let target = Target::of(&repository).in_contexts([&team]);
+with_contexts([&team], pbac.allows(&dana, "repositories.write", Some(target))).await?; // true
 ```
 
-Jedes #[model] trägt Rollen über das Trait HasRoles, ohne Derive und ohne Attribut. Eine Freigabe kann statt aller Modelle auch ein einzelnes betreffen.
+Dana ist Mitglied des Teams und darf deshalb in dessen Repositories schreiben. Mit with_contexts gibst du an, in welchem Kontext geprüft wird.
 
 ## features
 
-- **Mandantentrennung** — organisationsgebundene Rollen gelten innerhalb von with_organisation zusätzlich zu den globalen; der Geltungsbereich hängt am Task, endet mit dem umschlossenen Future und läuft nie in eine andere Anfrage über.
-- **Policy-Anbindung** — Pbac::access liefert ein Access von laravel-rust, das eine #[policy]-Methode direkt zurückgeben kann.
-- **Entscheidungs-Cache je Anfrage** — wiederholte Prüfungen innerhalb einer Anfrage kosten nichts; jeder Schreibvorgang über das Crate verwirft den Cache, und Queue-Jobs oder Befehle können ihn ebenfalls nutzen.
-- **Nachvollziehbare Entscheidungen** — jede Entscheidung trägt einen Grund-Code und die Schritte dorthin, in Produktion geschwärzt, auf Wunsch strukturiert protokolliert, nur Ablehnungen oder alle.
-- **Befehle für den Start** — pbac:role:assign und pbac:role:revoke vergeben und entziehen Rollen auf der Kommandozeile, sodass der erste Administrator eine Datenoperation ist und keine Migration; sind Organisationen aktiviert, wird der Geltungsbereich immer angegeben, nie erraten.
-- **Konfigurierbares Schema** — Tabellennamen, Spaltennamen und Schlüsseltypen als Integer, UUID oder ULID; der Provider prüft die Namen beim Start, sodass ein unbrauchbarer das Deployment stoppt statt der ersten Anfrage.
-- **Gemeinsame Datenbank mit laravel-pbac** — gleiche Tabellen, gleiche Migrationsnamen, daher kann jede der beiden Anwendungen zuerst migrieren; abzustimmen ist nur der Morph-Typ der Benutzer.
+- **Rollen je Kontext** — Eine Rolle gilt überall oder gehört zu einer Organisation, einem Team oder einem anderen Modell. Zwei Teams können je eine Rolle member mit unterschiedlichen Berechtigungen haben.
+- **Begrenzte Berechtigungen** — Eine Berechtigung lässt sich auf einen einzelnen Datensatz begrenzen oder an eine Bedingung knüpfen, zum Beispiel nur für eigene Beiträge.
+- **Regeln für alle** — Gespeicherte Regeln verbieten oder erlauben etwas unabhängig von der Rolle. Ein Verbot gilt auch für Administratoren und lässt sich ohne Deployment abschalten.
+- **Vererbung über Teams** — Ist die Vererbung aktiviert, gibt ein Team seine Rollen an die Mitglieder weiter, auf Wunsch nur an die Teamleitung.
+- **Begründete Entscheidungen** — Zu jeder Entscheidung kannst du den Grund und die einzelnen Schritte abrufen. In Produktion sind die Details standardmäßig ausgeblendet.
+- **Cache je Anfrage** — Wiederholte Prüfungen nutzen gemerkte Ergebnisse. Eine entzogene Berechtigung wirkt spätestens bei der nächsten Anfrage.
+- **Gemeinsame Datenbank** — Eine PHP-Anwendung mit laravel-pbac und eine Rust-Anwendung können dieselben Rollen und Berechtigungen nutzen. Schema-Einstellungen und Modellnamen müssen dafür übereinstimmen.
 
 ## scope
 
-Das Crate gibt sich nicht als Gate aus. Policies fragen es ausdrücklich, und eine Fähigkeit ohne Berechtigungszeile bleibt unentschieden, damit die eigenen Regeln weiter greifen; wer manage_existing_permissions_only abschaltet, verweigert solche Fähigkeiten stattdessen. Die Suche einer Rolle nach Namen überschreitet nie den Geltungsbereich: Sind Organisationen aktiviert, schlägt sie außerhalb von with_organisation fehl, statt still eine gleichnamige globale Rolle zu greifen.
-
-Wird ein Benutzer gelöscht, verschwinden seine Rollenzuweisungen nicht automatisch, weil die polymorphe Seite keinen Fremdschlüssel hat, über den gelöscht werden könnte. Sie gehören beim Löschen mit entfernt oder regelmäßig aufgeräumt.
+Berechtigungen vergibst du über Rollen; eine direkte Vergabe an einzelne Benutzer und Wildcards gibt es nicht. Welches Team zu welcher Organisation gehört, weiß das Paket nicht. Deine Anwendung gibt bei jeder Prüfung an, welcher Kontext zählt.
 
 ## install
 
@@ -47,18 +44,12 @@ Wird ein Benutzer gelöscht, verschwinden seine Rollenzuweisungen nicht automati
 cargo add laravel-rust-pbac
 ```
 
-Einen eigenen Datenbanktreiber bringt das Crate nicht mit; es nutzt den, den die Anwendung in laravel-rust aktiviert. Danach wird der Provider registriert, der Konfiguration, Migrationen, beide Befehle, den Cache je Anfrage und den Pbac-Service mitbringt:
-
 ```rust
 use laravel::prelude::*;
 
-fn main() -> ExitCode {
-    Application::configure()
-        .with_providers(|providers| {
-            providers.add(laravel_pbac::PbacServiceProvider);
-        })
-        .run()
-}
+let app = Application::configure().with_providers(|providers| {
+    providers.add(laravel_pbac::PbacServiceProvider);
+});
 ```
 
-Die Migrationen laufen beim nächsten migrate mit den eigenen. Tabellennamen, Spaltennamen und Schlüsseltypen gehören vorher in die Konfiguration, weil die Migrationen sie fest ins Schema schreiben.
+Das Paket braucht Rust ab 1.99. Den Datenbanktreiber aktivierst du in deiner Anwendung über laravel-rust. Lege Tabellennamen und Schlüsseltypen vor der ersten Migration fest, weil sie fest ins Schema übernommen werden.

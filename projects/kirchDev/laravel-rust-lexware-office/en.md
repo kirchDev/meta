@@ -1,10 +1,12 @@
-# Lexware Office for Laravel in Rust
+# API client for Lexware Office in Laravel for Rust
 
-Connect Laravel for Rust to Lexware Office. The asynchronous client lets you manage contacts, issue invoices and download the corresponding documents as PDF or XML.
+With laravel-rust-lexware-office you create contacts and invoices in Lexware Office (formerly lexoffice), download documents and react to invoice status changes.
 
 ## why
 
-A customer portal needs to offer invoices for download. For an XRechnung, the API can return XML while the PDF serves as a preview. The client returns the file and its media type together so the portal can serve it with the right filename.
+A customer portal needs to offer invoices for download. For an XRechnung, the API can return XML while the PDF serves as a preview.
+
+The client returns the file together with its media type, so the portal can name and serve it correctly.
 
 ## quickstart
 
@@ -20,10 +22,16 @@ MediaType::Any leaves the format open. The example prints the media type receive
 
 ## features
 
-- **Typed documents** — Quotations, invoices and credit notes have distinct types. Decimal preserves the precision of prices, quantities and tax rates.
-- **Streaming queries** — Fetch contacts and vouchers one page at a time and stop the stream when you find the record you need.
-- **Shared rate limit** — Workers can count requests per API key through the same cache.
-- **Webhooks** — Once the receiver has verified the signature, a listener can pick up the invoice ID from a status change event.
+- **Sales documents** — Quotations, invoices and credit notes can be created as drafts or finalised straight away. Depending on the document, you can download the PDF or the electronic invoice.
+- **Bookkeeping** — You can record vouchers, attach files, search the voucher list and look up the payments of a voucher.
+- **Loading page by page** — When you iterate over contacts and vouchers, the client fetches the next page only when it is needed.
+- **Exact decimal values** — Amounts, quantities and tax rates keep their decimal places when read and written.
+- **Shared rate limit** — Workers using the same API key count their requests through a shared cache.
+- **Webhooks** — The package verifies the signature and dispatches an event. When an invoice status changes, it contains the ID of the invoice.
+
+## scope
+
+A webhook may arrive more than once. Your listener therefore has to check whether a follow-up action for the invoice is already done. The Lexware voucher list returns at most 10,000 entries per query; split larger exports by date range.
 
 ## install
 
@@ -40,4 +48,4 @@ let application = Application::configure().with_providers(|providers| {
 });
 ```
 
-The crate requires Rust 1.99 or later, Laravel for Rust 0.7 and the OpenSSL development libraries. Set LEXWARE_OFFICE_API_KEY to the organisation’s API key.
+The package requires Rust 1.99 or later and the OpenSSL development libraries. Set LEXWARE_OFFICE_API_KEY to the API key of your organisation.

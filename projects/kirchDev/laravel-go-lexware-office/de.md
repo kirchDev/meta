@@ -1,10 +1,12 @@
-# Lexware Office für Laravel in Go
+# API-Client für Lexware Office in Laravel for Go
 
-Fragt offene Posten ab, schreibt Rechnungen und verarbeitet signierte Webhooks. Der Client steht in Handlern, Jobs und Konsolenbefehlen über den Laravel-Kontext bereit.
+Mit laravel-go-lexware-office legst du Kontakte und Rechnungen in Lexware Office (früher lexoffice) an, lädst Belege herunter und reagierst auf Änderungen am Rechnungsstatus.
 
 ## why
 
-Ein Job soll alle offenen Belege einer Organisation durchgehen. Die API liefert die Treffer seitenweise, und andere Worker nutzen denselben API-Schlüssel. Der Client lädt die nächste Seite bei Bedarf und stimmt das Anfragelimit über einen gemeinsamen Cache ab.
+Ein Job soll alle offenen Belege einer Organisation durchgehen. Die API liefert die Treffer seitenweise, und andere Worker nutzen denselben API-Schlüssel.
+
+Der Client lädt die nächste Seite bei Bedarf und stimmt das Anfragelimit über einen gemeinsamen Cache ab.
 
 ## quickstart
 
@@ -30,14 +32,16 @@ Die Schleife gibt für jeden offenen Beleg mit Restbetrag die ID und den Betrag 
 
 ## features
 
-- **Belegsuche** — Nach Status, Belegart, Kontakt oder Zeitraum filtern und die Treffer direkt mit range durchlaufen.
-- **Dezimalwerte** — Beträge, Mengen und Steuersätze behalten beim Lesen und Schreiben ihre Nachkommastellen.
-- **Verkaufsbelege** — Angebote und Rechnungen als Entwurf anlegen, abschließen und als Datei abrufen.
-- **Statusänderungen** — Der Webhook-Empfänger prüft die Signatur und reicht das Ereignis an registrierte Listener weiter.
+- **Verkaufsbelege** — Angebote, Rechnungen und Gutschriften lassen sich als Entwurf anlegen oder direkt abschließen. Herunterladen kannst du je nach Beleg das PDF oder die E-Rechnung.
+- **Buchhaltung** — Du kannst Belege erfassen, Dateien anhängen, die Belegliste durchsuchen und Zahlungen zu einem Beleg abrufen.
+- **Seitenweises Laden** — Beim Durchlaufen von Kontakten und Belegen lädt der Client die nächste Seite erst, wenn sie gebraucht wird.
+- **Genaue Dezimalwerte** — Beträge, Mengen und Steuersätze behalten beim Lesen und Schreiben ihre Nachkommastellen.
+- **Gemeinsames Anfragelimit** — Worker mit demselben API-Schlüssel zählen ihre Anfragen über einen gemeinsamen Cache.
+- **Webhooks** — Das Paket prüft die Signatur und löst ein Event aus. Bei einem geänderten Rechnungsstatus enthält es die ID der Rechnung.
 
 ## scope
 
-Lexware liefert höchstens 10.000 Einträge pro Abfrage der Belegliste. Für größere Exporte lässt sich der Zeitraum in mehrere Abfragen aufteilen.
+Ein Webhook kann mehrfach eintreffen. Dein Listener muss deshalb prüfen, ob eine Folgeaktion für die Rechnung schon erledigt ist. Die Belegliste von Lexware liefert höchstens 10.000 Einträge pro Abfrage; größere Exporte teilst du nach Zeitraum auf.
 
 ## install
 
@@ -45,4 +49,9 @@ Lexware liefert höchstens 10.000 Einträge pro Abfrage der Belegliste. Für gr�
 go get github.com/kirchDev/laravel-go-lexware-office
 ```
 
-Das Paket setzt Go ab 1.27 und Laravel für Go voraus. In bootstrap/app.go wird lexwareoffice.New() in die Liste der Packages aufgenommen. LEXWARE_OFFICE_API_KEY enthält den API-Schlüssel der Organisation.
+```go
+// bootstrap/app.go
+Packages: []laravel.Package{lexwareoffice.New()},
+```
+
+Das Paket braucht Go ab 1.27. Den API-Schlüssel deiner Organisation trägst du als LEXWARE_OFFICE_API_KEY ein.

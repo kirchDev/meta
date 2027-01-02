@@ -1,6 +1,6 @@
-# Versioned documentation for Nuxt projects
+# Versioned docs, from the repositories you already have
 
-A Nuxt layer for documentation from multiple repositories and versions. One source list generates collections, URLs, version switching and navigation, without every project rebuilding that structure.
+Extend your Nuxt project with duxt and the Markdown in docs/ becomes a site with a theme, search and llms.txt. Bring in other repositories and publish several versions side by side.
 
 ## why
 
@@ -34,6 +34,18 @@ duxt is a layer for Nuxt Content, not a general CMS or documentation service. Co
 
 ```pnpm
 pnpm add -D @kirchdev/duxt
+```
+
+```npm
+npm install -D @kirchdev/duxt
+```
+
+```yarn
+yarn add -D @kirchdev/duxt
+```
+
+```bun
+bun add -D @kirchdev/duxt
 ```
 
 The layer is included through extends in the Nuxt configuration. Further sources and versions live under the duxt key in app.config.ts.

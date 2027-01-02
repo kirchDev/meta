@@ -1,12 +1,12 @@
-# TUI for environment files
+# Compare all .env files of a project in the terminal
 
-Every .env file of a project side by side in one matrix, one view for the whole set of variables instead of one file at a time.
+envprism shows the .env files of a project side by side in a table. You can see where a variable is missing or differs, and change the values right there.
 
 ## why
 
-Most projects accumulate a fistful of env files, from .env through .env.example to .env.staging and .env.production, and there is no good way to see them together. You diff two at a time, miss the third, and ship a deploy that is missing exactly one variable. The example file goes stale because nobody updates it when a key is added.
+Many projects have several .env files, such as .env, .env.example, .env.staging and .env.production. A normal diff only compares two of them. If a new variable is missing from one of the others, it often goes unnoticed until after the deployment.
 
-envprism treats the whole set as one thing: every file a column, every variable a row. The gaps jump out, because one key is missing here, one value drifts there, and another is still a placeholder.
+envprism shows each file as a column and each variable as a row. This lets you check all environments at once.
 
 ## quickstart
 
@@ -14,27 +14,25 @@ envprism treats the whole set as one thing: every file a column, every variable 
 bunx envprism
 ```
 
-Finds every .env* file in the current directory and opens them as a matrix. No install, no configuration.
+The command opens all .env files in the current directory. It does not need any configuration.
 
 ## features
 
-- **Matrix view** — differences across any number of files are visible at a glance, instead of only ever pairwise.
-- **Per-cell diff** — icons flag values that differ, keys that are missing or extra, and unfilled placeholders like CHANGEME or TODO.
-- **Secret masking** — values whose name looks like a token, secret or password render masked, so the view is safe even on a shared screen.
-- **Edit in place** — any cell can be changed; editing a key in a file that does not have it yet creates it there. Plus add, delete, and sync one value across every file.
-- **Byte-exact write-back** — only the keys you changed are rewritten; comments, blank lines, order, quoting and export prefixes are left untouched.
-- **Sections and filtering** — group by comment banner or key prefix, fold sections, filter keys live, or show only the ones that drift.
-- **CI-friendly** — a drift report as text or JSON, or just an exit code for pre-commit hooks and pipelines.
+- **Marked differences** — Icons flag values that differ, missing and extra variables, and placeholders such as CHANGEME or TODO.
+- **Editing in the table** — You can change, add and delete variables or copy a value to every file.
+- **Files stay readable** — When saving, envprism only rewrites the variables you changed. Comments, blank lines, order and quotes are kept.
+- **Hidden secrets** — Values of variables whose name suggests a token, secret or password are shown masked.
+- **Groups and filters** — Variables can be grouped by section or prefix and filtered by name. You can also show only the differences.
+- **Check in CI** — envprism diff prints the differences as text or JSON. With --check, the command exits with an error code if there are any.
 
 ## scope
 
-Not a secrets manager and no substitute for a vault: envprism displays and edits local env files, and the masking affects the display alone. It stores and manages no secrets.
+envprism edits local .env files and is not a secrets manager. The masking only affects the display, and the values are still stored in the files as plain text.
 
 ## install
 
-```bash
+```bun
 bun add -g envprism
-bunx envprism  # without installing
 ```
 
-Bun 1.3 or newer is required; the package does not run under Node.
+Bun 1.3.14 or newer is required. envprism does not run under Node.

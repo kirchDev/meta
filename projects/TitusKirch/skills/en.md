@@ -1,33 +1,32 @@
 # Agent skills for Claude Code, Codex, Cursor and OpenCode
 
-Recurring workflows like commit, pull request, issue, review and release described once as skills instead of in every CLAUDE.md; installable via skills.sh.
+The collection describes recurring software development workflows as skills for coding agents, for example commits, pull requests, reviews and releases.
 
 ## why
 
-Working with a coding agent means explaining the same things in every project: what a commit should look like, what belongs in a pull request, how a release runs. Those instructions end up in a CLAUDE.md per repository, and inevitably drift apart.
+A coding agent does not know a project's workflows by itself. What a commit should look like or how a release runs is therefore often written down in separate instructions in every repository. Over time these instructions diverge.
 
-A skill lifts that knowledge out of the individual project. It is a folder holding a SKILL.md of frontmatter plus instructions, with templates, references and small helper scripts beside it. What it makes the agent do is written down as text, and the tool reads it exactly when the task calls for it.
+A skill is a folder with instructions in text form, plus templates and scripts. The agent reads it when the task calls for it. This way the same workflow applies in every project where the skill is installed.
 
 ## quickstart
 
 ```bash
-npx skills add TitusKirch/skills
+npx skills add TitusKirch/skills --skill tldr
 ```
 
-One command, and every skill in the bundle is discoverable inside the agent. No manifest to edit, no symlinks to manage.
+Choose your agent, then ask it to summarise its last answer. The tldr skill gives it a fixed outline for that.
 
 ## features
 
-- **Readable before you install** — a skill is text plus at most a small shell helper that reads the repo config; a single one can be lifted out or adapted.
-- **Tool-agnostic** — the same files serve Claude Code, Codex, Cursor and OpenCode; installing puts them where each tool looks for them.
-- **The whole workflow** — commit, pull request, issue, review, release, documentation and dependency updates, each as its own skill.
-- **A work loop for agents** — implement an issue, push it, and have a second, independent agent review it, one at a time or as a whole queue.
-- **Configurable per repository** — a committed config file sets forge, tracker, branch strategy and language, so the same skill behaves correctly in every project.
-- **House style enforced** — dedicated skills write READMEs, commits and pull requests in one consistent shape, instead of re-explaining it per project.
+- **Commits and releases** — The agent splits changes into separate commits, opens pull requests and publishes releases. It follows the conventions of the repository.
+- **Working on issues** — One agent implements an approved issue, and a second one reviews the result independently. This works for a single issue or a whole queue.
+- **Maintenance** — Skills update dependencies, clean up old branches and evaluate GitHub security alerts.
+- **Documentation** — The agent writes READMEs, documentation pages and architecture decisions in a fixed structure.
+- **Settings per repository** — A configuration file sets, for example, the language, target branch and issue tracker. Without a file, defaults apply.
 
 ## scope
 
-This is not a generic skill framework: the collection encodes its author's conventions. The house style the docs skills write, meaning README layout, section emojis and badge palette, is prescribed so every repository comes out the same. Working differently means adapting the individual skill; there is no setting for it.
+The skills follow my own conventions. The structure of READMEs and documentation is prescribed and can only be configured to a limited extent. If you work differently, you can copy and adapt individual skills.
 
 ## install
 
@@ -46,3 +45,5 @@ yarn dlx skills add TitusKirch/skills
 ```bun
 bunx skills add TitusKirch/skills
 ```
+
+During installation you choose the agent and the skills you want. Many of them also need tituskirch-skills-core, which holds shared scripts.

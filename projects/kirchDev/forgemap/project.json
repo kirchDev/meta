@@ -1,0 +1,20 @@
+{
+  "$schema": "../../../schema/project.schema.json",
+  "kind": "oss",
+  "category": "cli",
+  "technologies": ["rust", "git", "github", "gitlab"],
+  "links": [
+    {
+      "type": "docs",
+      "url": "https://forgemap.dev/"
+    },
+    {
+      "type": "crates",
+      "url": "https://crates.io/crates/forgemap"
+    },
+    {
+      "type": "npm",
+      "url": "https://www.npmjs.com/package/forgemap"
+    }
+  ]
+}

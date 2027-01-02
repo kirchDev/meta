@@ -1,7 +1,9 @@
-# The web presence of IT-Dienstleistungen Titus Kirch
+# The website of IT-Dienstleistungen Titus Kirch
 
-The application behind kirch.dev: the site itself, the CV, and this project overview.
+kirch.dev is the website of the freelance developer and consultant Titus Kirch. There you will find services, a CV and this project overview.
 
 ## about
 
-kirch.dev is a Laravel application with Vue and Inertia, not a site builder. The CV lives in the code, and the page and the PDF come out of the same build. This project overview pulls its entries in hourly as data, so a new entry needs no deploy.
+The home page presents services and technologies, answers common questions and lists the ways to get in touch. You can read the CV online or open it as a PDF.
+
+The project overview shows open source projects and own products. It can be filtered, and there is a more detailed description for every project.

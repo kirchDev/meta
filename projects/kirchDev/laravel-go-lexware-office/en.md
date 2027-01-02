@@ -1,10 +1,12 @@
-# Lexware Office for Laravel in Go
+# API client for Lexware Office in Laravel for Go
 
-Look up outstanding balances, issue invoices and handle signed webhooks. Handlers, jobs and console commands can all get the client from the Laravel context.
+With laravel-go-lexware-office you create contacts and invoices in Lexware Office (formerly lexoffice), download documents and react to invoice status changes.
 
 ## why
 
-A job needs to go through every open voucher for an organisation. The API returns one page at a time, and other workers use the same API key. The client fetches the next page on demand and coordinates the request limit through a shared cache.
+A job needs to go through every open voucher of an organisation. The API returns one page at a time, and other workers use the same API key.
+
+The client fetches the next page on demand and coordinates the request limit through a shared cache.
 
 ## quickstart
 
@@ -30,14 +32,16 @@ The loop prints the ID and outstanding amount for each open voucher that reports
 
 ## features
 
-- **Voucher search** — Filter by status, document type, contact or date range and iterate over the results with range.
-- **Decimal values** — Amounts, quantities and tax rates retain their decimal places when read and written.
-- **Sales documents** — Create draft quotations and invoices, finalise them and download the files.
-- **Status changes** — The webhook receiver verifies the signature and passes the event to registered listeners.
+- **Sales documents** — Quotations, invoices and credit notes can be created as drafts or finalised straight away. Depending on the document, you can download the PDF or the electronic invoice.
+- **Bookkeeping** — You can record vouchers, attach files, search the voucher list and look up the payments of a voucher.
+- **Loading page by page** — When you iterate over contacts and vouchers, the client fetches the next page only when it is needed.
+- **Exact decimal values** — Amounts, quantities and tax rates keep their decimal places when read and written.
+- **Shared rate limit** — Workers using the same API key count their requests through a shared cache.
+- **Webhooks** — The package verifies the signature and dispatches an event. When an invoice status changes, it contains the ID of the invoice.
 
 ## scope
 
-Lexware returns at most 10,000 entries per voucher list query. Split larger exports into several date ranges.
+A webhook may arrive more than once. Your listener therefore has to check whether a follow-up action for the invoice is already done. The Lexware voucher list returns at most 10,000 entries per query; split larger exports by date range.
 
 ## install
 
@@ -45,4 +49,9 @@ Lexware returns at most 10,000 entries per voucher list query. Split larger expo
 go get github.com/kirchDev/laravel-go-lexware-office
 ```
 
-The package requires Go 1.27 or later and Laravel for Go. Add lexwareoffice.New() to Packages in bootstrap/app.go and set LEXWARE_OFFICE_API_KEY to the organisation’s API key.
+```go
+// bootstrap/app.go
+Packages: []laravel.Package{lexwareoffice.New()},
+```
+
+The package requires Go 1.27 or later. Set LEXWARE_OFFICE_API_KEY to the API key of your organisation.

@@ -1,12 +1,12 @@
-# Device-bound login sessions for Laravel for Go
+# Remember-me per device for Laravel for Go, with a device list
 
-One remember-me token per device instead of a single one per user, with a device list, targeted revoke and rename, on the same schema as the PHP package laravel-device-sessions.
+laravel-go-device-sessions stores a separate remember-me token for each device. Users see where they are signed in and can revoke individual devices.
 
 ## why
 
-A single remember token per user, in one column of the users table, means two annoyances: signing out on your phone signs you out on your desktop too, and nobody can see which devices are signed in at all. After a lost laptop all you can do is change the password and hope.
+Laravel for Go stores one remember-me token per user, shared by all browsers. If a laptop is lost, its token cannot be revoked on its own. There is no list of signed-in devices either.
 
-This package wraps your user provider so each remember token is bound to a device row and a cookie, without touching your login handlers. The device list fills itself and single devices can be revoked. Tables and token hashing match laravel-device-sessions, so a device created by a PHP application shows up in the Go one and the other way round.
+The package assigns each token to a device, which it recognises by a cookie. Your login handlers stay unchanged, and the device list fills up with use.
 
 ## quickstart
 
@@ -15,27 +15,28 @@ s := devicesessions.From(r)
 userID := auth.ID(r)
 
 devices, err := s.List(r, userID)                                  // active devices, last seen first
-ok, err := s.Revoke(r, userID, deviceID)                           // revoke one, along with its tokens
-err = s.RevokeOthers(r, userID, devicesessions.CurrentDeviceID(r)) // keep only this device
+ok, err := s.Revoke(r, userID, deviceID)                           // revoke one device
+err = s.RevokeOthers(r, userID, devicesessions.CurrentDeviceID(r)) // keep only the current device
 device, err := s.Rename(r, userID, deviceID, "Work laptop")
 ```
 
-Every operation is a method on the service, so the response shape stays yours; CurrentDeviceID marks the device the request runs on.
+You call these from your own handlers. CurrentDeviceID tells you the current device, so you can mark it in the list.
 
 ## features
 
-- **Device-bound remember-me** — one live token per device, rotated at every login.
-- **Where am I signed in** — list active devices with OS, a friendly name, a masked IP and last seen; revoke one, revoke all others, or rename.
-- **Privacy-respecting** — IP addresses are masked by default, IPv4 to /24 and IPv6 to /48.
-- **Login-flow-agnostic** — works under any login handler; BindDevice bridges a two-factor step so the token later binds to the same device.
-- **Swappable collaborators** — name parsing, OS detection, cookie policy, IP masking, token hashing and device resolution are interfaces with sensible defaults.
-- **Fits the schema you have** — table names, the user foreign key and key types id, uuid or ulid, so the foreign key lines up with your users table.
-- **Event-driven** — DeviceTouched fires on a real, throttled last-seen write, so you can react without the package assuming anything about your schema.
-- **Shared database with laravel-device-sessions** — same tables, same migration names, same token hashing; a PHP and a Go application share devices and tokens.
+- **One token per device** — Each device has one active remember-me token, renewed at login. Signing out on one device leaves the others signed in.
+- **Device list** — Name, operating system, shortened IP address and last access are stored for each device. Users can rename devices and revoke them one by one or together.
+- **Shortened IP addresses** — By default, only the /24 network of an IPv4 address and the /48 network of an IPv6 address are stored.
+- **Two-factor login** — With the built-in two-factor login, the device stays assigned while the user enters the code. Connect a flow of your own with BindDevice.
+- **Your own implementations** — Device detection, cookies, IP shortening and token hashing can be replaced with your own code.
+- **Event on access** — DeviceTouched reports the last access of a device, at most once a minute by default. You can use it to update a field of your own on the user, for example.
+- **Shared database** — A PHP application with laravel-device-sessions and a Go application can use the same device list. A revoked device is revoked in both; users sign in to each application separately.
 
 ## scope
 
-Revoking a device ends remember-me, not a live session: that browser cannot come back through its cookie, but a session still open there keeps running. To sign other browsers out right away, LogoutOtherDevices ends their sessions through auth.UpdatePassword after the password is confirmed. Nor does the package ship routes or views, and the prune command for revoked devices ships unscheduled; when it runs is up to your schedule.
+Revoking ends remember-me, but not an open session. To sign other browsers out right away, call auth.LogoutOtherDevices; the package then revokes their devices too.
+
+You build the routes and the interface yourself. Revoked devices are deleted by the device-sessions:prune command, which you schedule yourself.
 
 ## install
 
@@ -45,10 +46,10 @@ go get github.com/kirchDev/laravel-go-device-sessions
 
 ```go
 // bootstrap/app.go
-Packages: []laravel.Package{devicesessions.New()},
+Packages: []laravel.Package{devicesessions.New[models.User]()},
 Users: []laravel.UserProvider{
 	laravel.Users[models.User](devicesessions.Users[models.User]{}), // previously auth.ModelUsers
 },
 ```
 
-Then add devicesessions.Track to the middleware of your authenticated routes. Table names and key types belong in the config before the next migrate, because the migrations bake them into the schema.
+The package requires Go 1.27 or later. Add the devicesessions.Track middleware to the routes for signed-in users. Set table names and key types before you run laravel migrate, because they become part of the schema.

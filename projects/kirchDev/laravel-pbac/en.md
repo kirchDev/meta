@@ -1,35 +1,38 @@
-# Policy-based access control for Laravel
+# Roles and permissions for Laravel, global or per team
 
-Roles and permissions in one place instead of scattered through the code, with tenant scoping, Laravel Gate integration and a per-request cache.
+laravel-pbac lets you assign roles for the whole application, an organisation or a team. You keep checking access with can().
 
 ## why
 
-As soon as an application knows more than one role, permission checks creep into the code: a role lookup here, an organisation comparison there, and the odd special case on top. Anyone later asked why a user is allowed to do something has to read half the application.
+Someone is a member of one team, leads another and may only read in the rest of the organisation. When such rules are spread across controllers and policies, it is hard to say later why access was allowed.
 
-This package consolidates the decision and hooks it into Laravel's own Gate rather than standing up a second permission system beside it. Existing calls keep working unchanged; the answer now comes from roles and permissions, scoped to an organisation where needed.
+laravel-pbac stores roles and permissions in the database and answers checks through Laravel's Gate. Anything not defined there as a permission is still decided by your own gates and policies, so you can move an existing application over step by step.
 
 ## quickstart
 
 ```php
-Pbac::withOrganisation($org->id, fn () => $user->can('members.invite'));
+Role::findOrCreate('member', $team)->givePermissionTo('repositories.write');
+$dana->assignRole('member', context: $team);
+
+Pbac::inContext([$team, $organisation], fn () => $dana->can('repositories.write', $repository)); // true
 ```
 
-With organisation scoping enabled in the config, that organisation's roles apply inside the closure on top of the global ones; outside it the user stays whatever they otherwise are.
+Dana is a member of the team and may therefore write to its repositories. With inContext() you state the context of the check.
 
 ## features
 
-- **Tenant scoping** — organisation-scoped authorization with a pluggable resolver; scopes never bleed into one another.
-- **Native Gate integration** — can, allows and inspect all work as usual, falling back to the Laravel gates you already have.
-- **Per-request decision cache** — repeated checks within one request are free, and invalidate automatically when roles or permissions change.
-- **Traceable decisions** — every check carries its decision trail, and logging it is opt-in; in production it is redacted by default.
-- **Octane-aware** — optional listeners reset state at the end of a request, so nothing carries over between requests.
-- **Swappable throughout** — roles and permissions are plain Eloquent models; models, tables, columns and key types are all overridable, keys as UUID, ULID or integer.
+- **Roles per context** — A role applies everywhere or belongs to an organisation, a team or another model. Two teams can each have a member role with different permissions.
+- **Limited permissions** — A permission can be limited to a single record or tied to a condition, for example only your own posts.
+- **Rules for everyone** — Stored rules deny or allow something regardless of the role. A denial also applies to administrators and can be switched off without a deployment.
+- **Inheritance through teams** — With inheritance enabled, a team passes its roles on to its members, or only to the team leads if you prefer.
+- **Explained decisions** — You can look up the reason and the individual steps of every decision. Details are hidden in production by default.
+- **Per-request cache** — Repeated checks use remembered results. A revoked permission takes effect with the next request at the latest.
 
 ## scope
 
-Permissions travel through roles only: there is no direct grant to individual users, no wildcard abilities, and no guard concept of its own. Abilities carry explicit names and resolve through the Gate. The package also ships no middleware and no Blade directives, since Laravel's can middleware and @can already go through the Gate.
+You grant permissions through roles; there are no direct grants to individual users and no wildcards. The package does not know which team belongs to which organisation. Your application states which context counts for each check.
 
-If you are coming from spatie/laravel-permission, a dedicated migration guide works through these differences, complete with an Artisan command that moves the data across.
+For a move from spatie/laravel-permission there is a guide and a command that imports the data.
 
 ## install
 
@@ -40,4 +43,4 @@ php artisan vendor:publish --tag=pbac-migrations
 php artisan migrate
 ```
 
-The config step is optional, but it belongs before the migration whenever models, tables or key types are meant to differ: the key types are baked into the schema.
+The package requires PHP 8.4 or later and Laravel 13. Check the key types in config/pbac.php before you migrate, because they become part of the schema. Then add the HasRoles trait to your user model.

@@ -1,34 +1,62 @@
-# A CLI that maintains a .gitignore rather than generating one
+# Maintain a .gitignore from templates and keep it current
 
-Keeps curated blocks inside a region the tool owns and re-renders them on demand. Everything outside that region is left alone.
+gitignore-sync writes the right entries for Node, Rust, VS Code and many other stacks into a marked region of the .gitignore. Your own rules sit below it and are kept.
 
 ## why
 
-The common tools fetch and dump: you pull a template once, paste it in, and drift from there. None of them reconciles later, so a .gitignore grows into a few hundred lines of ballast nobody dares touch.
+A .gitignore often starts as a copied template and is then extended by hand. When the template changes later, none of that reaches the repository. After a while you also cannot tell which lines came from the template and which were added by someone on the team.
 
-gitignore-sync keeps a managed region inside the file instead and re-renders it as often as you like. The rest is a free zone the tool never writes to. That is what makes the second run safe and the hundredth boring.
+gitignore-sync separates the two. The marked region states which stacks the repository uses, and the tool generates the entries from that. After an update, one command brings the region up to date.
 
 ## quickstart
 
 ```bash
-gitignore-sync init   # detect, confirm, write the region
-gitignore-sync sync   # re-render, as often as you like
-gitignore-sync check  # in CI: non-zero on drift
+gitignore-sync init   # detect stacks and create the region
+gitignore-sync sync   # update the region
+gitignore-sync check  # check it in CI
 ```
 
-Detection happens on the first command only. A package.json that shows up later never rewrites the file by itself.
+Only init looks for stacks, and it asks before writing. Adding a package.json later does not change the .gitignore.
 
 ## features
 
-- **Reconciles instead of re-dumping** — the sync is idempotent, so it belongs in a habit, a hook or a cron rather than a one-off ritual.
-- **Your own lines are never lost** — a hand-written line found inside a managed block moves to the free zone instead of being deleted. That rule is what makes the second run safe.
-- **Deduplication that knows git** — exact duplicates go, but .idea and .idea/ and /.idea are three different patterns to git and are therefore reported, never quietly merged.
-- **Catches the mistake that disables exceptions** — a stray entry beside an exception rule silently switches it off, because git never looks inside an ignored directory. That gets a warning of its own.
-- **Folds in the editor** — the region is marked as a folding range, so a forty-line block collapses to a single line.
-- **A real gate for CI** — the check reports drift and duplicates and exits non-zero, so a stale block fails the build instead of rotting.
+- **More than 300 stacks** — The templates for languages, frameworks, editors and operating systems are included in the program. Most of them come from github/gitignore.
+- **Your own lines are kept** — If one of your rules ends up in the marked region by mistake, sync moves it below. It only removes lines the region already contains verbatim, and duplicate entries.
+- **Conflict reports** — gitignore-sync reports different spellings such as .idea and .idea/ as well as rules that disable an exception. The decision is left to you.
+- **Check in CI** — check exits with an error code when the marked region is out of date. There is also a GitHub Action for it.
 
 ## scope
 
-There is no release and no published package yet, and the version still reads 0.0.0. The commands above run from a clone today, not from an installation.
+gitignore-sync only edits the .gitignore. Files that Git already tracks stay tracked even with a matching entry. You cannot plug in templates of your own. Your own rules belong below the marked region.
 
-Beyond the file the tool does not reach anyway: what gets ignored is still git's decision alone, and a file already under version control is not brought back by any entry.
+## install
+
+```brew
+brew install kirchdev/tap/gitignore-sync
+```
+
+```script
+curl -fsSL https://raw.githubusercontent.com/kirchDev/gitignore-sync/main/install.sh | sh
+```
+
+```pnpm
+pnpm add -g @kirchdev/gitignore-sync
+```
+
+```npm
+npm install -g @kirchdev/gitignore-sync
+```
+
+```yarn
+yarn global add @kirchdev/gitignore-sync
+```
+
+```bun
+bun add -g @kirchdev/gitignore-sync
+```
+
+```cargo
+cargo install --locked gitignore-sync
+```
+
+gitignore-sync runs on Linux and macOS. There is no Windows version. The install script verifies the signature of the download and needs minisign or gh for that.

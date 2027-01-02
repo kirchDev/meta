@@ -1,17 +1,17 @@
 # Coverage am Pull Request, aus den Reports der eigenen CI
 
-Meldet Gesamt-, Patch- und Delta-Coverage als einen dauerhaften Kommentar samt Check Run, gelesen aus den Coverage-Dateien, die der Lauf ohnehin schreibt.
+Die GitHub Action coverage-report liest die Coverage-Dateien deiner Tests und zeigt Gesamt-, Patch- und Delta-Coverage in einem Kommentar am Pull Request.
 
 ## why
 
-Kommentare mit Coverage gibt es als fertige Action mehrfach. Die erste Aufgabe war deshalb nicht, noch eine zu bauen, sondern die vorhandenen an einem echten Repository laufen zu lassen, mit Vitest und Pest nebeneinander und einem echten Pull Request. Vier Lücken kamen zurück, und die sind der ganze Umfang: Jede liest nur eine Formatfamilie, keine führt zwei Suiten zu einer Zahl zusammen, keine holt sich den Vergleichswert des Zielbranches selbst, und keine rechnet Patch-Coverage. Was die vorhandenen als geänderte Dateien anbieten, filtert nach Datei und listet darin dann doch jede unabgedeckte Zeile.
+In einem Repository mit JavaScript und PHP entstehen zwei Coverage-Reports in verschiedenen Formaten. Die fertigen Actions, die vor der Entwicklung getestet wurden, lesen jeweils nur eine Formatfamilie. Keine davon berechnet, wie gut die geänderten Zeilen getestet sind.
 
-Ein Dienst von außen ist dafür nicht nötig. Die Zahlen entstehen im Workflow und verlassen ihn nicht.
+coverage-report führt mehrere Reports zu einer Zahl zusammen und gleicht sie mit dem Diff des Pull Requests ab. Die Auswertung läuft im eigenen Workflow, ein externer Dienst ist nicht beteiligt.
 
 ## quickstart
 
 ```yaml
-- uses: kirchDev/coverage-report@v0.3.0
+- uses: kirchDev/coverage-report@<version>
   with:
     reports: |
       coverage/lcov.info
@@ -19,28 +19,33 @@ Ein Dienst von außen ist dafür nicht nötig. Die Zahlen entstehen im Workflow 
     min-patch: '80'
 ```
 
-Zwei Suiten, eine Zahl, ein Kommentar am Pull Request.
+Der Schritt fasst beide Reports zusammen. Er schlägt fehl, wenn weniger als 80 Prozent der geänderten Zeilen getestet sind.
 
 ## features
 
-- **Vier Formate in einem Lauf** — lcov, Cobertura, Clover und Istanbul, erkannt am Inhalt statt am Dateinamen, weil coverage.xml im Laravel-Repository Clover ist und im .NET-Repository Cobertura.
-- **Eine Zahl für ein Monorepo** — der Report aus JavaScript und der aus PHP werden zusammengeführt, und eine Zeile, die beide Suiten treffen, zählt einmal.
-- **Patch-Coverage, die das Wort verdient** — das Diff wird auf die Trefferzeilen abgebildet, sodass die offenen Zeilen die sind, die diese Änderung angefasst hat, nicht die anderen vierhundert derselben Datei.
-- **Der Vergleichswert bleibt im Repository** — die Coverage des Integrationsbranches liegt in einem verwaisten Branch, also braucht das Delta weder einen Dienst noch ein Artefakt mit Ablaufdatum.
-- **Kommentar und Check Run** — der Kommentar wird über eine Marke wiedergefunden und bearbeitet statt gestapelt, dazu ein Check Run, auf den ein Branch-Schutz zugreifen kann.
-- **Schwellen, die greifen oder schweigen** — mit einer Untergrenze scheitert der Lauf, ohne sie endet der Check neutral statt mit einem grünen Haken, den niemand verdient hat.
+- **Vier Formate** — Die Action liest lcov, Cobertura, Clover und Istanbul. Das Format erkennt sie am Inhalt der Datei.
+- **Mehrere Test-Suites** — Reports aus verschiedenen Sprachen ergeben eine gemeinsame Zahl. Eine Zeile, die zwei Suites abdecken, zählt einmal.
+- **Patch-Coverage** — Ausgewertet werden nur Zeilen, die der Pull Request hinzufügt oder ändert.
+- **Vergleich mit dem Zielbranch** — Der letzte Stand liegt in einem eigenen Branch des Repositories. Daraus berechnet die Action die Veränderung.
+- **Kommentar und Check Run** — Der Kommentar wird bei jedem Lauf aktualisiert. Den Check Run kannst du in den Branch-Regeln als Pflichtprüfung eintragen.
+- **Mindestwerte** — Für die Gesamt- und die Patch-Coverage lässt sich je eine Untergrenze festlegen. Ohne Untergrenze bleibt der Check neutral.
 
 ## scope
 
-Gemessen wird nichts. Die Coverage-Dateien schreibt weiterhin die eigene Test-Suite, und ohne einen solchen Report hat die Action nichts zu lesen. Codecov ersetzt sie dort, wo es um Kommentar, Delta und Schwellen geht, und sonst nirgends: Es gibt keine Historie über Monate, keinen Blick über mehrere Repositories hinweg und keine Oberfläche außerhalb des Pull Requests.
+Die Coverage-Dateien erzeugt weiterhin deine Test-Suite. Eine Weboberfläche oder Auswertungen über mehrere Repositories, wie Codecov sie bietet, gibt es nicht.
 
 ## install
 
+Die Action braucht keine Installation, aber diese Berechtigungen im Workflow. Setze im Schnellstart für <version> ein Release-Tag ein.
+
 ```yaml
-- uses: kirchDev/coverage-report@v0.3.0
+permissions:
+  contents: write # Branch mit dem Vergleichswert
+  pull-requests: write # Kommentar
+  checks: write # Check Run
 ```
 
-Dieselben Zahlen lokal, als CLI ohne die GitHub-Hälfte. Das macht eine Abweichung zwischen der Prüfung auf dem eigenen Rechner und dem Kommentar am Pull Request überhaupt erst nachvollziehbar.
+Für die Auswertung auf dem eigenen Rechner gibt es dieselben Funktionen ohne den GitHub-Teil als Kommandozeilenwerkzeug.
 
 ```pnpm
 pnpm add -D @kirchdev/coverage-report
@@ -48,4 +53,12 @@ pnpm add -D @kirchdev/coverage-report
 
 ```npm
 npm install -D @kirchdev/coverage-report
+```
+
+```yarn
+yarn add -D @kirchdev/coverage-report
+```
+
+```bun
+bun add -D @kirchdev/coverage-report
 ```

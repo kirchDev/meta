@@ -1,16 +1,22 @@
-# OpenTofu-/Terraform-Provider für TCPShield
+# OpenTofu- und Terraform-Provider für TCPShield
 
-Den DDoS-Schutz von TCPShield als Code verwalten: Netzwerke, Domains, Backend-Sets, Firewalls sowie Bedrock- und Sentry-Tunnel, abgeglichen durch OpenTofu.
+Mit diesem Provider für OpenTofu und Terraform verwaltest du den DDoS-Schutz von TCPShield als Code. Dazu gehören Netzwerke, Domains, Backends, Firewalls und Tunnel.
 
 ## why
 
-Welche Domain auf welches Backend zeigt und welche Adressen, ASNs oder Länder gesperrt sind, wird bei TCPShield im Panel eingestellt. Wer mehrere Netzwerke betreibt, richtet dieselbe Struktur dort für jedes von Hand ein.
+Bei TCPShield legst du im Panel fest, welche Domain zu welchem Server führt und welche Adressen gesperrt sind. Betreibst du mehrere Netzwerke, musst du jedes davon einzeln einrichten.
 
-Als Code ist ein Netzwerk mit Backends, Domains und Firewall eine Definition, und der Plan zeigt vor jeder Änderung, was sie bewirkt.
+Mit dem Provider beschreibst du ein Netzwerk einmal und verwendest den Aufbau erneut. Vor jeder Änderung zeigt der Plan, was sich bei TCPShield ändern wird.
 
 ## quickstart
 
 ```hcl
+resource "tcpshield_backend_set" "lobby" {
+  network_id = tcpshield_network.main.id
+  name       = "lobby"
+  backends   = ["203.0.113.10:25565"]
+}
+
 resource "tcpshield_domain" "play" {
   network_id     = tcpshield_network.main.id
   name           = "play.example.com"
@@ -18,18 +24,21 @@ resource "tcpshield_domain" "play" {
 }
 ```
 
-Eine Domain, die auf ein Backend-Set zeigt, mit Verweisen statt kopierter IDs aus dem Panel.
+Das Beispiel legt ein Backend an und leitet die Domain play.example.com dorthin.
 
 ## features
 
-- **Gegen die echte API geprüft** — die offizielle Spezifikation ist bei den Datenformen ungenau; der Provider folgt dem tatsächlichen Verhalten, etwa PATCH-Aufrufen, die wie PUT wirken, oder still ignorierten Nullwerten, und fängt solche Fallen schon beim Plan ab.
-- **Firewall auf drei Ebenen** — Regeln nach CIDR, ASN und Land, jeweils als eigene Ressource.
-- **Alles importierbar** — über die Netzwerk- oder Tunnel-ID und die ID des Objekts lässt sich ein bestehendes Setup übernehmen.
-- **Nur echte Änderungen** — Einstellungen, die in der Konfiguration fehlen, behalten ihren aktuellen Wert, statt bei jedem Plan als Abweichung aufzutauchen.
+- **Firewall-Regeln** — Du sperrst oder erlaubst Zugriffe nach IP-Bereich, autonomem System (ASN) oder Land.
+- **Bedrock-Zertifikate** — Zertifikate für Bedrock-Tunnel lässt du von TCPShield ausstellen oder lädst eigene hoch.
+- **Prüfung im Plan** — Einige Eingaben ignoriert die API von TCPShield ohne Fehlermeldung. Der Provider meldet bekannte Fälle schon beim Plan.
+- **Import** — Ein bestehendes Setup kannst du übernehmen. Alle Ressourcen unterstützen den Import.
+- **Optionale Einstellungen** — Einstellungen, die du nicht angibst, behalten in der Regel ihren aktuellen Wert.
 
 ## scope
 
-Zugangsdaten verwaltet der Provider nicht: E-Mail, Passwort und API-Key des Kontos gehören nicht in eine State-Datei, und den Key neu zu erzeugen würde dem Provider mitten im Apply die eigene Berechtigung entziehen.
+E-Mail-Adresse, Passwort und API-Key des Kontos verwaltet der Provider nicht.
+
+Bedrock-Tunnel, Zertifikate und das Anlegen von Sentry-Tunneln sind bisher nur gegen eine nachgebaute API getestet.
 
 ## install
 
@@ -37,13 +46,12 @@ Zugangsdaten verwaltet der Provider nicht: E-Mail, Passwort und API-Key des Kont
 terraform {
   required_providers {
     tcpshield = {
-      source  = "kirchdev/tcpshield"
-      version = "~> 0.1"
+      source = "kirchdev/tcpshield"
     }
   }
 }
 
-provider "tcpshield" {
-  api_key = var.tcpshield_api_key # oder TCPSHIELD_API_KEY
-}
+provider "tcpshield" {} # liest TCPSHIELD_API_KEY
 ```
+
+Führe danach tofu init oder terraform init aus. Der Provider ist noch nicht bei Version 1.0, deshalb solltest du im produktiven Einsatz eine feste Version angeben.

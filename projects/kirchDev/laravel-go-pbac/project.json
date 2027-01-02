@@ -6,6 +6,10 @@
   "links": [
     {
       "type": "docs",
+      "url": "https://laravel-pbac.duxt.page/go"
+    },
+    {
+      "type": "go",
       "url": "https://pkg.go.dev/github.com/kirchDev/laravel-go-pbac"
     }
   ]

@@ -1,17 +1,17 @@
-# Coverage on the pull request, from the reports your CI already writes
+# Coverage on the pull request, from the reports of your own CI
 
-Reports total, patch and delta coverage as one sticky comment plus a check run, read from the coverage files the run produces anyway.
+The GitHub Action coverage-report reads the coverage files of your tests and shows total, patch and delta coverage in a comment on the pull request.
 
 ## why
 
-Coverage comments already exist as ready-made actions, several times over. So the first task was not to build another one but to run the existing ones against a real repository, with Vitest and Pest side by side and a real pull request. Four gaps came back, and they are the whole scope: each reads one format family, none merges two suites into a single number, none fetches the target branch's baseline itself, and none computes patch coverage. What the existing ones offer as changed files filters by file and then still lists every uncovered line inside it.
+A repository with JavaScript and PHP produces two coverage reports in different formats. The existing actions that were tested before development each read only one format family. None of them calculates how well the changed lines are tested.
 
-No outside service is needed for any of it. The numbers are produced inside the workflow and never leave it.
+coverage-report merges several reports into one number and matches them against the diff of the pull request. The evaluation runs in your own workflow, with no external service involved.
 
 ## quickstart
 
 ```yaml
-- uses: kirchDev/coverage-report@v0.3.0
+- uses: kirchDev/coverage-report@<version>
   with:
     reports: |
       coverage/lcov.info
@@ -19,28 +19,33 @@ No outside service is needed for any of it. The numbers are produced inside the 
     min-patch: '80'
 ```
 
-Two suites, one number, one comment on the pull request.
+The step combines both reports. It fails if less than 80 percent of the changed lines are tested.
 
 ## features
 
-- **Four formats in one run** — lcov, Cobertura, Clover and Istanbul, detected by content rather than by file name, because coverage.xml is Clover in a Laravel repository and Cobertura in a .NET one.
-- **One number for a monorepo** — the JavaScript report and the PHP report merge, and a line both suites hit counts once.
-- **Patch coverage that means it** — the diff is mapped onto line hits, so the open lines are the ones this change touched, not the other four hundred in the same file.
-- **The baseline stays in the repository** — the integration branch's coverage lives on an orphan branch, so the delta needs neither a service nor an artifact with an expiry date.
-- **A comment and a check run** — the comment is found again by a marker and edited rather than piled up, plus a check run for branch protection to gate on.
-- **Thresholds that bite or stay quiet** — with a floor the run fails; without one the check concludes neutral rather than showing a green tick nobody earned.
+- **Four formats** — The action reads lcov, Cobertura, Clover and Istanbul. It detects the format from the content of the file.
+- **Several test suites** — Reports from different languages result in one shared number. A line covered by two suites counts once.
+- **Patch coverage** — Only lines the pull request adds or changes are evaluated.
+- **Comparison with the target branch** — The last state is kept in a separate branch of the repository. The action calculates the change from it.
+- **Comment and check run** — The comment is updated on every run. You can make the check run a required check in your branch rules.
+- **Minimum values** — You can set one lower limit for total coverage and one for patch coverage. Without a limit the check stays neutral.
 
 ## scope
 
-Nothing here measures. The coverage files still come from your own test suite, and without such a report the action has nothing to read. It replaces Codecov where comment, delta and thresholds are concerned, and nowhere else: there is no history across months, no view spanning several repositories, and no interface outside the pull request.
+Your test suite still produces the coverage files. There is no web interface and no reporting across several repositories, as Codecov offers.
 
 ## install
 
+The action needs no installation, but it does need these permissions in the workflow. In the quickstart, replace <version> with a release tag.
+
 ```yaml
-- uses: kirchDev/coverage-report@v0.3.0
+permissions:
+  contents: write # branch with the baseline
+  pull-requests: write # comment
+  checks: write # check run
 ```
 
-The same numbers locally, as a CLI without the GitHub half. That is what makes a disagreement between a check on your own machine and the comment on the pull request debuggable at all.
+To evaluate reports on your own machine, the same functions are available as a command line tool without the GitHub part.
 
 ```pnpm
 pnpm add -D @kirchdev/coverage-report
@@ -48,4 +53,12 @@ pnpm add -D @kirchdev/coverage-report
 
 ```npm
 npm install -D @kirchdev/coverage-report
+```
+
+```yarn
+yarn add -D @kirchdev/coverage-report
+```
+
+```bun
+bun add -D @kirchdev/coverage-report
 ```

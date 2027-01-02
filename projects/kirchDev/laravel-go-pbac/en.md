@@ -1,42 +1,42 @@
-# Policy-based access control for Laravel for Go
+# Roles and permissions for Laravel for Go, global or per team
 
-Roles, permissions, tenant scoping and decision traces for Laravel for Go, on the same schema as the PHP package laravel-pbac.
+laravel-go-pbac lets you assign roles for the whole application, an organisation or a team. Your policies ask the package whether access is allowed.
 
 ## why
 
-Permission checks spread through a Go application just as they do in PHP: a role lookup in one handler, an organisation comparison in the next. Laravel for Go has no global gate to hook a central answer into, so the decision has to reach the policies themselves.
+Someone is a member of one team, leads another and may only read in the rest of the organisation. When such rules are spread across handlers and policies, it is hard to say later why access was allowed.
 
-This package gives them that answer. A policy asks PBAC and keeps its own rule for every ability PBAC does not manage yet, so the switch can happen one ability at a time. Since the migrations carry the same names, tables and columns as laravel-pbac, a PHP and a Go application can authorize against one database.
+laravel-go-pbac stores roles and permissions in the database and answers the checks from your policies. Anything not defined there as a permission is still decided by your own rule, so you can move an existing application over step by step.
 
 ## quickstart
 
 ```go
-editor, err := pbac.FindOrCreateRole(ctx, "editor")
-err = editor.GivePermissionTo(ctx, "posts.update")
-err = pbac.AssignRole(ctx, &user, editor)
+// Error checks are left out here
+member, err := pbac.FindOrCreateRoleIn(ctx, pbac.In(team), "member")
+err = member.GivePermissionTo(ctx, "repositories.write")
+err = pbac.AssignRoleIn(ctx, pbac.In(team), dana, member)
 
-pbac.Allows(ctx, &user, "posts.update")                       // true, for every post
-pbac.Allows(ctx, &user, "posts.update", pbac.TargetOf(&post)) // true
-pbac.Inspect(ctx, &user, "posts.update")                      // *Decision with a trace
+inTeam, err := pbac.WithContexts(ctx, team)
+allowed, err := pbac.Allows(inTeam, dana, "repositories.write", pbac.TargetOf(repository)) // true
 ```
 
-Any model can hold roles: the package reads its morph type and primary key, with no embedding or interface required.
+Dana is a member of the team and may therefore write to its repositories. With WithContexts you state the context of the check.
 
 ## features
 
-- **Roles and permissions** — grants apply to every model or to a single target model, with integer, UUID or ULID keys.
-- **Tenant scoping** — the organisation travels in the context, so a scope ends with the context it lives in and never leaks into another request.
-- **Policy integration** — pbac.Ability and pbac.AbilityOr return a ready auth.Ability; abilities without a permission row stay with your own rule.
-- **Per-request cache** — repeated checks in one request, job or command are free, and every write through the package forgets them.
-- **Decision trace** — every decision carries its reason and the steps behind it, redacted in production; structured logging through slog is opt-in.
-- **Configurable schema** — table names, column names and key types, read when the migrations run.
-- **Shared database with laravel-pbac** — same tables, same migration names; only the morph type needs aligning.
+- **Roles per context** — A role applies everywhere or belongs to an organisation, a team or another model. Two teams can each have a member role with different permissions.
+- **Limited permissions** — A permission can be limited to a single record or tied to a condition, for example only your own posts.
+- **Rules for everyone** — Stored rules deny or allow something regardless of the role. A denial also applies to administrators and can be switched off without a deployment.
+- **Inheritance through teams** — With inheritance enabled, a team passes its roles on to its members, or only to the team leads if you prefer.
+- **Explained decisions** — You can look up the reason and the individual steps of every decision. Details are hidden in production by default.
+- **Per-request cache** — Repeated checks use remembered results. A revoked permission takes effect with the next request at the latest.
+- **Shared database** — A PHP application with laravel-pbac and a Go application can use the same roles and permissions. Schema settings and model names have to match.
 
 ## scope
 
-There is no gate hook, because Laravel for Go checks abilities through policy functions: a policy has to call pbac.Ability or pbac.AbilityOr to get an answer. The cache lives for one unit of work only and has no shared store behind it. Deleting a model that holds roles leaves its role assignments behind, since no foreign key reaches a polymorphic column; remove them with pbac.SyncRoles on delete or prune them periodically.
+You grant permissions through roles; there are no direct grants to individual users and no wildcards. The package does not know which team belongs to which organisation. Your application states which context counts for each check.
 
-If you are coming from spatie/laravel-permission, an optional console command moves the data across, and a dedicated guide works through the differences.
+For a move from spatie/laravel-permission there is a guide and a command that imports the data.
 
 ## install
 
@@ -49,4 +49,4 @@ go get github.com/kirchDev/laravel-go-pbac
 Packages: []laravel.Package{pbac.New()},
 ```
 
-The migrations run with your own on the next laravel migrate. Table names, column names and key types belong in the config before that, because the migrations bake them into the schema.
+The package requires Go 1.27 or later. Set table names and key types before you run laravel migrate, because they become part of the schema.

@@ -2,6 +2,19 @@
   "$schema": "../../../schema/project.schema.json",
   "kind": "oss",
   "category": "cli",
-  "maturity": "wip",
-  "technologies": ["typescript", "node", "pnpm", "git"]
+  "technologies": ["rust", "git", "github-actions"],
+  "links": [
+    {
+      "type": "docs",
+      "url": "https://gitignore-sync.dev/"
+    },
+    {
+      "type": "crates",
+      "url": "https://crates.io/crates/gitignore-sync"
+    },
+    {
+      "type": "npm",
+      "url": "https://www.npmjs.com/package/@kirchdev/gitignore-sync"
+    }
+  ]
 }

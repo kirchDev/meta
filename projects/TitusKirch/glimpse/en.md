@@ -1,28 +1,27 @@
-# Lightweight, git-native desktop client
+# Desktop client for Git with support for WSL
 
-The full branch graph, diffs and everyday git in an interface that drives your real git, WSL included.
+glimpse shows the branches, history and diffs of a repository and covers everyday work with Git. The application uses the Git installed on your machine.
 
 ## why
 
-Most git GUIs reimplement git: they ship their own implementation and diverge where your config, hooks or credentials come in. The others bundle a complete browser just to show you a history.
+Some Git interfaces ship their own Git implementation. Hooks, signing or credentials can behave differently there than in the terminal. On Windows, repositories also often live in WSL and should be handled with the Git of that distribution.
 
-glimpse shells out to your real git binary and parses its output. Your config, hooks and credentials keep working, signing works as configured, and the client stores no secrets of its own.
+glimpse calls the installed Git and reads its output. Your configuration, hooks and credentials apply unchanged. glimpse does not store any credentials.
 
 ## features
 
-- **Small and quick** — the application uses the OS-native WebView instead of bringing its own browser, which keeps both the download and the memory it needs small.
-- **Git-native** — nothing is written behind git's back; GPG and SSH signing work when configured, and LFS-tracked files are detected.
-- **WSL without setup** — a repository under \\wsl$ is driven through that distro's git automatically, one under a Windows path through Windows git.
-- **Graph and history** — the full multi-branch graph, search by message or by content, per-commit signature verification, and statistics on contributors and activity.
-- **Diffs in every shape** — side-by-side, unified or whole-file, with syntax highlighting, word-level diff, collapsible unchanged regions, image diffs, blame and file history.
-- **Stage down to the line** — by file, hunk or single line, plus amend and a three-way editor that resolves conflicts region by region.
-- **Changelists** — group pending changes into named sets and commit one at a time; membership lives as a readable JSON file in the repository's .git directory and is reachable from a bundled CLI, so scripts and agents can drive it too.
-- **Advanced git** — rebase interactively or onto a ref, guided bisect, reflog recovery with undo, export and apply patches, plus worktrees, submodules and sparse-checkout.
+- **WSL** — For a repository under \\wsl$, glimpse automatically uses the Git of the matching distribution, and for Windows paths the Git of Windows.
+- **Graph and history** — The graph shows all branches. You can search commits by message or changed content, and glimpse verifies their signatures.
+- **Diffs** — View changes side by side, unified or in the whole file, with syntax highlighting and for images too. Blame and the history of single files are also available.
+- **Staging and conflicts** — You can stage whole files, hunks or single lines. You resolve conflicts region by region in a three-way editor.
+- **Changelists** — Pending changes can be split into named groups and committed one group at a time.
+- **Rebase and recovery** — glimpse supports interactive rebase, bisect, worktrees and submodules. The reflog lets you bring back lost states.
+- **Command line** — Most functions are also available as commands with JSON output, for example for scripts and coding agents.
 
 ## scope
 
-A git client, not a forge client: glimpse talks to the remote through git alone, meaning fetch, pull and push. Pull requests and issues get no view of their own; those stay in the browser.
+glimpse is a client for Git, not for GitHub or GitLab. It only talks to the server through Git commands such as fetch, pull and push. You still handle pull requests and issues in the browser.
 
 ## install
 
-Download the file matching your system and run it; from there the built-in updater keeps the application current. There is no package-manager entry.
+Download the file for your system and install it. After that, glimpse installs new versions through the built-in updater. The Windows version is not signed yet, so SmartScreen may show a warning on first launch.

@@ -1,46 +1,44 @@
-# Delivery rules and an inbox for laravel-rust notifications
+# Inbox and delivery rules for notifications in Laravel for Rust
 
-Adds a stored inbox, read state and recipient-specific delivery preferences to laravel-rust notifications. A chain of gates decides delivery before a notification picks its channels, and the crate shares its schema with the PHP package laravel-notification-delivery.
+laravel-rust-notification-delivery stores notifications with their read state. Recipients choose their channels, and the package checks before sending which of them are used.
 
 ## why
 
-Every application that needs a notification bell grows this layer itself, usually twice and never quite the same way. laravel-rust brings notifications and channels, but no store, no read state and no preferences.
+Sending alone is not enough for a notification bell. Messages have to be stored and marked as read, and recipients want to decide what they get an email for. Many applications build this part from scratch each time.
 
-This crate is that layer and nothing else. Every notification stays a laravel-rust #[notification] and every channel a laravel-rust channel; only the decision over inbox, live notice, mail and deferred delivery changes hands. Because the tables match the PHP package, a Rust and a Laravel application can work against one database.
+The package adds it to Laravel for Rust. Your messages remain regular notifications of the framework, and you send them with laravel_notification_delivery::to().
 
 ## quickstart
 
 ```rust
 laravel_notification_delivery::to(&user).send(MemberInvited { organisation }).await?;
 
-user.unread_notification_count().await?; // 1, from a store laravel-rust never kept
+user.unread_notification_count().await?; // 1
 ```
 
-The notification is stored, the bell updates, the toast fires if the recipient wants it, and the mail goes out unless they said otherwise. All of it is decided before the notification picks its channels.
+The notification is then in the inbox. Whether a notice appears in the open tab and an email goes out depends on the type of notification and the recipient's settings.
 
 ## features
 
-- **Persistent inbox** — stored notifications with read state, keyed by a stable type string rather than a struct name, so historical rows survive a refactor.
-- **Preferences at three levels** — a type, its group or the type's own default determines the channels; storage is sparse, so a new type needs no backfill.
-- **Gates before channel selection** — availability, locked channels, the recipient's choice and your own suppression policy decide in a fixed order; an optional bundled policy holds mail back while the recipient has a recently seen device.
-- **Extensible channels** — channels are a trait, not an enum; inbox, live and mail are included, push, SMS and the rest are yours to add.
-- **Deferred delivery** — a held-back channel becomes a queued job that delivers only if the notification is still unread.
-- **One broadcast, two jobs** — the same event carries the data sync and the interruption, so switching the toast off never leaves the bell stale.
-- **Configurable schema** — table names, the morph key column and key types as integer, UUID or ULID; the provider checks names and duplicate type keys at boot.
+- **Inbox with read state** — Notifications stay stored. Recipients can mark them as read one by one or all at once.
+- **Settings per recipient** — Channels can be chosen for a notification type or a group of types. Without a choice, the default of the type applies.
+- **Checks before sending** — The package checks whether a channel is available or fixed and what the recipient has chosen. After that, a rule of your own can decide, for example for quiet hours.
+- **Delayed delivery** — A rule can hold back emails, for example. A job sends them later if the notification is still unread by then.
+- **Your own channels** — Inbox, a notice in the open tab and email are included. You can add push, SMS and other channels.
+- **Up-to-date bell** — A broadcast updates the bell in open tabs, even if the recipient has switched the notice off.
+- **Shared database** — A PHP application with laravel-notification-delivery and a Rust application can use the same inbox. Schema settings, model names and type keys have to match.
 
 ## scope
 
-The crate ships neither a ready-made interface nor routes. Listing, marking as read and preferences are functions you call from your own handlers, and the response shape stays yours.
+You build the routes and the interface yourself. The package includes functions for listing, marking and saving settings. It deletes old notifications only once you set retention periods and schedule the notification-delivery:prune command.
 
-Nothing is deleted by default: the prune command knows separate windows for read and unread notifications, both unset, and it ships unscheduled.
+Without a rule of your own, nothing is held back. Together with laravel-rust-device-sessions you can switch on an included rule that delays emails while the recipient is active.
 
 ## install
 
 ```bash
 cargo add laravel-rust-notification-delivery
 ```
-
-The crate brings no database driver of its own and uses whichever one the application enables on laravel-rust. Register the provider together with your notification types and every pair that may be delivered later:
 
 ```rust
 Application::configure()
@@ -50,9 +48,9 @@ Application::configure()
     .with_config(|config, _| {
         let delivery = config.section_mut::<NotificationDeliveryConfig>();
         delivery.types.extend(OrganisationNotification::ALL);
-        delivery.deferrable.add::<MemberInvited, User>();
+        delivery.deferrable.add::<MemberInvited, User>(); // may be delivered later
     })
     .run()
 ```
 
-The migrations run with your own on the next migrate. Table names, the morph key column and key types belong in the config before that, because the migrations bake them into the schema; the morph key type has to match the models you notify.
+The package requires Rust 1.99 or later. Enable the database driver in your application through laravel-rust. Set table names and key types before the first migration, because they become part of the schema.

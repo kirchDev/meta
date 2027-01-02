@@ -1,6 +1,6 @@
-# Versionsübergreifende Dokumentation für Nuxt-Projekte
+# Versionierte Dokumentation aus den Repositories, die du schon hast
 
-Eine Nuxt-Schicht für Dokumentation aus mehreren Repositories und Versionen. Eine Quellenliste erzeugt Collections, URLs, Versionswechsel und Navigation, ohne dass jedes Projekt diese Struktur selbst aufbauen muss.
+Erweitere dein Nuxt-Projekt um duxt und aus den Markdown-Dateien in docs/ wird eine Website mit Theme, Suche und llms.txt. Binde weitere Repositories ein und veröffentliche mehrere Versionen nebeneinander.
 
 ## why
 
@@ -34,6 +34,18 @@ duxt ist eine Schicht für Nuxt Content, kein allgemeines CMS und kein Dokumenta
 
 ```pnpm
 pnpm add -D @kirchdev/duxt
+```
+
+```npm
+npm install -D @kirchdev/duxt
+```
+
+```yarn
+yarn add -D @kirchdev/duxt
+```
+
+```bun
+bun add -D @kirchdev/duxt
 ```
 
 Die Schicht wird über extends in der Nuxt-Konfiguration eingebunden. Weitere Quellen und Versionen stehen unter dem Schlüssel duxt in app.config.ts.

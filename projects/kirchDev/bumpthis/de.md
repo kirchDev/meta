@@ -1,6 +1,6 @@
-# Welcher Commit bestimmt die nächste Version?
+# Wissen, was du veröffentlichst
 
-bumpthis liest Git-Tags und Conventional Commits, ermittelt die nächste Version und zeigt, welcher Commit den Ausschlag gibt. Aus denselben Änderungen entstehen das Changelog und der Release-PR.
+bumpthis liest Conventional Commits, sagt die nächste Version voraus, erklärt den Versionssprung und veröffentlicht das Release.
 
 ## why
 
@@ -27,14 +27,20 @@ Folgen auf den Tag v1.3.2 ein fix und ein feat, schlägt next mit den Standardre
 
 Vorausgesetzt wird Git. Für die Installation genügt einer der folgenden Befehle.
 
-```bash
+```brew
 brew install kirchdev/tap/bumpthis
+```
+
+```script
+curl -fsSL https://raw.githubusercontent.com/kirchDev/bumpthis/main/install.sh | sh
 ```
 
 ```npm
 npm install -g bumpthis
 ```
 
-```bash
+```cargo
 cargo install --locked bumpthis
 ```
+
+Das Skript und Homebrew gibt es für Linux und macOS. Das Skript prüft die Herkunft des Downloads und braucht dafür cosign und jq.
