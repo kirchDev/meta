@@ -2,7 +2,6 @@
   "$schema": "../../../schema/project.schema.json",
   "kind": "oss",
   "category": "library",
-  "maturity": "wip",
   "technologies": ["rust"],
   "links": [
     {
