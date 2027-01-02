@@ -1,12 +1,12 @@
-# Portrait recap video from GPX tracks
+# Portrait video from the GPX files of a hiking holiday
 
-Turns the GPX files of a hiking holiday into a single portrait video in which every tour draws itself onto a map, one after another.
+hike-recap turns several GPX files into a 1080 × 1920 video. In it, the tours are drawn one after another on a shared map.
 
 ## why
 
-Anyone summarising a week of hiking reaches for a map service soon enough. Their free tiers either put a logo in the frame or forbid use in video, and the terms of service are the least interesting thing about a hiking film.
+The free plans of many map services add a logo or restrict use in videos. That is impractical for a short holiday video.
 
-So hike-recap uses no map tiles at all. Hillshade and contour lines are computed from public elevation data, land cover and labels come from an OpenStreetMap extract, and everything is drawn as SVG with one canvas layer on top. What remains is a short line naming the data sources, because their licences require it.
+hike-recap therefore draws the map itself. It computes the relief and contour lines from public elevation data, while land cover and labels come from OpenStreetMap. The frame only contains a short line naming the data sources, because their licences require it.
 
 ## quickstart
 
@@ -14,21 +14,19 @@ So hike-recap uses no map tiles at all. Hillshade and contour lines are computed
 pnpm fetch:geodata && pnpm ingest && pnpm render
 ```
 
-Three steps on a folder of GPX files: fetch the geodata, read the tours, render. What comes out is an MP4 at 1080 × 1920.
+The commands download the geodata, read the tours and create an MP4 file. The repository includes an example walk with eight stages, so you can try it right away.
 
 ## features
 
-- **A map without a map server** — no tiles, no key, no quota and no foreign logo in the frame.
-- **A viewport that grows** — the view opens tight on the first tour and pulls back before each later one, just far enough that everything already drawn still fits.
-- **Even pacing** — draw time follows the length of a tour, so the moving head keeps the same speed everywhere.
-- **Only the summits you climbed** — a summit is labelled when a tour actually touches it, matched by coordinate, because summit names repeat within a region.
-- **Any region, any language** — zoom level, elevation colours and route colours follow the data, and the wording comes from a locale file.
+- **No map service needed** — You need neither an account nor an API key.
+- **Fitting view** — The video starts close to the first tour. Before each later one, the view widens so that all previous tours stay visible.
+- **Even pace** — Longer tours get more time, so the dot on the map always moves at the same speed.
+- **Summits you climbed** — Labels appear on the summits a tour actually passes.
+- **Other regions and languages** — Zoom and colours follow the data. The wording in the video comes from a locale file.
 
 ## scope
 
-hike-recap is not a video editor and not a general map renderer. It produces exactly one shape: several tours drawing themselves onto one shared map, one after another. There is no cutting, no music, no transitions and no title cards.
-
-The figures do not come from the tracks either. Distance, ascent, descent and duration live in a file beside the GPX files, because exports frequently carry no elevation at all and their distances drift.
+hike-recap only produces this one kind of video. Editing, music and title cards are not part of it. You enter distance, ascent, descent and duration yourself in a file next to the GPX files, because many exports do not contain reliable values for them.
 
 ## install
 
@@ -39,4 +37,4 @@ pnpm install
 pnpm exec playwright install --with-deps chromium
 ```
 
-Node 24 or newer, pnpm 11 and ffmpeg are required. Elevation data and the OpenStreetMap extract are not in the repository, because they only ever apply to one region; the first of the three steps above builds them from your own tracks.
+Node 24 and pnpm 12 are required.

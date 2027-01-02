@@ -1,12 +1,12 @@
-# Sprachunabhängige Vorlage für neue Repositories
+# Vorlage für neue Repositories, unabhängig von der Sprache
 
-Alles, was ein Repository am ersten Tag braucht, von Linting und Commit-Hooks über CI und Sicherheits-Scans bis zu den üblichen Meta-Dokumenten, ohne eine Zeile Projektcode vorzugeben.
+scaffold richtet in einem neuen Repository Linting, Commit-Hooks, CI, Sicherheitsprüfungen und Releases ein. Der Projektcode kann in PHP, Go, Rust, Vue oder einer anderen Sprache geschrieben sein.
 
 ## why
 
-Bevor in einem neuen Repository die eigentliche Arbeit beginnt, steht jedes Mal dieselbe Meta-Schicht an, und von Hand zusammengesucht weicht sie zwischen zwei Repositories unweigerlich voneinander ab. Dann prüft jedes Repository etwas anderes, und eine Korrektur an der Schicht erreicht nur das eine, in dem sie gemacht wurde.
+Jedes neue Repository braucht am Anfang dieselbe Grundausstattung. Wer sie von Hand zusammenstellt, landet mit der Zeit bei unterschiedlichen Prüfungen und Einstellungen in jedem Projekt.
 
-scaffold bündelt diese Schicht in einem Template-Repository. Der Projektcode selbst darf alles sein, ob PHP, Go, Rust, Vue oder Shell, denn die Vorlage enthält keinen.
+scaffold ist ein Template-Repository auf GitHub. Neue Projekte starten damit auf demselben Stand, und du kannst direkt mit dem eigentlichen Code beginnen.
 
 ## quickstart
 
@@ -14,19 +14,17 @@ scaffold bündelt diese Schicht in einem Template-Repository. Der Projektcode se
 gh repo create my-new-repo --template TitusKirch/scaffold
 ```
 
-Oder über „Use this template“ auf GitHub; welche Platzhalter danach zu ersetzen sind, listet das README.
+Alternativ klickst du auf GitHub auf „Use this template“. Das README listet auf, welche Platzhalter du danach ersetzt.
 
 ## features
 
-- **Node und pnpm fixiert** — Node über .nvmrc und engines, pnpm über packageManager, damit alle Beteiligten und die CI dieselbe Version benutzen.
-- **Linting und Formatierung über oxc** — oxlint und oxfmt hinter einem gemeinsamen Prüfbefehl; die CI fährt dieselben Prüfungen.
-- **Commit-Hooks** — husky, lint-staged und commitlint erzwingen Conventional Commits, bevor etwas ins Repository gelangt.
-- **Abhängigkeits-Updates** — Dependabot fasst Minor- und Patch-Updates je Ökosystem zu einem Pull Request zusammen; große Sprünge kommen einzeln.
-- **CodeQL** — Sicherheitsanalyse bei Push, im Pull Request und wöchentlich.
-- **Release-Automatik** — release-please erzeugt Version und Changelog aus der Commit-Historie statt von Hand.
-- **Vorlagen und Meta-Dokumente** — Issue-Formulare, Pull-Request-Checkliste, Lizenz, Verhaltenskodex, Beitrags- und Sicherheitsleitfaden.
-- **Für Agenten vorbereitet** — CLAUDE.md und AGENTS.md werden byte-identisch gehalten, dazu eine Basis-Rechtevergabe für Claude Code und Codex, deren Gleichlauf die CI prüft.
+- **Linting und Formatierung** — oxlint und oxfmt laufen über einen gemeinsamen Befehl, lokal und in der CI.
+- **Commit-Hooks** — lefthook prüft geänderte Dateien vor dem Commit, commitlint die Commit-Nachricht nach Conventional Commits.
+- **Zentrale Workflows** — Die GitHub-Workflows für CI, CodeQL und Releases rufen gemeinsame Vorlagen auf. Korrekturen daran kommen als Pull Request von Dependabot an.
+- **Abhängigkeiten** — Dependabot fasst kleinere Updates in einem Pull Request zusammen. Neue Hauptversionen kommen einzeln.
+- **Releases** — bumpthis ermittelt Version und Changelog aus den Commits und bereitet das Release als Pull Request vor.
+- **Coding-Agenten** — Enthalten sind eine AGENTS.md und Berechtigungen für Claude Code und Codex, die riskante Befehle sperren.
 
 ## scope
 
-scaffold wirkt beim Erzeugen eines Repositories, nicht danach: Eine Korrektur an der Vorlage erreicht bereits erzeugte Repositories nicht von selbst, jedes davon muss sie einzeln nachziehen. Anwendungscode, Framework-Entscheidungen und Projektstruktur bleiben außen vor, sonst wäre die Vorlage eine für genau eine Art von Projekt statt für alle.
+scaffold enthält keinen Anwendungscode und gibt kein Framework vor. Änderungen an der Vorlage selbst kommen in bestehenden Repositories nicht automatisch an. Du übernimmst sie dort bei Bedarf selbst.

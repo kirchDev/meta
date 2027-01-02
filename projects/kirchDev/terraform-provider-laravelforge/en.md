@@ -1,34 +1,38 @@
-# OpenTofu / Terraform provider for Laravel Forge
+# OpenTofu and Terraform provider for Laravel Forge
 
-Manage your entire Laravel Forge estate as code: servers, sites, databases, daemons and SSL. Whatever someone changed directly in Forge shows up in the next plan.
+With this provider for OpenTofu and Terraform you manage Laravel Forge as code. This includes servers, sites, databases, background processes and SSL certificates.
 
 ## why
 
-Forge is driven through its UI, and what you build there exists only there. A staging environment that matches production has to be rebuilt by hand, and starts drifting from the first change onwards.
+In Laravel Forge you set up servers and sites through the UI. If a staging environment is supposed to match production, you have to transfer all settings by hand and keep them up to date later.
 
-Described as code, a second environment is the same definition with different variables, and because OpenTofu diffs before it applies, every plan surfaces drift from the actual state.
+With the provider you describe the environment once and use it again with different values. If someone changes managed settings directly in Forge, the next plan shows it.
 
 ## quickstart
 
 ```hcl
 resource "laravelforge_site" "app" {
   organization = "your-org"
-  server_id    = laravelforge_server.web.id
+  server_id    = 123456
   type         = "php"
   name         = "app.example.com"
-  php_version  = "php82"
 }
 ```
 
-A site as a resource, on the same plan-and-apply cycle as the rest of your infrastructure.
+The example creates a PHP site on an existing server. Replace the organization and the server ID for this.
 
 ## features
 
-Nearly every entity Forge lets you manage has a resource: servers, sites, databases, daemons, scheduled jobs and SSL certificates, with data sources covering read access on top. The organisation level is part of that, meaning teams, roles, recipes, storage providers and server credentials.
+- **Servers** — You manage cloud servers and your own machines including PHP, databases, networking and backup schedules.
+- **Sites** — The Git connection, deploy script, domains, certificates and scheduled jobs are part of the configuration of a site.
+- **Teams and access** — Teams, roles and credentials of your Forge organization are available as resources too.
+- **Data sources** — You can read existing servers, sites and deployments without managing them.
 
 ## scope
 
-Pure actions like rebooting a server or triggering a deployment are left out: they carry no state for a plan to reconcile.
+The provider does not trigger one-off actions such as a restart or a deployment.
+
+Write operations have so far only been tested against a mock of the API. Review every plan before you apply it.
 
 ## install
 
@@ -36,13 +40,12 @@ Pure actions like rebooting a server or triggering a deployment are left out: th
 terraform {
   required_providers {
     laravelforge = {
-      source  = "kirchdev/laravelforge"
-      version = "~> 0.2"
+      source = "kirchdev/laravelforge"
     }
   }
 }
 
-provider "laravelforge" {
-  token = var.forge_token # or set FORGE_TOKEN
-}
+provider "laravelforge" {} # reads FORGE_TOKEN
 ```
+
+Then run tofu init or terraform init. The provider has not reached version 1.0 yet, so you should specify a fixed version in production.

@@ -1,34 +1,41 @@
-# OpenTofu / Terraform provider for Hetzner Robot
+# OpenTofu and Terraform provider for Hetzner Robot
 
-Manage your Hetzner dedicated servers as code: IPs, failover, rDNS, firewalls, vSwitches, Storage Boxes and orders, reconciled by OpenTofu.
+With this provider for OpenTofu and Terraform you manage dedicated servers at Hetzner as code. This includes firewalls, reverse DNS, failover IPs, vSwitches and Storage Boxes.
 
 ## why
 
-The Hetzner Cloud has the official hcloud provider, but it does not cover the dedicated servers in Robot. Their rDNS entries, firewall rules and vSwitches are therefore maintained in the Robot UI and exist only there.
+The official hcloud provider manages the Hetzner Cloud. Dedicated servers, on the other hand, run through Hetzner Robot and cannot be configured with hcloud.
 
-As code a server's configuration sits in one place, and every plan shows what has changed in Robot since.
+With this provider their configuration is in code as well. Before every change, the plan shows what will change in Robot.
 
 ## quickstart
 
 ```hcl
-resource "hetznerrobot_failover" "vip" {
-  ip               = "88.99.1.10"
-  active_server_ip = data.hetznerrobot_server.standby.server_ip
+data "hetznerrobot_server" "web" {
+  server_number = 321
+}
+
+resource "hetznerrobot_rdns" "web" {
+  ip  = data.hetznerrobot_server.web.server_ip
+  ptr = "web1.example.com"
 }
 ```
 
-Routing a failover IP to the standby server, as a change in code instead of a click in Robot.
+The example reads an existing server and sets the reverse DNS entry for its main IP.
 
 ## features
 
-- **Careful with money and machines** — an order is saved the moment Robot accepts it and never re-sent on a timeout; destroying a server or a Storage Box only forgets it, and cancelling is a resource of its own.
-- **One-shot actions as resources** — resets and Wake on LAN run on create and again whenever their triggers change; a boot configuration survives the reboot that consumes it without the next plan wanting to re-activate it.
-- **Import by natural key** — server number, IP, fingerprint or transaction id, as Robot shows them.
-- **Respects Robot's limits** — failed logins are never retried, since Robot blocks the IP for ten minutes after three of them, and Storage Box writes keep the spacing Robot requires.
+- **Orders** — The provider saves an order as soon as Robot accepts it. It does not order again after a timeout.
+- **Cancellations** — If you remove a server from the configuration, it keeps running. It is only cancelled through a separate resource.
+- **Resets and Wake on LAN** — Both run when the resource is created and again when its triggers change.
+- **Import** — You adopt existing objects with the identifiers from Robot, such as the server number or IP address.
+- **Access limits** — The provider does not retry failed logins, because Robot blocks the IP address for ten minutes after three attempts.
 
 ## scope
 
-The provider covers the Robot webservice, not the Hetzner Cloud; that stays with hcloud. Storage Boxes are managed only as far as Robot holds them, which means the inclusive BX10. Rolling a whole box back to a snapshot is deliberately not a resource, because it would be too drastic as a side effect of a plan.
+The Hetzner Cloud is still managed by hcloud. The provider supports Storage Boxes only as far as they run through Robot. Resetting a Storage Box to a snapshot is not supported.
+
+Orders, cancellations, failover IPs and Storage Boxes have so far only been tested against a mock of the API.
 
 ## install
 
@@ -36,11 +43,12 @@ The provider covers the Robot webservice, not the Hetzner Cloud; that stays with
 terraform {
   required_providers {
     hetznerrobot = {
-      source  = "kirchdev/hetznerrobot"
-      version = "~> 0.1"
+      source = "kirchdev/hetznerrobot"
     }
   }
 }
 
-provider "hetznerrobot" {} # HETZNER_ROBOT_USER / HETZNER_ROBOT_PASSWORD
+provider "hetznerrobot" {} # reads HETZNER_ROBOT_USER and HETZNER_ROBOT_PASSWORD
 ```
+
+Then run tofu init or terraform init. The provider has not reached version 1.0 yet, so you should specify a fixed version in production.

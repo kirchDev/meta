@@ -1,30 +1,29 @@
-# Startvorlage für eine duxt-Dokumentationsseite
+# Startvorlage für eine Dokumentation mit duxt
 
-Ein minimales Nuxt-Projekt, das duxt bereits erweitert: klonen, Markdown nach docs schreiben, und die Dokumentationsseite läuft.
+duxt-starter ist ein kleines Nuxt-Projekt, in dem duxt bereits eingerichtet ist. Die Vorlage wird inzwischen im Repository von duxt unter starters/default gepflegt.
 
 ## why
 
-duxt ist eine Schicht, und eine Schicht braucht ein Projekt, das sie erweitert. Das von Hand aufzusetzen heißt jedes Mal dieselben Schritte: ein Nuxt-Projekt, die Schicht in der Konfiguration, eine erste Seite, ein Navigationseintrag, der darauf zeigt.
+duxt erweitert ein bestehendes Nuxt-Projekt. Für eine neue Dokumentation brauchst du deshalb zuerst ein Projekt, die passende Konfiguration und eine erste Seite. Die Vorlage bringt alles drei mit.
 
-Die Vorlage nimmt diese Schritte ab. Sie ist das kleinste Projekt, in dem duxt tut, wofür es da ist, sodass die erste Änderung schon Dokumentation ist statt Einrichtung.
+Im Repository von duxt wird sie in der CI mitgebaut und mit jedem Release aktualisiert. Das frühere eigene Repository ist deshalb archiviert.
 
 ## quickstart
 
 ```bash
-npx nuxi@latest init -t github:kirchDev/duxt-starter my-docs
+npm create nuxt@latest my-docs -- -t gh:kirchDev/duxt/starters/default
 cd my-docs
-pnpm install
 pnpm dev
 ```
 
-Die lokale Adresse öffnen, die Nuxt ausgibt, und eine Datei in docs bearbeiten.
+Öffne die Adresse, die Nuxt ausgibt, und bearbeite die Dateien im Verzeichnis docs.
 
 ## features
 
-- **Fertiges Theme** — duxt liefert Seitenrahmen, Navigation und Dark Mode.
-- **Klarer erster Schritt** — Startseite und Navigationsleiste führen Leser direkt zu Getting started.
-- **Kleine Konfigurationsfläche** — Seitenname und Navigation stehen in einer einzigen App-Konfiguration.
+- **Erste Seiten** — Eine Startseite und ein Einstiegskapitel sind angelegt und verlinkt.
+- **Navigation** — Neue Markdown-Dateien in docs erscheinen in der Navigation der Dokumentation.
+- **Konfiguration** — Den Titel der Website und die Links der Kopfzeile änderst du in app/app.config.ts.
 
 ## scope
 
-Die Vorlage bleibt bewusst klein und bringt keine eigenen Funktionen mit; alles, was die Seite kann, kommt aus duxt. Verbesserungen an der Seite selbst gehören deshalb nach duxt, nicht hierher.
+Die Vorlage enthält nur das Grundgerüst. Theme, Suche und alle weiteren Funktionen kommen aus duxt und sind dort dokumentiert.

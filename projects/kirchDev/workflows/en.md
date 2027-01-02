@@ -1,33 +1,38 @@
-# Reusable GitHub Actions workflows for a whole estate
+# Reusable GitHub Actions workflows for many repositories
 
-A workflow's body lives centrally, once; every other repository carries nothing but a call and its trigger. A fix is written once, and everyone picks it up on their next bump.
+This repository holds shared GitHub Actions workflows for tests, releases and deployments. Other repositories call them and need only a few lines of their own configuration.
 
 ## why
 
-The canonical workflows used to live in a template and were copied into every new repository, where they began to drift immediately. Measured across the 27 repositories of both owners: the CI workflow existed in 25 repositories as 24 variants, the one landing the queue in 26 repositories as 8 variants between 189 and 397 lines, the code analysis in 18 as 15.
+The workflows used to be copied from a template into every new repository and then adapted one by one. A survey found the CI workflow in 25 repositories in 24 different versions. Every fix had to be repeated in all copies.
 
-The outlier proves the point: one workflow sat byte-identical in 20 repositories, 760 lines for a single thing. A fix meant twenty commits, and nothing told you which repository you had missed. A call does not have that problem, because the body sits in one place only.
+Now the shared part lives in one place. A fix reaches the other repositories as soon as they update to the new version.
 
 ## quickstart
 
 ```yaml
+on:
+  push:
+    branches: [dev, stage]
+
 jobs:
   promotion-pr:
-    uses: kirchDev/workflows/.github/workflows/_promotion-pr.yml@9f3c1a2
+    uses: kirchDev/workflows/.github/workflows/_promotion-pr.yml@<commit-sha>
 ```
 
-The call in the repository carries the trigger and nothing else. Eight lines, with nothing left to drift.
+After every push to dev, this call opens or updates a pull request into the next branch.
 
 ## features
 
-- **Body and call kept apart** — the trigger stays in the repository it fires in, while the logic lives centrally and is maintained there once.
-- **The topology is the configuration** — the promotion pull request finds its own target by checking whether a stage branch exists. No switch, no second variant.
-- **Pinned to a commit** — callers pin a SHA, so a push into the bodies reaches nobody before a bump has been reviewed and merged.
-- **Named secrets** — a call hands over exactly what its body needs instead of inheriting everything wholesale.
-- **Checked against its own diet** — this repository carries the same call as everyone else and invokes its own bodies by local path, so a broken body fails here first.
+- **Tests and checks** — There are ready-made workflows for Node, Laravel, Go, Rust, Gradle and OpenTofu as well as for CodeQL, Lighthouse and Playwright.
+- **Publishing** — Further workflows publish packages to npm and crates.io, build Terraform providers and deploy through Laravel Forge.
+- **Promotion pull request** — The workflow uses the stage branch to detect whether changes go from dev straight to main or to stage first.
+- **Skipped runs** — If the same state of the files has already passed, the checks can be skipped.
+- **Fixed versions** — Every call refers to a specific commit. Changes only take effect with an update in the calling repository.
+- **Named secrets** — A call passes only the secrets the workflow in question needs.
 
 ## scope
 
-Not a general collection of actions. The bodies encode this estate's branch topology, the per-owner layout of its secrets and its in-house coverage action; adopting them means adopting those conventions too.
+The workflows follow the branch model and the GitHub Apps of the repositories they were built for. Anyone using them adopts these conventions.
 
-What belongs in the calling repository stays there as well: the deploy jobs, and the manual trigger that lands a queue. A reusable workflow cannot be dispatched, which is why that particular human gate provably sits in the repository it protects.
+Triggers, runners and access to secrets stay in the calling repository. Workflows that belong to a single product are maintained with that product.

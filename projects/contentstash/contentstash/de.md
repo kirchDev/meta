@@ -1,22 +1,23 @@
 # Headless CMS auf Laravel-Basis
 
-Verwaltet Inhalte mit den Mitteln, die eine Laravel-Anwendung ohnehin hat, also Eloquent, Policies und Migrationen, und liefert sie über eine REST-API aus.
+contentstash verwaltet Inhalte in einer Laravel-Anwendung und stellt sie über eine REST-API bereit. Inhaltstypen legst du im Dashboard an.
 
 ## why
 
-Ein Headless CMS soll Inhalte verwalten und über eine API ausliefern, ohne die Darstellung vorzugeben. Die verbreiteten Lösungen bringen dafür ihren eigenen Unterbau mit, vom ORM bis zu den Erweiterungswegen. In einem Laravel-Haus heißt das: ein zweiter Stack, der betrieben und aktualisiert werden will, oft in einer anderen Sprache.
+Viele Headless CMS bringen eine eigene technische Basis mit. Wer bereits mit Laravel arbeitet, muss dann ein zweites System betreiben und erweitern.
 
-contentstash setzt stattdessen auf das, was ohnehin da ist. Ein Inhaltstyp ist ein gewöhnliches Eloquent-Modell, und der Rest folgt daraus: Wer Zugriff regelt, schreibt eine Policy, wer das Schema ändert, eine Migration. Was das CMS kann, erweitert man mit denselben Mitteln wie den Rest der Anwendung.
+contentstash nutzt die Mittel von Laravel. Ein Inhaltstyp ist ein Eloquent-Modell, Änderungen am Schema sind Migrationen und den Zugriff regeln Policies. Entstanden ist das CMS für eine Bachelorarbeit, die Optimierungsstrategien für Headless CMS vergleicht.
 
 ## features
 
-- **Inhaltstypen aus Feldtypen** — string, text, integer, bigInteger, boolean, json und timestamp, dieselben Spaltentypen wie in einer Migration.
-- **Schema-Änderungen werden zu Migrationen** — legt man einen Inhaltstyp an, ändert ihn oder entfernt ihn, entsteht daraus eine echte Migrationsdatei statt einer Ad-hoc-Schemaänderung.
-- **REST-API je Ressource** — Lesen, Anlegen, Ändern und Löschen stehen für jeden Inhaltstyp bereit, sobald er definiert ist.
-- **Rollen und Rechte je Modell** — Auflisten, Ansehen, Anlegen, Ändern und Löschen sind einzeln vergebbar, über Systemrollen von Gast bis Administrator.
-- **Öffentlicher Lesezugriff** — Inhalte lassen sich für nicht angemeldete Besucher freigeben, ohne dafür einen eigenen Endpunkt zu bauen.
-- **Eigene Feldtypen über eine Registry** — zusätzliche Attributtypen werden angemeldet statt in den Kern geschrieben; die eingebauten nutzen denselben Weg.
+- **Inhaltstypen im Dashboard** — Du legst Felder für Texte, Zahlen, Wahrheitswerte, Zeitpunkte und JSON fest. contentstash erzeugt daraus das Modell.
+- **Migrationen** — Wird ein Inhaltstyp angelegt, geändert oder gelöscht, schreibt contentstash eine Migrationsdatei und führt sie aus.
+- **REST-API** — Für jeden Inhaltstyp gibt es Endpunkte zum Lesen, Anlegen, Ändern und Löschen.
+- **Rollen und Rechte** — Die Rechte vergibst du je Inhaltstyp und Aktion. Über die Gastrolle lassen sich Inhalte auch ohne Anmeldung lesen.
+- **Eigene Feldtypen** — Weitere Feldtypen schreibst du als PHP-Klasse und registrierst sie in deiner Anwendung.
 
 ## scope
 
-contentstash rendert keine Inhalte: Es liefert sie über die REST-API aus, und wie sie dargestellt werden, entscheidet die konsumierende Anwendung.
+contentstash liefert nur Daten aus. Die Darstellung übernimmt deine Anwendung. Eigene Rollen lassen sich noch nicht anlegen. Du kannst aber die Rechte der vorhandenen Systemrollen anpassen.
+
+Ein fertiges Paket auf Packagist gibt es nicht. Zum Ausprobieren enthält das Repository eine Beispielanwendung.

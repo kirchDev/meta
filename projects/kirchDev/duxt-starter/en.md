@@ -1,30 +1,29 @@
-# Starter template for a duxt documentation site
+# Starter template for documentation with duxt
 
-A minimal Nuxt project that already extends duxt: clone it, write Markdown into docs, and the documentation site is running.
+duxt-starter is a small Nuxt project with duxt already set up. The template is now maintained in the duxt repository under starters/default.
 
 ## why
 
-duxt is a layer, and a layer needs a project to extend it. Setting one up by hand means the same steps every time: a Nuxt project, the layer in the config, a first page, a navigation entry pointing at it.
+duxt extends an existing Nuxt project. For new documentation you therefore need a project, the right configuration and a first page to begin with. The template provides all three.
 
-The starter takes those steps away. It is the smallest project in which duxt does what it is for, so the first change is already documentation rather than setup.
+In the duxt repository it is built in CI and updated with every release. The former separate repository has been archived for that reason.
 
 ## quickstart
 
 ```bash
-npx nuxi@latest init -t github:kirchDev/duxt-starter my-docs
+npm create nuxt@latest my-docs -- -t gh:kirchDev/duxt/starters/default
 cd my-docs
-pnpm install
 pnpm dev
 ```
 
-Open the local address Nuxt prints, then edit a file in docs.
+Open the address Nuxt prints and edit the files in the docs directory.
 
 ## features
 
-- **Ready-made theme** — duxt supplies the site shell, navigation and dark mode.
-- **Clear first step** — the landing page and the navbar lead readers straight to Getting started.
-- **Small configuration surface** — the site name and navigation live in a single app config file.
+- **First pages** — A landing page and an introductory chapter are in place and linked.
+- **Navigation** — New Markdown files in docs appear in the documentation navigation.
+- **Configuration** — You change the site title and the header links in app/app.config.ts.
 
 ## scope
 
-The starter stays deliberately small and carries no features of its own; everything the site can do comes from duxt. Improvements to the site itself therefore belong in duxt, not here.
+The template contains only the basic structure. The theme, search and all other features come from duxt and are documented there.

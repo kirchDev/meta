@@ -36,4 +36,16 @@ duxt ist eine Schicht für Nuxt Content, kein allgemeines CMS und kein Dokumenta
 pnpm add -D @kirchdev/duxt
 ```
 
+```npm
+npm install -D @kirchdev/duxt
+```
+
+```yarn
+yarn add -D @kirchdev/duxt
+```
+
+```bun
+bun add -D @kirchdev/duxt
+```
+
 Die Schicht wird über extends in der Nuxt-Konfiguration eingebunden. Weitere Quellen und Versionen stehen unter dem Schlüssel duxt in app.config.ts.

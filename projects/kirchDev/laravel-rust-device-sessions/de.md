@@ -1,40 +1,41 @@
-# Gerätegebundene Login-Sessions für laravel-rust
+# Remember-Me je Gerät für Laravel for Rust, mit Geräteliste
 
-Ein Remember-Me-Token je Gerät statt eines einzigen pro Benutzer, mit Geräteliste, gezieltem Abmelden und Umbenennen. Das Schema teilt das Crate mit dem PHP-Paket laravel-device-sessions, sodass ein in einer Anwendung widerrufenes Gerät auch in der anderen widerrufen ist.
+laravel-rust-device-sessions speichert für jedes Gerät ein eigenes Remember-Me-Token. Benutzer sehen, wo sie angemeldet sind, und können einzelne Geräte widerrufen.
 
 ## why
 
-Wie Laravel merkt sich laravel-rust genau ein Remember-Me-Token je Benutzer, in einer einzelnen Spalte. Daraus folgen zwei Ärgernisse: Wer sich auf dem Telefon abmeldet, fliegt auch am Rechner raus, und niemand kann sehen, welche Geräte überhaupt angemeldet sind. Nach einem verlorenen Laptop bleibt nur, das Passwort zu ändern und zu hoffen.
+Laravel for Rust speichert ein Remember-Me-Token je Benutzer, das sich alle Browser teilen. Geht ein Laptop verloren, lässt sich sein Token nicht einzeln widerrufen. Eine Liste der angemeldeten Geräte gibt es auch nicht.
 
-Dieses Crate bindet je Gerät ein eigenes Token an eine Gerätezeile und ein Cookie, ohne die eigenen Login-Handler anzufassen. Damit wird die Liste der angemeldeten Geräte darstellbar, einzelne lassen sich gezielt abmelden, und die üblichen Daten dazu, also System, Name und IP, werden datensparsam behandelt.
+Das Paket ordnet jedes Token einem Gerät zu, das es an einem Cookie erkennt. Deine Login-Handler bleiben unverändert, und die Geräteliste füllt sich bei der Nutzung.
 
 ## quickstart
 
 ```rust
 use laravel_device_sessions::{list_devices, rename_device, revoke_device, revoke_other_devices};
 
-let devices = list_devices(&user).await?;                  // aktive Geräte, zuletzt gesehene zuerst
-revoke_device(&user, &device_id).await?;                   // eines widerrufen, samt Tokens
+let devices = list_devices(&user).await?;                  // aktive Geräte, zuletzt genutzte zuerst
+revoke_device(&user, &device_id).await?;                   // ein Gerät widerrufen
 revoke_other_devices(&user, current_id.as_deref()).await?; // nur das aktuelle Gerät behalten
-rename_device(&user, &device_id, "Work Laptop").await?;
+rename_device(&user, &device_id, "Arbeitslaptop").await?;
 ```
 
-Jede Operation ist eine schlichte Funktion für die eigenen Handler; user.current_device_id() markiert das Gerät, von dem die Anfrage kommt.
+Die Aufrufe verwendest du in deinen eigenen Handlern. Über user.current_device_id() erkennst du das aktuelle Gerät und kannst es in der Liste kennzeichnen.
 
 ## features
 
-- **Gerätegebundenes Remember-Me** — je Gerät ein aktives Token, das bei jeder Anmeldung rotiert; eine Abmeldung betrifft nur dieses Gerät, und eine Passwortänderung über Auth::update_password widerruft alle anderen.
-- **Wo bin ich angemeldet** — aktive Geräte auflisten samt System, sprechendem Namen, maskierter IP und letztem Zugriff; einzeln abmelden, alle anderen abmelden oder umbenennen.
-- **Datensparsam** — IP-Adressen werden standardmäßig maskiert, IPv4 auf /24 und IPv6 auf /48.
-- **Unabhängig vom Login-Ablauf** — funktioniert unter jedem Login-Handler; bind_device überbrückt einen Zwei-Faktor-Schritt, der den Benutzer kennt, bevor die Anmeldung abgeschlossen ist.
-- **Überall überschreibbar** — Namensauswertung, System-Erkennung, Cookie-Verhalten, IP-Maskierung und Token-Hashing sind Verträge mit brauchbaren Voreinstellungen, und eine eigene Registrierung ersetzt sie.
-- **Fügt sich ins vorhandene Schema** — Tabellennamen, die Benutzerspalte und Schlüsseltypen id, uuid oder ulid sind konfigurierbar, und der Provider prüft sie beim Start, sodass eine unbrauchbare Einstellung das Deployment stoppt statt der ersten Anfrage.
-- **Ereignisgesteuert** — ein DeviceTouched-Ereignis bei jedem gedrosselten Schreiben des letzten Zugriffs erlaubt eigene Reaktionen, ohne dass das Paket Annahmen über das übrige Schema trifft.
-- **Gemeinsame Datenbank mit laravel-device-sessions** — gleiche Tabellen, gleiche Migrationsnamen und dasselbe Token-Hashing, daher kann jede der beiden Anwendungen zuerst migrieren.
+- **Token je Gerät** — Jedes Gerät hat ein aktives Remember-Me-Token, das bei der Anmeldung erneuert wird. Wer sich abmeldet, bleibt auf anderen Geräten angemeldet.
+- **Geräteliste** — Zu jedem Gerät werden Name, Betriebssystem, gekürzte IP-Adresse und letzter Zugriff gespeichert. Benutzer können Geräte umbenennen und einzeln oder gemeinsam widerrufen.
+- **Gekürzte IP-Adressen** — Standardmäßig wird von einer IPv4-Adresse nur das /24-Netz gespeichert, von einer IPv6-Adresse nur das /48-Netz.
+- **Zwei-Faktor-Anmeldung** — Bei der eingebauten Zwei-Faktor-Anmeldung bleibt das Gerät auch während der Code-Abfrage zugeordnet. Einen eigenen Ablauf bindest du mit bind_device an.
+- **Eigene Implementierungen** — Geräteerkennung, Cookies, IP-Kürzung und Token-Hashing lassen sich durch eigenen Code ersetzen.
+- **Event beim Zugriff** — DeviceTouched meldet den letzten Zugriff eines Geräts, standardmäßig höchstens einmal pro Minute. Damit kannst du zum Beispiel ein eigenes Feld am Benutzer aktualisieren.
+- **Gemeinsame Datenbank** — Eine PHP-Anwendung mit laravel-device-sessions und eine Rust-Anwendung können dieselbe Geräteliste nutzen. Ein Widerruf gilt in beiden; anmelden müssen sich Benutzer in jeder Anwendung einzeln.
 
 ## scope
 
-Widerrufen trennt die Remember-Me-Ebene, nicht die laufende Session: Der Browser kommt über sein Cookie nicht wieder herein, aber eine dort noch offene Session läuft weiter. Einen Browser sofort abzumelden ist Sache von laravel-rust selbst, über Auth::update_password. Routen oder ein UI liefert das Crate ebenso wenig mit; Auflisten, Widerrufen und Umbenennen sind Funktionen für die eigenen Handler, und der Prune-Befehl für widerrufene Geräte muss selbst eingeplant werden.
+Ein Widerruf beendet Remember-Me, aber keine offene Session. Sollen andere Browser sofort abgemeldet werden, rufst du Auth::logout_other_devices auf; das Paket widerruft dann auch deren Geräte.
+
+Routen und Oberfläche baust du selbst. Widerrufene Geräte löscht der Befehl device-sessions:prune, den du selbst einplanst.
 
 ## install
 
@@ -42,12 +43,16 @@ Widerrufen trennt die Remember-Me-Ebene, nicht die laufende Session: Der Browser
 cargo add laravel-rust-device-sessions
 ```
 
-Einen eigenen Datenbanktreiber bringt das Crate nicht mit; es nutzt den, den die Anwendung in laravel-rust aktiviert. Danach wird der Provider registriert und der User-Provider des Session-Guards in DeviceAwareUsers gehüllt:
-
 ```rust
+impl RemembersDevices for User {
+    fn set_remember_token(&mut self, token: Option<RememberToken>) {
+        self.remember_token = token;
+    }
+}
+
 Application::configure()
     .with_providers(|providers| {
-        providers.add(DeviceSessionsServiceProvider);
+        providers.add(DeviceSessionsServiceProvider::<User>::new());
     })
     .with_auth(|auth, _| {
         auth.session::<DeviceAwareUsers<model::Users<User>>>();
@@ -55,12 +60,4 @@ Application::configure()
     .run()
 ```
 
-Anschließend erfasst eine Middleware das Gerät auf den angemeldeten Routen:
-
-```rust
-route
-    .middleware((Authenticate, TrackDevice::<User>::new()))
-    .group(|route| { /* … */ });
-```
-
-Die Migrationen laufen beim nächsten migrate mit den eigenen. Tabellennamen, Benutzerspalte und Schlüsseltypen gehören vorher in die Konfiguration, weil die Migrationen sie fest ins Schema schreiben.
+Das Paket braucht Rust ab 1.99. Den Datenbanktreiber aktivierst du in deiner Anwendung über laravel-rust. Ergänze die Middleware TrackDevice auf den Routen für angemeldete Benutzer. Lege Tabellennamen und Schlüsseltypen vor der ersten Migration fest, weil sie fest ins Schema übernommen werden.

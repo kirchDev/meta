@@ -1,13 +1,13 @@
-# Backup tool for Git and GitHub
+# Backup for Git repositories with their issues and pull requests
 
-Aims to back up Git repositories along with their forge metadata: issues, pull requests, releases and labels, not just the git history.
+amberbackup is meant to back up GitHub repositories in full. Besides the Git history, that includes issues, pull requests, releases, labels and milestones.
 
 ## why
 
-A git clone saves the code. Everything else disappears the moment an account is suspended or an organisation deleted: the discussion in the issues, the comments on the pull requests, the releases and their notes, the labels and milestones.
+A git clone saves the code and its history. Issues, comments on pull requests and release notes exist only on GitHub. If an account is suspended or an organisation deleted, they are no longer accessible.
 
-That is the part amber is meant to capture, alongside the git mirror itself.
+amberbackup is meant to store this data as JSON files next to a mirror of the repository.
 
 ## scope
 
-So far only the project scaffolding exists: linting, formatting, commit hooks, CI and release automation. Implementation has not started, so there is neither a command nor an installable package. The section above describes the intent, not today's feature set.
+The project is at an early stage. So far the repository holds the basic setup and a few shell scripts I used to try out mirroring repositories. Exporting issues and pull requests is still missing, and there is no installable package.

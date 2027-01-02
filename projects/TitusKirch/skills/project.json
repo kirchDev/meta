@@ -2,8 +2,19 @@
   "$schema": "../../../schema/project.schema.json",
   "kind": "oss",
   "category": "ai",
-  "technologies": ["typescript", "node", "pnpm", "claude-code", "opencode"],
+  "technologies": [
+    "typescript",
+    "node",
+    "pnpm",
+    "claude-code",
+    "codex",
+    "opencode"
+  ],
   "links": [
+    {
+      "type": "docs",
+      "url": "https://tituskirch-skills.duxt.page/"
+    },
     {
       "type": "website",
       "url": "https://skills.sh/TitusKirch/skills"

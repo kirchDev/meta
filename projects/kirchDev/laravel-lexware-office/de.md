@@ -1,10 +1,12 @@
-# Lexware Office aus Laravel ansprechen
+# API-Client für Lexware Office in Laravel
 
-Legt Kontakte und Rechnungen in Lexware Office an, lädt Belege herunter und meldet Änderungen am Rechnungsstatus als Laravel-Events.
+Mit laravel-lexware-office legst du Kontakte und Rechnungen in Lexware Office (früher lexoffice) an, lädst Belege herunter und reagierst auf Änderungen am Rechnungsstatus.
 
 ## why
 
-Eine Bestellung wird im Shop erfasst, die Rechnung in Lexware Office geschrieben. Der Shop braucht später das PDF und den aktuellen Zahlungsstatus. Der Client verbindet die beiden Seiten über die API und prüft eingehende Webhooks, bevor ein Listener darauf reagiert.
+Ein Shop erfasst die Bestellung, die Rechnung entsteht in Lexware Office. Später braucht der Shop das PDF und den aktuellen Zahlungsstatus.
+
+Der Client verbindet beide Seiten über die API und prüft eingehende Webhooks, bevor ein Listener darauf reagiert.
 
 ## quickstart
 
@@ -19,14 +21,16 @@ Liefert Lexware einen Bruttobetrag, steht er in $gross als exakter Dezimalwert i
 
 ## features
 
-- **Verkaufsbelege** — Angebote, Rechnungen und Gutschriften als Entwurf anlegen oder direkt abschließen. Für den Download stehen je nach Beleg PDF und E-Rechnung zur Verfügung.
-- **Buchhaltung** — Belege erfassen, Dateien anhängen und Zahlungen zu einem Beleg abrufen.
+- **Verkaufsbelege** — Angebote, Rechnungen und Gutschriften lassen sich als Entwurf anlegen oder direkt abschließen. Herunterladen kannst du je nach Beleg das PDF oder die E-Rechnung.
+- **Buchhaltung** — Du kannst Belege erfassen, Dateien anhängen, die Belegliste durchsuchen und Zahlungen zu einem Beleg abrufen.
+- **Seitenweises Laden** — Beim Durchlaufen von Kontakten und Belegen lädt der Client die nächste Seite erst, wenn sie gebraucht wird.
+- **Genaue Dezimalwerte** — Beträge, Mengen und Steuersätze behalten beim Lesen und Schreiben ihre Nachkommastellen.
 - **Gemeinsames Anfragelimit** — Worker mit demselben API-Schlüssel zählen ihre Anfragen über einen gemeinsamen Cache.
-- **Webhooks** — Bei einer Statusänderung erhält der Listener mit InvoiceStatusChanged die ID der betroffenen Rechnung.
+- **Webhooks** — Das Paket prüft die Signatur und löst ein Event aus. Bei einem geänderten Rechnungsstatus enthält es die ID der Rechnung.
 
 ## scope
 
-Ein Webhook kann mehrfach eintreffen. Der Listener entscheidet, welche Folgeaktion für die jeweilige Rechnung noch aussteht.
+Ein Webhook kann mehrfach eintreffen. Dein Listener muss deshalb prüfen, ob eine Folgeaktion für die Rechnung schon erledigt ist. Die Belegliste von Lexware liefert höchstens 10.000 Einträge pro Abfrage; größere Exporte teilst du nach Zeitraum auf.
 
 ## install
 
@@ -34,4 +38,4 @@ Ein Webhook kann mehrfach eintreffen. Der Listener entscheidet, welche Folgeakti
 composer require kirchdev/laravel-lexware-office
 ```
 
-Das Paket braucht PHP ab 8.4 mit OpenSSL und Laravel 13. Laravel registriert den Service Provider automatisch. Der API-Schlüssel der Organisation gehört in LEXWARE_OFFICE_API_KEY.
+Das Paket braucht PHP ab 8.4 mit OpenSSL und Laravel 13. Den API-Schlüssel deiner Organisation trägst du als LEXWARE_OFFICE_API_KEY ein.

@@ -1,12 +1,12 @@
-# Gerätegebundene Login-Sessions für Laravel for Go
+# Remember-Me je Gerät für Laravel for Go, mit Geräteliste
 
-Ein Remember-Me-Token je Gerät statt eines einzigen pro Benutzer, mit Geräteliste, gezieltem Abmelden und Umbenennen, auf demselben Schema wie das PHP-Paket laravel-device-sessions.
+laravel-go-device-sessions speichert für jedes Gerät ein eigenes Remember-Me-Token. Benutzer sehen, wo sie angemeldet sind, und können einzelne Geräte widerrufen.
 
 ## why
 
-Ein einziges Remember-Token je Benutzer, in einer Spalte der users-Tabelle, bringt zwei Ärgernisse mit sich: Wer sich auf dem Telefon abmeldet, fliegt auch am Rechner raus, und niemand kann sehen, welche Geräte überhaupt angemeldet sind. Nach einem verlorenen Laptop bleibt nur, das Passwort zu ändern und zu hoffen.
+Laravel for Go speichert ein Remember-Me-Token je Benutzer, das sich alle Browser teilen. Geht ein Laptop verloren, lässt sich sein Token nicht einzeln widerrufen. Eine Liste der angemeldeten Geräte gibt es auch nicht.
 
-Dieses Paket legt sich um den User-Provider und bindet jedes Remember-Token an eine Gerätezeile und ein Cookie, ohne die Login-Handler anzufassen. Die Geräteliste füllt sich von selbst, einzelne Geräte lassen sich gezielt abmelden. Tabellen und Token-Hashing entsprechen laravel-device-sessions, sodass ein Gerät aus einer PHP-Anwendung auch in der Go-Anwendung auftaucht und umgekehrt.
+Das Paket ordnet jedes Token einem Gerät zu, das es an einem Cookie erkennt. Deine Login-Handler bleiben unverändert, und die Geräteliste füllt sich bei der Nutzung.
 
 ## quickstart
 
@@ -15,27 +15,28 @@ s := devicesessions.From(r)
 userID := auth.ID(r)
 
 devices, err := s.List(r, userID)                                  // aktive Geräte, zuletzt genutzte zuerst
-ok, err := s.Revoke(r, userID, deviceID)                           // ein Gerät samt Tokens abmelden
-err = s.RevokeOthers(r, userID, devicesessions.CurrentDeviceID(r)) // nur dieses Gerät behalten
+ok, err := s.Revoke(r, userID, deviceID)                           // ein Gerät widerrufen
+err = s.RevokeOthers(r, userID, devicesessions.CurrentDeviceID(r)) // nur das aktuelle Gerät behalten
 device, err := s.Rename(r, userID, deviceID, "Arbeitslaptop")
 ```
 
-Jede Operation ist eine Methode des Service, die Form der Antwort bleibt also die eigene; CurrentDeviceID markiert das Gerät, auf dem die Anfrage läuft.
+Die Aufrufe verwendest du in deinen eigenen Handlern. Über CurrentDeviceID erkennst du das aktuelle Gerät und kannst es in der Liste kennzeichnen.
 
 ## features
 
-- **Gerätegebundenes Remember-Me** — je Gerät ein aktives Token, das bei jeder Anmeldung rotiert.
-- **Wo bin ich angemeldet** — aktive Geräte auflisten samt System, sprechendem Namen, maskierter IP und letztem Zugriff; einzeln abmelden, alle anderen abmelden oder umbenennen.
-- **Datensparsam** — IP-Adressen werden standardmäßig maskiert, IPv4 auf /24 und IPv6 auf /48.
-- **Unabhängig vom Login-Ablauf** — funktioniert unter jedem Login-Handler; BindDevice überbrückt einen Zwei-Faktor-Schritt, damit das Token später am selben Gerät hängt.
-- **Austauschbare Bausteine** — Namensauswertung, System-Erkennung, Cookie-Verhalten, IP-Maskierung, Token-Hashing und Geräteauflösung sind Interfaces mit brauchbaren Voreinstellungen.
-- **Fügt sich ins vorhandene Schema** — Tabellennamen, der Fremdschlüssel auf den Benutzer und Schlüsseltyp id, uuid oder ulid, damit der Fremdschlüssel auf die bestehende users-Tabelle passt.
-- **Ereignisgesteuert** — DeviceTouched kommt bei einem echten, gedrosselten Schreiben des letzten Zugriffs und erlaubt eigene Reaktionen, ohne dass das Paket Annahmen über das übrige Schema trifft.
-- **Gemeinsame Datenbank mit laravel-device-sessions** — dieselben Tabellen, dieselben Migrationsnamen, dasselbe Token-Hashing; eine PHP- und eine Go-Anwendung teilen sich Geräte und Tokens.
+- **Token je Gerät** — Jedes Gerät hat ein aktives Remember-Me-Token, das bei der Anmeldung erneuert wird. Wer sich abmeldet, bleibt auf anderen Geräten angemeldet.
+- **Geräteliste** — Zu jedem Gerät werden Name, Betriebssystem, gekürzte IP-Adresse und letzter Zugriff gespeichert. Benutzer können Geräte umbenennen und einzeln oder gemeinsam widerrufen.
+- **Gekürzte IP-Adressen** — Standardmäßig wird von einer IPv4-Adresse nur das /24-Netz gespeichert, von einer IPv6-Adresse nur das /48-Netz.
+- **Zwei-Faktor-Anmeldung** — Bei der eingebauten Zwei-Faktor-Anmeldung bleibt das Gerät auch während der Code-Abfrage zugeordnet. Einen eigenen Ablauf bindest du mit BindDevice an.
+- **Eigene Implementierungen** — Geräteerkennung, Cookies, IP-Kürzung und Token-Hashing lassen sich durch eigenen Code ersetzen.
+- **Event beim Zugriff** — DeviceTouched meldet den letzten Zugriff eines Geräts, standardmäßig höchstens einmal pro Minute. Damit kannst du zum Beispiel ein eigenes Feld am Benutzer aktualisieren.
+- **Gemeinsame Datenbank** — Eine PHP-Anwendung mit laravel-device-sessions und eine Go-Anwendung können dieselbe Geräteliste nutzen. Ein Widerruf gilt in beiden; anmelden müssen sich Benutzer in jeder Anwendung einzeln.
 
 ## scope
 
-Widerrufen beendet Remember-Me, nicht die laufende Session: Der Browser kommt über sein Cookie nicht wieder herein, eine dort noch offene Session läuft aber weiter. Wer andere Browser sofort abmelden will, ruft nach bestätigtem Passwort LogoutOtherDevices auf, das deren Sessions über auth.UpdatePassword beendet. Routen oder Views bringt das Paket nicht mit, und der Befehl zum Aufräumen widerrufener Geräte ist nicht eingeplant; wann er läuft, entscheidet der eigene Schedule.
+Ein Widerruf beendet Remember-Me, aber keine offene Session. Sollen andere Browser sofort abgemeldet werden, rufst du auth.LogoutOtherDevices auf; das Paket widerruft dann auch deren Geräte.
+
+Routen und Oberfläche baust du selbst. Widerrufene Geräte löscht der Befehl device-sessions:prune, den du selbst einplanst.
 
 ## install
 
@@ -45,10 +46,10 @@ go get github.com/kirchDev/laravel-go-device-sessions
 
 ```go
 // bootstrap/app.go
-Packages: []laravel.Package{devicesessions.New()},
+Packages: []laravel.Package{devicesessions.New[models.User]()},
 Users: []laravel.UserProvider{
 	laravel.Users[models.User](devicesessions.Users[models.User]{}), // vorher auth.ModelUsers
 },
 ```
 
-Danach kommt devicesessions.Track in die Middleware der angemeldeten Routen. Tabellennamen und Schlüsseltypen gehören vor dem nächsten migrate in die Konfiguration, weil die Migrationen sie fest ins Schema schreiben.
+Das Paket braucht Go ab 1.27. Ergänze die Middleware devicesessions.Track auf den Routen für angemeldete Benutzer. Lege Tabellennamen und Schlüsseltypen fest, bevor du laravel migrate ausführst, weil sie fest ins Schema übernommen werden.

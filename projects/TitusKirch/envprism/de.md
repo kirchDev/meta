@@ -1,12 +1,12 @@
-# TUI für Environment-Dateien
+# Alle .env-Dateien eines Projekts im Terminal vergleichen
 
-Alle .env-Dateien eines Projekts nebeneinander in einer Matrix, eine Sicht für den ganzen Variablensatz statt für eine Datei allein.
+envprism zeigt die .env-Dateien eines Projekts nebeneinander in einer Tabelle. Du siehst, wo eine Variable fehlt oder abweicht, und kannst die Werte direkt dort ändern.
 
 ## why
 
-Die meisten Projekte sammeln eine Handvoll env-Dateien an, von .env über .env.example bis .env.staging und .env.production, und es gibt keine gute Möglichkeit, sie zusammen zu sehen. Man vergleicht zwei davon, übersieht die dritte und deployt am Ende eine Umgebung, in der genau eine Variable fehlt. Die Beispieldatei veraltet, weil niemand sie nachzieht, sobald ein Schlüssel dazukommt.
+Viele Projekte haben mehrere .env-Dateien, etwa .env, .env.example, .env.staging und .env.production. Ein normales Diff vergleicht nur zwei davon. Fehlt eine neue Variable in einer der anderen Dateien, fällt das oft erst nach dem Deployment auf.
 
-envprism behandelt den ganzen Satz als eine Sache: jede Datei eine Spalte, jede Variable eine Zeile. Die Lücken springen ins Auge, weil hier ein Schlüssel fehlt, dort ein Wert abweicht und anderswo noch ein Platzhalter steht.
+envprism stellt jede Datei als Spalte und jede Variable als Zeile dar. So lassen sich alle Umgebungen auf einmal prüfen.
 
 ## quickstart
 
@@ -14,27 +14,25 @@ envprism behandelt den ganzen Satz als eine Sache: jede Datei eine Spalte, jede 
 bunx envprism
 ```
 
-Findet alle .env*-Dateien im aktuellen Verzeichnis und öffnet sie als Matrix. Ohne Installation, ohne Konfiguration.
+Der Befehl öffnet alle .env-Dateien aus dem aktuellen Verzeichnis. Eine Konfiguration ist dafür nicht nötig.
 
 ## features
 
-- **Matrix-Ansicht** — Unterschiede über beliebig viele Dateien hinweg sind auf einen Blick sichtbar, statt immer nur paarweise.
-- **Diff je Zelle** — Symbole markieren abweichende Werte, fehlende und zusätzliche Schlüssel sowie nicht ausgefüllte Platzhalter wie CHANGEME oder TODO.
-- **Geheimnisse maskiert** — Werte, deren Name nach Token, Secret oder Passwort aussieht, werden verdeckt dargestellt; die Ansicht ist damit auch beim Teilen des Bildschirms unbedenklich.
-- **An Ort und Stelle bearbeiten** — jede Zelle lässt sich ändern; wer einen Schlüssel in einer Datei bearbeitet, die ihn noch nicht hat, legt ihn dort an. Dazu Hinzufügen, Löschen und Angleichen eines Werts über alle Dateien.
-- **Byte-genaues Zurückschreiben** — nur die geänderten Schlüssel werden neu geschrieben; Kommentare, Leerzeilen, Reihenfolge, Quoting und export-Präfixe bleiben unangetastet.
-- **Abschnitte und Filter** — nach Kommentarbanner oder Schlüsselpräfix gruppieren, Abschnitte einklappen, live nach Schlüsseln filtern oder nur die abweichenden anzeigen.
-- **Für CI geeignet** — ein Drift-Bericht als Text oder JSON, oder nur ein Exit-Code für Pre-Commit-Hooks und Pipelines.
+- **Markierte Unterschiede** — Symbole kennzeichnen abweichende Werte, fehlende und zusätzliche Variablen sowie Platzhalter wie CHANGEME oder TODO.
+- **Bearbeiten in der Tabelle** — Du kannst Variablen ändern, hinzufügen und löschen oder einen Wert in alle Dateien übernehmen.
+- **Dateien bleiben lesbar** — Beim Speichern schreibt envprism nur die geänderten Variablen neu. Kommentare, Leerzeilen, Reihenfolge und Anführungszeichen bleiben erhalten.
+- **Verdeckte Geheimnisse** — Werte von Variablen, deren Name auf ein Token, Secret oder Passwort hindeutet, werden maskiert angezeigt.
+- **Gruppen und Filter** — Variablen lassen sich nach Abschnitt oder Präfix gruppieren und nach Namen filtern. Auf Wunsch siehst du nur die Abweichungen.
+- **Prüfung in der CI** — envprism diff gibt die Unterschiede als Text oder JSON aus. Mit --check beendet sich der Befehl bei Abweichungen mit einem Fehlercode.
 
 ## scope
 
-Kein Secret-Manager und kein Ersatz für einen Vault: envprism zeigt und bearbeitet lokale env-Dateien, und die Maskierung betrifft allein die Darstellung. Geheimnisse speichert oder verwaltet es nicht.
+envprism bearbeitet lokale .env-Dateien und ist kein Secret-Manager. Die Maskierung betrifft nur die Anzeige, in den Dateien stehen die Werte weiterhin im Klartext.
 
 ## install
 
-```bash
+```bun
 bun add -g envprism
-bunx envprism  # ohne Installation
 ```
 
-Vorausgesetzt wird Bun ab 1.3; unter Node läuft das Paket nicht.
+Vorausgesetzt wird Bun ab Version 1.3.14. Unter Node läuft envprism nicht.

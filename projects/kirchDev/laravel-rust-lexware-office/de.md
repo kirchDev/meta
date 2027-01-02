@@ -1,10 +1,12 @@
-# Lexware Office für Laravel in Rust
+# API-Client für Lexware Office in Laravel for Rust
 
-Verbindet Laravel für Rust mit Lexware Office. Über den asynchronen Client lassen sich Kontakte pflegen, Rechnungen erstellen und die zugehörigen Dokumente als PDF oder XML abrufen.
+Mit laravel-rust-lexware-office legst du Kontakte und Rechnungen in Lexware Office (früher lexoffice) an, lädst Belege herunter und reagierst auf Änderungen am Rechnungsstatus.
 
 ## why
 
-Ein Kundenportal soll Rechnungen zum Download anbieten. Bei einer XRechnung kann die API XML liefern, während das PDF als Vorschau dient. Der Client gibt die Datei zusammen mit ihrem Medientyp zurück, damit das Portal sie mit dem passenden Dateinamen ausliefern kann.
+Ein Kundenportal soll Rechnungen zum Download anbieten. Bei einer XRechnung kann die API XML liefern, während das PDF als Vorschau dient.
+
+Der Client gibt die Datei zusammen mit ihrem Medientyp zurück. Das Portal kann sie damit richtig benennen und ausliefern.
 
 ## quickstart
 
@@ -20,10 +22,16 @@ MediaType::Any lässt das Format offen. Der Aufruf gibt den empfangenen Medienty
 
 ## features
 
-- **Typisierte Belege** — Angebote, Rechnungen und Gutschriften haben eigene Datentypen. Decimal erhält die Genauigkeit von Preisen, Mengen und Steuersätzen.
-- **Abfragen als Stream** — Kontakte und Belege nach Bedarf seitenweise laden und den Stream nach dem gesuchten Treffer beenden.
-- **Gemeinsames Anfragelimit** — Worker können die Anfragen pro API-Schlüssel über denselben Cache zählen.
-- **Webhooks** — Nach der Signaturprüfung erhält ein Listener etwa bei einer Statusänderung die ID der betroffenen Rechnung.
+- **Verkaufsbelege** — Angebote, Rechnungen und Gutschriften lassen sich als Entwurf anlegen oder direkt abschließen. Herunterladen kannst du je nach Beleg das PDF oder die E-Rechnung.
+- **Buchhaltung** — Du kannst Belege erfassen, Dateien anhängen, die Belegliste durchsuchen und Zahlungen zu einem Beleg abrufen.
+- **Seitenweises Laden** — Beim Durchlaufen von Kontakten und Belegen lädt der Client die nächste Seite erst, wenn sie gebraucht wird.
+- **Genaue Dezimalwerte** — Beträge, Mengen und Steuersätze behalten beim Lesen und Schreiben ihre Nachkommastellen.
+- **Gemeinsames Anfragelimit** — Worker mit demselben API-Schlüssel zählen ihre Anfragen über einen gemeinsamen Cache.
+- **Webhooks** — Das Paket prüft die Signatur und löst ein Event aus. Bei einem geänderten Rechnungsstatus enthält es die ID der Rechnung.
+
+## scope
+
+Ein Webhook kann mehrfach eintreffen. Dein Listener muss deshalb prüfen, ob eine Folgeaktion für die Rechnung schon erledigt ist. Die Belegliste von Lexware liefert höchstens 10.000 Einträge pro Abfrage; größere Exporte teilst du nach Zeitraum auf.
 
 ## install
 
@@ -40,4 +48,4 @@ let application = Application::configure().with_providers(|providers| {
 });
 ```
 
-Das Crate braucht Rust ab 1.99, Laravel für Rust 0.7 und die OpenSSL-Entwicklungsbibliotheken. Der API-Schlüssel der Organisation gehört in LEXWARE_OFFICE_API_KEY.
+Das Paket braucht Rust ab 1.99 und die OpenSSL-Entwicklungsbibliotheken. Den API-Schlüssel deiner Organisation trägst du als LEXWARE_OFFICE_API_KEY ein.

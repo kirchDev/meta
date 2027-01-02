@@ -1,34 +1,38 @@
-# OpenTofu-/Terraform-Provider für Laravel Forge
+# OpenTofu- und Terraform-Provider für Laravel Forge
 
-Den gesamten Laravel-Forge-Bestand als Code verwalten: Server, Sites, Datenbanken, Daemons und SSL. Was jemand direkt in Forge geändert hat, zeigt der nächste Plan.
+Mit diesem Provider für OpenTofu und Terraform verwaltest du Laravel Forge als Code. Dazu gehören Server, Sites, Datenbanken, Hintergrundprozesse und SSL-Zertifikate.
 
 ## why
 
-Forge wird über die Oberfläche bedient, und was dort entsteht, existiert nur dort. Eine Staging-Umgebung, die der Produktion entspricht, muss von Hand nachgebaut werden und weicht ab dem ersten Handgriff wieder ab.
+In Laravel Forge richtest du Server und Sites über die Oberfläche ein. Soll eine Staging-Umgebung der Produktion entsprechen, musst du alle Einstellungen von Hand übertragen und später aktuell halten.
 
-Als Code beschrieben ist eine zweite Umgebung dieselbe Definition mit anderen Variablen, und weil OpenTofu vor dem Anwenden vergleicht, deckt jeder Plan Abweichungen zum tatsächlichen Zustand auf.
+Mit dem Provider beschreibst du die Umgebung einmal und verwendest sie mit anderen Werten erneut. Ändert jemand verwaltete Einstellungen direkt in Forge, zeigt das der nächste Plan.
 
 ## quickstart
 
 ```hcl
 resource "laravelforge_site" "app" {
   organization = "your-org"
-  server_id    = laravelforge_server.web.id
+  server_id    = 123456
   type         = "php"
   name         = "app.example.com"
-  php_version  = "php82"
 }
 ```
 
-Eine Site als Ressource, mit demselben Plan- und Apply-Zyklus wie die übrige Infrastruktur.
+Das Beispiel legt eine PHP-Site auf einem vorhandenen Server an. Ersetze dafür die Organisation und die Server-ID.
 
 ## features
 
-Für nahezu jede Entität, die sich in Forge verwalten lässt, gibt es eine Ressource: Server, Sites, Datenbanken, Daemons, geplante Aufgaben und SSL-Zertifikate, dazu Datenquellen für den lesenden Zugriff. Die Organisationsebene gehört dazu, also Teams, Rollen, Rezepte, Storage-Provider und Server-Credentials.
+- **Server** — Du verwaltest Cloud-Server und eigene Maschinen samt PHP, Datenbanken, Netzwerk und Backup-Zeitplänen.
+- **Sites** — Git-Anbindung, Deployment-Skript, Domains, Zertifikate und geplante Aufgaben gehören zur Konfiguration einer Site.
+- **Teams und Zugriffe** — Teams, Rollen und Zugangsdaten deiner Forge-Organisation sind ebenfalls als Ressourcen verfügbar.
+- **Datenquellen** — Vorhandene Server, Sites und Deployments kannst du auslesen, ohne sie zu verwalten.
 
 ## scope
 
-Ausgenommen sind reine Aktionen wie das Neustarten eines Servers oder das Anstoßen eines Deployments: Sie beschreiben keinen Zustand, den ein Plan abgleichen könnte.
+Einmalige Aktionen wie einen Neustart oder ein Deployment löst der Provider nicht aus.
+
+Die Schreibzugriffe sind bisher nur gegen eine nachgebaute API getestet. Prüfe deshalb jeden Plan, bevor du ihn anwendest.
 
 ## install
 
@@ -36,13 +40,12 @@ Ausgenommen sind reine Aktionen wie das Neustarten eines Servers oder das Ansto�
 terraform {
   required_providers {
     laravelforge = {
-      source  = "kirchdev/laravelforge"
-      version = "~> 0.2"
+      source = "kirchdev/laravelforge"
     }
   }
 }
 
-provider "laravelforge" {
-  token = var.forge_token # oder FORGE_TOKEN
-}
+provider "laravelforge" {} # liest FORGE_TOKEN
 ```
+
+Führe danach tofu init oder terraform init aus. Der Provider ist noch nicht bei Version 1.0, deshalb solltest du im produktiven Einsatz eine feste Version angeben.

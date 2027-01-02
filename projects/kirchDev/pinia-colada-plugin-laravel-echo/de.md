@@ -1,42 +1,42 @@
-# Live-Cache für Pinia Colada mit Laravel Echo
+# Live-Daten für Pinia Colada mit Laravel Echo
 
-Verbindet Pinia-Colada-Queries mit Laravel Echo. Ereignisse halten den Cache aktuell, und nach einer unterbrochenen WebSocket-Verbindung wird er einmal zuverlässig erneuert.
+Das Plugin verbindet Queries aus Pinia Colada mit Kanälen von Laravel Echo. Ereignisse vom Server aktualisieren den Cache, und nach einer unterbrochenen Verbindung werden die Daten neu geladen.
 
 ## why
 
-Eine Query an einen Echo-Kanal zu binden, bedeutet sonst wiederholt: beim Mount abonnieren, im Handler den Cache ändern, beim Unmount verlassen und eine getrennte Verbindung behandeln. Der letzte Teil fehlt leicht, obwohl der Cache danach Daten enthält, die aktuell aussehen, aber Ereignisse verpasst haben.
+Ohne Plugin muss jede Komponente ihren Kanal selbst abonnieren, den Cache bei Ereignissen anpassen und den Kanal wieder verlassen. Bricht die WebSocket-Verbindung ab, fehlen zudem alle Ereignisse aus dieser Zeit. Die veralteten Daten im Cache fallen dann nicht auf.
 
-Das Plugin macht den Verbindungszustand zur Cache-Regel. Solange Echo verbunden ist, halten Ereignisse die Query aktuell. Nach einer Trennung greift ihr normales Refetch-Verhalten wieder, nach der Rückkehr wird sie einmal invalidiert.
+Das Plugin übernimmt das Abonnement und berücksichtigt den Zustand der Verbindung. Während einer Unterbrechung lädt die Query nach ihren normalen Regeln nach. Steht die Verbindung wieder, invalidiert das Plugin sie einmal, damit sie verpasste Änderungen nachlädt.
 
 ## quickstart
 
 ```ts
 useQuery({
-  key: ['notifications', 'list'],
+  key: () => ['notifications', 'list', userId.value],
   query: () => $fetch('/me/notifications'),
   echo: {
     channel: () => `App.Models.User.${userId.value}`,
     listen: {
       '.NotificationBroadcasted': (payload, { setQueryData }) =>
-        setQueryData((old) => [payload, ...(old ?? [])])
+        setQueryData<Notification[]>((old) => [payload, ...(old ?? [])])
     }
   }
 });
 ```
 
-Das Abo lebt so lange wie der Cache-Eintrag. Fällt die Verbindung aus und kommt zurück, lädt die Query die verpassten Änderungen nach.
+Jede neue Benachrichtigung landet am Anfang der Liste im Cache. Werte, von denen der Kanalname abhängt, gehören auch in den key der Query.
 
 ## features
 
-- **Abonnement folgt dem Cache** — ein Kanal wird beim Anlegen des Eintrags betreten und beim Entfernen wieder verlassen.
-- **Verbindungsbewusste Gültigkeit** — nach einer Trennung gilt wieder die normale staleTime; nach der Rückkehr wird genau einmal invalidiert.
-- **Referenzgezählte Kanäle** — mehrere Queries auf einem Kanal halten ihn offen, bis auch die letzte entfernt ist.
-- **Keine Vorgabe für Nutzdaten** — Handler erhalten das Echo-Payload und einen Cache-Zugriff; wie Daten eingefügt oder ersetzt werden, entscheidet die Anwendung.
-- **Jeder Echo-Transport** — Reverb, Pusher, Ably und Socket.io funktionieren über die Abstraktion von Laravel Echo.
+- **Abonnement am Cache-Eintrag** — Das Plugin abonniert den Kanal, wenn der Eintrag entsteht, und verlässt ihn, wenn der Eintrag entfernt wird.
+- **Gemeinsame Kanäle** — Nutzen mehrere Queries denselben Kanal, bleibt er offen, bis die letzte entfernt ist.
+- **Weniger Anfragen** — Für die Zeit mit bestehender Verbindung lässt sich eine eigene staleTime festlegen.
+- **Freie Verarbeitung** — Deine Handler erhalten die Daten des Ereignisses und Zugriff auf den Cache. Wie sie den Cache ändern, entscheidest du.
+- **Alle Echo-Verbindungen** — Das Plugin funktioniert mit Reverb, Pusher, Ably und Socket.io.
 
 ## scope
 
-Das Plugin synchronisiert keine Datenmodelle und legt keine Events fest. Es verwaltet nur die Verbindung zwischen einer opt-in Query und dem Echo-Kanal; Authentifizierung, Backend und die Bedeutung eines Ereignisses bleiben Sache der Anwendung.
+Das Plugin wirkt nur bei Queries mit der Option echo. Die Ereignisse, das Backend und die Anmeldung an privaten Kanälen richtest du in deiner Anwendung ein.
 
 ## install
 
@@ -44,4 +44,22 @@ Das Plugin synchronisiert keine Datenmodelle und legt keine Events fest. Es verw
 pnpm add @kirchdev/pinia-colada-plugin-laravel-echo
 ```
 
-@pinia/colada, laravel-echo und vue sind Peer-Abhängigkeiten. Die Echo-Instanz wird beim Einrichten von Pinia Colada an das Plugin übergeben.
+```npm
+npm install @kirchdev/pinia-colada-plugin-laravel-echo
+```
+
+```yarn
+yarn add @kirchdev/pinia-colada-plugin-laravel-echo
+```
+
+```bun
+bun add @kirchdev/pinia-colada-plugin-laravel-echo
+```
+
+Vorausgesetzt werden @pinia/colada, laravel-echo und vue. Übergib dem Plugin deine Echo-Instanz, wenn du Pinia Colada einrichtest:
+
+```ts
+app.use(PiniaColada, {
+  plugins: [PiniaColadaLaravelEcho({ echo: myEchoInstance })]
+});
+```

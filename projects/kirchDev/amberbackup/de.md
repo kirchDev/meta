@@ -1,13 +1,13 @@
-# Backup-Werkzeug für Git und GitHub
+# Backup für Git-Repositories samt Issues und Pull Requests
 
-Soll Git-Repositories samt ihrer Forge-Metadaten sichern: Issues, Pull Requests, Releases und Labels, nicht nur die git-Historie.
+amberbackup soll Repositories von GitHub vollständig sichern. Dazu gehören neben der Git-Historie auch Issues, Pull Requests, Releases, Labels und Meilensteine.
 
 ## why
 
-Ein git clone rettet den Code. Alles andere verschwindet, sobald ein Konto gesperrt oder eine Organisation gelöscht wird: die Diskussion in den Issues, die Kommentare an den Pull Requests, die Releases samt Notizen, die Labels und Meilensteine.
+Ein git clone sichert den Code und die Historie. Issues, Kommentare zu Pull Requests und die Notizen zu Releases liegen nur bei GitHub. Wird ein Konto gesperrt oder eine Organisation gelöscht, sind sie nicht mehr erreichbar.
 
-Diesen Teil soll amber mitsichern, neben dem git-Spiegel selbst.
+amberbackup soll diese Daten als JSON-Dateien neben einem Spiegel des Repositorys ablegen.
 
 ## scope
 
-Bisher steht nur das Projektgerüst: Linting, Formatierung, Commit-Hooks, CI und Release-Automatik. Die Umsetzung hat noch nicht begonnen, es gibt also weder ein Kommando noch ein installierbares Paket. Der Abschnitt oben beschreibt das Vorhaben, nicht den heutigen Funktionsumfang.
+Das Projekt steht am Anfang. Im Repository liegen bisher das Grundgerüst und einige Shell-Skripte, mit denen ich das Spiegeln von Repositories erprobt habe. Der Export von Issues und Pull Requests fehlt noch, und es gibt kein installierbares Paket.

@@ -2,7 +2,7 @@
   "$schema": "../../../schema/project.schema.json",
   "kind": "oss",
   "category": "laravel",
-  "technologies": ["php", "laravel", "pest"],
+  "technologies": ["php", "laravel"],
   "links": [
     {
       "type": "packagist",

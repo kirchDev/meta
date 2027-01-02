@@ -1,35 +1,38 @@
-# Policy-basierte Zugriffssteuerung für Laravel
+# Rollen und Berechtigungen für Laravel, global oder je Team
 
-Rollen und Berechtigungen an einer Stelle statt verstreut im Code, mit Mandantentrennung, Anbindung an Laravels Gate und einem Cache je Anfrage.
+Mit laravel-pbac vergibst du Rollen für die ganze Anwendung, eine Organisation oder ein Team. Geprüft wird wie gewohnt mit can().
 
 ## why
 
-Sobald eine Anwendung mehr als eine Rolle kennt, wachsen die Berechtigungsprüfungen in den Code hinein: hier eine Abfrage auf die Rolle, dort ein Vergleich auf die Organisation, dazu die eine oder andere Sonderregel. Wer später beantworten soll, warum ein Benutzer etwas darf, muss die halbe Anwendung lesen.
+Jemand ist Mitglied in einem Team, leitet ein anderes und darf im Rest der Organisation nur lesen. Sind solche Regeln über Controller und Policies verteilt, lässt sich später schwer beantworten, warum ein Zugriff erlaubt war.
 
-Dieses Paket bündelt die Entscheidung und hängt sie an Laravels eigenes Gate, statt daneben ein zweites Berechtigungssystem aufzumachen. Vorhandene Aufrufe funktionieren unverändert weiter; die Antwort kommt nun aus Rollen und Berechtigungen, bei Bedarf im Kontext einer Organisation.
+laravel-pbac speichert Rollen und Berechtigungen in der Datenbank und beantwortet Prüfungen über Laravels Gate. Was dort nicht als Berechtigung angelegt ist, entscheiden weiterhin deine eigenen Gates und Policies. So kannst du eine bestehende Anwendung schrittweise umstellen.
 
 ## quickstart
 
 ```php
-Pbac::withOrganisation($org->id, fn () => $user->can('members.invite'));
+Role::findOrCreate('member', $team)->givePermissionTo('repositories.write');
+$dana->assignRole('member', context: $team);
+
+Pbac::inContext([$team, $organisation], fn () => $dana->can('repositories.write', $repository)); // true
 ```
 
-Ist die Mandantentrennung in der Konfiguration aktiviert, gelten im Block die Rollen dieser Organisation zusätzlich zu den globalen; außerhalb bleibt der Benutzer, was er sonst ist.
+Dana ist Mitglied des Teams und darf deshalb in dessen Repositories schreiben. Mit inContext() gibst du an, in welchem Kontext geprüft wird.
 
 ## features
 
-- **Mandantentrennung** — organisationsbezogene Autorisierung mit austauschbarer Auflösung; Geltungsbereiche laufen nicht ineinander über.
-- **Native Gate-Einbindung** — can, allows und inspect funktionieren wie gewohnt, mit Rückfall auf die bereits vorhandenen Laravel-Gates.
-- **Entscheidungs-Cache je Anfrage** — wiederholte Prüfungen innerhalb einer Anfrage kosten nichts und werden bei Änderungen an Rollen oder Rechten automatisch verworfen.
-- **Nachvollziehbare Entscheidungen** — jede Prüfung trägt ihren Entscheidungsweg, auf Wunsch wird er protokolliert; in Produktion ist er standardmäßig geschwärzt.
-- **Octane-fest** — optionale Listener setzen den Zustand am Ende einer Anfrage zurück, sodass zwischen zwei Anfragen nichts stehen bleibt.
-- **Austauschbar** — Rollen und Berechtigungen sind schlichte Eloquent-Modelle; Modelle, Tabellen, Spalten und Schlüsseltypen lassen sich überschreiben, Schlüssel wahlweise als UUID, ULID oder Integer.
+- **Rollen je Kontext** — Eine Rolle gilt überall oder gehört zu einer Organisation, einem Team oder einem anderen Modell. Zwei Teams können je eine Rolle member mit unterschiedlichen Berechtigungen haben.
+- **Begrenzte Berechtigungen** — Eine Berechtigung lässt sich auf einen einzelnen Datensatz begrenzen oder an eine Bedingung knüpfen, zum Beispiel nur für eigene Beiträge.
+- **Regeln für alle** — Gespeicherte Regeln verbieten oder erlauben etwas unabhängig von der Rolle. Ein Verbot gilt auch für Administratoren und lässt sich ohne Deployment abschalten.
+- **Vererbung über Teams** — Ist die Vererbung aktiviert, gibt ein Team seine Rollen an die Mitglieder weiter, auf Wunsch nur an die Teamleitung.
+- **Begründete Entscheidungen** — Zu jeder Entscheidung kannst du den Grund und die einzelnen Schritte abrufen. In Produktion sind die Details standardmäßig ausgeblendet.
+- **Cache je Anfrage** — Wiederholte Prüfungen nutzen gemerkte Ergebnisse. Eine entzogene Berechtigung wirkt spätestens bei der nächsten Anfrage.
 
 ## scope
 
-Berechtigungen fließen ausschließlich über Rollen: Eine Direktvergabe an einzelne Benutzer gibt es nicht, ebenso wenig Wildcards oder ein eigenes Guard-Konzept. Fähigkeiten tragen explizite Namen und laufen über das Gate. Auch eigene Middleware und Blade-Direktiven bringt das Paket keine mit, denn Laravels can-Middleware und @can gehen ohnehin durch das Gate.
+Berechtigungen vergibst du über Rollen; eine direkte Vergabe an einzelne Benutzer und Wildcards gibt es nicht. Welches Team zu welcher Organisation gehört, weiß das Paket nicht. Deine Anwendung gibt bei jeder Prüfung an, welcher Kontext zählt.
 
-Wer von spatie/laravel-permission umsteigt, findet diese Unterschiede in einem eigenen Migrationsleitfaden ausgearbeitet, samt Artisan-Befehl für die Datenübernahme.
+Für den Umstieg von spatie/laravel-permission gibt es eine Anleitung und einen Befehl, der die Daten übernimmt.
 
 ## install
 
@@ -40,4 +43,4 @@ php artisan vendor:publish --tag=pbac-migrations
 php artisan migrate
 ```
 
-Der Config-Schritt ist optional, gehört aber vor die Migration, sobald Modelle, Tabellen oder Schlüsseltypen abweichen sollen: Die Schlüsseltypen wandern fest ins Schema.
+Das Paket braucht PHP ab 8.4 und Laravel 13. Prüfe vor der Migration die Schlüsseltypen in config/pbac.php, weil sie fest ins Schema übernommen werden. Danach ergänzt du das Trait HasRoles in deinem User-Modell.

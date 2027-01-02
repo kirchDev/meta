@@ -1,33 +1,42 @@
-# OpenTofu-/Terraform-Provider für Discord
+# OpenTofu- und Terraform-Provider für Discord
 
-Discord-Guild-Infrastruktur als Code verwalten: Rollen, Kanäle, Mitglieder, Webhooks, Events und Moderation in HCL. Berechtigungen stehen als Namen im Code, nicht als Bitfelder.
+Mit diesem Provider für OpenTofu und Terraform verwaltest du Discord-Server als Code. Du beschreibst Rollen, Kanäle, Berechtigungen, Webhooks und Moderationsregeln in HCL.
 
 ## why
 
-Wer in einer Discord-Guild was darf, lässt sich in der Oberfläche nur Rolle für Rolle und Kanal für Kanal nachsehen. Discord speichert Berechtigungen als Bitfelder, also sagt auch die API es nicht im Klartext.
+Auf einem Discord-Server sind Berechtigungen auf Rollen und Kanäle verteilt. In der Oberfläche musst du sie einzeln öffnen, um zu sehen, wer was darf. Die API liefert die Rechte nur als Zahlenwert.
 
-In HCL ist die gesamte Berechtigungsvergabe als Ganzes lesbar. Der Provider übersetzt benannte Berechtigungen in die Bitfelder.
+Mit dem Provider stehen alle Rollen und Rechte lesbar in der Konfiguration. Vor jeder Änderung zeigt der Plan, was sich auf dem Server ändern wird.
 
 ## quickstart
 
 ```hcl
+data "discord_permission" "mod" {
+  allow = ["view_channel", "send_messages", "manage_messages"]
+}
+
 resource "discord_role" "moderators" {
   server_id   = "123456789012345678"
   name        = "Moderators"
   permissions = data.discord_permission.mod.allow_bits
-  hoist       = true
 }
 ```
 
-Die Berechtigungen kommen benannt aus einer Datenquelle, statt als handgerechnetes Bitfeld im Code zu stehen.
+Das Beispiel legt eine Rolle für Moderatoren an. Die Datenquelle rechnet die benannten Berechtigungen in den Wert um, den Discord erwartet.
 
 ## features
 
-Abgedeckt sind neben Rollen, Kanälen, Berechtigungs-Überschreibungen, Mitgliedern, Webhooks und Einladungen auch Auto-Moderation, geplante Events, Onboarding, Soundboard-Sounds und Application-Commands. Bei einer Drosselung wartet der Client so lange, wie Discord es verlangt, und wiederholt vorübergehende Fehler von selbst.
+- **Benannte Berechtigungen** — Rechte gibst du mit ihrem Namen an, etwa manage_messages.
+- **Rechte je Kanal** — Alle Überschreibungen für Rollen und Mitglieder lassen sich direkt am Kanal festlegen. Weicht Discord davon ab, erscheint das im nächsten Plan.
+- **Serververwaltung** — Auch Einladungen, geplante Events, Onboarding, Emojis, Sounds und Regeln für AutoMod sind als Ressourcen verfügbar.
+- **Bot-Anwendung** — Application Commands und die Einstellungen der Discord-Anwendung verwaltest du in derselben Konfiguration.
+- **Rate-Limits** — Begrenzt Discord die Anfragen, wartet der Provider so lange, wie Discord es vorgibt.
 
 ## scope
 
-Der Provider verwaltet Guild-Infrastruktur, keinen Chat. Nachrichteninhalte deckt er nur ab, wo sie fest und deklarativ sind: angepinnte Forum-Posts und einzelne Embed-Nachrichten, kein laufender Nachrichtenstrom. Einen Bot bringt er nicht mit, sondern arbeitet mit dem Token eines bestehenden Bots, der Mitglied jeder verwalteten Guild sein muss.
+Der Provider verwaltet feste Inhalte wie angepinnte Beiträge, aber keinen laufenden Chat. Er reagiert auch nicht auf Ereignisse oder Befehle.
+
+Du brauchst einen eigenen Bot, der Mitglied auf jedem verwalteten Server ist und die nötigen Rechte hat.
 
 ## install
 
@@ -35,13 +44,12 @@ Der Provider verwaltet Guild-Infrastruktur, keinen Chat. Nachrichteninhalte deck
 terraform {
   required_providers {
     discord = {
-      source  = "kirchdev/discord"
-      version = "~> 0.6"
+      source = "kirchdev/discord"
     }
   }
 }
 
-provider "discord" {
-  token = var.discord_token # oder DISCORD_TOKEN
-}
+provider "discord" {} # liest DISCORD_TOKEN
 ```
+
+Führe danach tofu init oder terraform init aus. Der Provider ist noch nicht bei Version 1.0, deshalb solltest du im produktiven Einsatz eine feste Version angeben.

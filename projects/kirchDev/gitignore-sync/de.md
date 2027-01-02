@@ -1,34 +1,62 @@
-# CLI, die eine .gitignore pflegt statt sie zu erzeugen
+# Die .gitignore aus Vorlagen pflegen und aktuell halten
 
-Hält kuratierte Blöcke in einer Region, die das Werkzeug besitzt, und rendert sie auf Zuruf neu. Alles außerhalb dieser Region bleibt unberührt.
+gitignore-sync schreibt die passenden Einträge für Node, Rust, VS Code und viele andere Stacks in einen markierten Bereich der .gitignore. Deine eigenen Regeln stehen darunter und bleiben erhalten.
 
 ## why
 
-Die verbreiteten Werkzeuge holen und kippen aus: Man zieht sich einmal eine Vorlage, fügt sie ein und driftet von da an ab. Keines davon gleicht später noch einmal ab, und so wächst eine .gitignore zu ein paar hundert Zeilen Ballast, an die sich niemand mehr herantraut.
+Eine .gitignore entsteht oft aus einer kopierten Vorlage und wird danach von Hand ergänzt. Ändert sich die Vorlage später, kommt davon nichts im Repository an. Nach einiger Zeit ist auch nicht mehr zu erkennen, welche Zeilen aus der Vorlage stammen und welche jemand aus dem Team hinzugefügt hat.
 
-gitignore-sync hält stattdessen eine verwaltete Region in der Datei und rendert sie neu, so oft man will. Der Rest ist eine freie Zone, in die das Werkzeug nie schreibt. Genau das macht den zweiten Lauf ungefährlich und den hundertsten langweilig.
+gitignore-sync trennt beides. Im markierten Bereich steht, welche Stacks das Repository verwendet, und daraus erzeugt das Werkzeug die Einträge. Nach einem Update bringt ein Befehl den Bereich auf den neuen Stand.
 
 ## quickstart
 
 ```bash
-gitignore-sync init   # erkennen, bestätigen, Region schreiben
-gitignore-sync sync   # neu rendern, beliebig oft
-gitignore-sync check  # in der CI: Fehlercode bei Drift
+gitignore-sync init   # Stacks erkennen und Bereich anlegen
+gitignore-sync sync   # Bereich aktualisieren
+gitignore-sync check  # in der CI prüfen
 ```
 
-Erkannt wird nur beim ersten Befehl. Ein später hinzugekommenes package.json schreibt die Datei nie von selbst um.
+Nur init sucht nach Stacks und fragt vor dem Schreiben nach. Kommt später eine package.json hinzu, ändert sich die .gitignore dadurch nicht.
 
 ## features
 
-- **Gleicht ab, statt neu auszukippen** — der Abgleich ist idempotent und gehört damit in eine Gewohnheit, einen Hook oder einen Cron statt in ein einmaliges Ritual.
-- **Eigene Zeilen gehen nie verloren** — eine handgeschriebene Zeile innerhalb eines verwalteten Blocks wandert in die freie Zone, statt gelöscht zu werden. Diese Regel ist es, die den zweiten Lauf ungefährlich macht.
-- **Entdoppelung, die git kennt** — exakte Dubletten fallen weg, aber .idea und .idea/ und /.idea sind für git drei verschiedene Muster und werden deshalb gemeldet, nie stillschweigend zusammengezogen.
-- **Fängt den Fehler ab, der Ausnahmen aushebelt** — ein verirrter Eintrag neben einer Ausnahmeregel schaltet diese still ab, weil git in ein ignoriertes Verzeichnis nicht hineinschaut. Dafür gibt es eine eigene Warnung.
-- **Klappt im Editor zusammen** — die Region ist als Faltbereich ausgezeichnet, sodass ein vierzig Zeilen langer Block auf eine Zeile einklappt.
-- **Ein echtes Tor für die CI** — die Prüfung meldet Drift und Dubletten und endet mit einem Fehlercode, sodass ein veralteter Block den Build scheitern lässt statt zu verrotten.
+- **Über 300 Stacks** — Die Vorlagen für Sprachen, Frameworks, Editoren und Betriebssysteme sind im Programm enthalten. Die meisten davon stammen aus github/gitignore.
+- **Eigene Zeilen bleiben erhalten** — Steht eine eigene Regel versehentlich im markierten Bereich, verschiebt sync sie darunter. Entfernt werden nur Zeilen, die der Bereich bereits exakt so enthält, und doppelte Einträge.
+- **Hinweise auf Widersprüche** — gitignore-sync meldet unterschiedliche Schreibweisen wie .idea und .idea/ sowie Regeln, die eine Ausnahme unwirksam machen. Die Entscheidung überlässt es dir.
+- **Prüfung in der CI** — check beendet sich mit einem Fehlercode, wenn der markierte Bereich nicht mehr aktuell ist. Dafür gibt es auch eine GitHub Action.
 
 ## scope
 
-Es gibt bisher weder ein Release noch ein veröffentlichtes Paket, die Version steht auf 0.0.0. Die Befehle oben laufen heute aus einem Klon, nicht aus einer Installation.
+gitignore-sync bearbeitet nur die .gitignore. Dateien, die Git bereits versioniert, bleiben auch mit einem passenden Eintrag versioniert. Eigene Vorlagen lassen sich nicht einbinden. Eigene Regeln gehören unter den markierten Bereich.
 
-Über die Datei hinaus reicht das Werkzeug ohnehin nicht: Was ignoriert wird, entscheidet weiterhin git allein, und eine Datei, die bereits versioniert ist, holt kein Eintrag zurück.
+## install
+
+```brew
+brew install kirchdev/tap/gitignore-sync
+```
+
+```script
+curl -fsSL https://raw.githubusercontent.com/kirchDev/gitignore-sync/main/install.sh | sh
+```
+
+```pnpm
+pnpm add -g @kirchdev/gitignore-sync
+```
+
+```npm
+npm install -g @kirchdev/gitignore-sync
+```
+
+```yarn
+yarn global add @kirchdev/gitignore-sync
+```
+
+```bun
+bun add -g @kirchdev/gitignore-sync
+```
+
+```cargo
+cargo install --locked gitignore-sync
+```
+
+gitignore-sync läuft unter Linux und macOS. Eine Windows-Version gibt es nicht. Das Installationsskript prüft die Signatur des Downloads und braucht dafür minisign oder gh.

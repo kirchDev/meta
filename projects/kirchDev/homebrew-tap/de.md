@@ -21,12 +21,15 @@ Für jedes Werkzeug gibt es fertige Binärdateien für x86-64 und ARM64. Homebre
 
 ## install
 
+Jedes Werkzeug hat eine eigene Formel. Du installierst nur die, die du brauchst.
+
 ```bash
+brew install kirchdev/tap/bumpthis
 brew install kirchdev/tap/forgemap
 brew install kirchdev/tap/gitignore-sync
 ```
 
-Die Werkzeuge lassen sich einzeln aktualisieren.
+Auch Updates laufen einzeln.
 
 ```bash
 brew update && brew upgrade kirchdev/tap/forgemap

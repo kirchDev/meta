@@ -1,34 +1,41 @@
-# OpenTofu-/Terraform-Provider für Hetzner Robot
+# OpenTofu- und Terraform-Provider für Hetzner Robot
 
-Dedizierte Server bei Hetzner als Code verwalten: IPs, Failover, rDNS, Firewalls, vSwitches, Storage Boxes und Bestellungen, abgeglichen durch OpenTofu.
+Mit diesem Provider für OpenTofu und Terraform verwaltest du dedizierte Server bei Hetzner als Code. Dazu gehören Firewalls, Reverse DNS, Failover-IPs, vSwitches und Storage Boxes.
 
 ## why
 
-Für die Hetzner Cloud gibt es den offiziellen Provider hcloud, die dedizierten Server in Robot deckt er nicht ab. Deren rDNS-Einträge, Firewall-Regeln und vSwitches werden deshalb in der Robot-Oberfläche gepflegt und existieren nur dort.
+Der offizielle Provider hcloud verwaltet die Hetzner Cloud. Dedizierte Server laufen dagegen über Hetzner Robot und lassen sich mit hcloud nicht konfigurieren.
 
-Als Code steht die Konfiguration eines Servers an einer Stelle, und jeder Plan zeigt, was sich in Robot seitdem verändert hat.
+Mit diesem Provider steht auch ihre Konfiguration im Code. Vor jeder Änderung zeigt der Plan, was sich in Robot ändern wird.
 
 ## quickstart
 
 ```hcl
-resource "hetznerrobot_failover" "vip" {
-  ip               = "88.99.1.10"
-  active_server_ip = data.hetznerrobot_server.standby.server_ip
+data "hetznerrobot_server" "web" {
+  server_number = 321
+}
+
+resource "hetznerrobot_rdns" "web" {
+  ip  = data.hetznerrobot_server.web.server_ip
+  ptr = "web1.example.com"
 }
 ```
 
-Eine Failover-IP auf den Standby-Server umlegen, als Änderung im Code statt als Klick in Robot.
+Das Beispiel liest einen vorhandenen Server aus und setzt den Reverse-DNS-Eintrag für seine Haupt-IP.
 
 ## features
 
-- **Vorsichtig mit Geld und Maschinen** — eine Bestellung wird gespeichert, sobald Robot sie annimmt, und bei einem Timeout nie erneut ausgelöst; das Entfernen eines Servers oder einer Storage Box vergisst ihn nur, gekündigt wird über eine eigene Ressource.
-- **Einmalige Aktionen als Ressourcen** — Resets und Wake on LAN laufen beim Anlegen und erneut, wenn sich ihre Trigger ändern; eine Boot-Konfiguration übersteht den Neustart, der sie verbraucht, ohne dass der nächste Plan sie wieder aktivieren will.
-- **Import über den natürlichen Schlüssel** — Servernummer, IP, Fingerprint oder Transaktions-ID, wie sie in Robot stehen.
-- **Hält sich an Robots Grenzen** — fehlgeschlagene Logins werden nie wiederholt, weil Robot die IP nach drei Fehlversuchen für zehn Minuten sperrt, und Schreibzugriffe auf Storage Boxes halten den geforderten Abstand ein.
+- **Bestellungen** — Der Provider speichert eine Bestellung, sobald Robot sie annimmt. Nach einem Timeout bestellt er nicht erneut.
+- **Kündigungen** — Entfernst du einen Server aus der Konfiguration, läuft er weiter. Gekündigt wird er nur über eine eigene Ressource.
+- **Resets und Wake on LAN** — Beides wird beim Anlegen der Ressource ausgeführt und erneut, wenn sich ihre Trigger ändern.
+- **Import** — Vorhandene Objekte übernimmst du mit den Kennungen aus Robot, etwa Servernummer oder IP-Adresse.
+- **Zugriffsgrenzen** — Fehlgeschlagene Anmeldungen wiederholt der Provider nicht, weil Robot die IP-Adresse nach drei Versuchen für zehn Minuten sperrt.
 
 ## scope
 
-Der Provider deckt den Robot-Webservice ab und nicht die Hetzner Cloud; die bleibt bei hcloud. Storage Boxes verwaltet er nur, soweit Robot sie führt, also die inklusive BX10. Ein Snapshot-Rollback einer ganzen Box ist bewusst keine Ressource, weil er als Nebenwirkung eines Plans zu folgenreich wäre.
+Die Hetzner Cloud verwaltet weiterhin hcloud. Storage Boxes unterstützt der Provider nur, soweit sie über Robot laufen. Eine Storage Box auf einen Snapshot zurückzusetzen, ist nicht vorgesehen.
+
+Bestellungen, Kündigungen, Failover-IPs und Storage Boxes sind bisher nur gegen eine nachgebaute API getestet.
 
 ## install
 
@@ -36,11 +43,12 @@ Der Provider deckt den Robot-Webservice ab und nicht die Hetzner Cloud; die blei
 terraform {
   required_providers {
     hetznerrobot = {
-      source  = "kirchdev/hetznerrobot"
-      version = "~> 0.1"
+      source = "kirchdev/hetznerrobot"
     }
   }
 }
 
-provider "hetznerrobot" {} # HETZNER_ROBOT_USER / HETZNER_ROBOT_PASSWORD
+provider "hetznerrobot" {} # liest HETZNER_ROBOT_USER und HETZNER_ROBOT_PASSWORD
 ```
+
+Führe danach tofu init oder terraform init aus. Der Provider ist noch nicht bei Version 1.0, deshalb solltest du im produktiven Einsatz eine feste Version angeben.

@@ -1,40 +1,41 @@
-# Device-bound login sessions for laravel-rust
+# Remember-me per device for Laravel for Rust, with a device list
 
-One remember-me token per device instead of a single one per user, with a device list, targeted revoke and rename. The crate shares its schema with the PHP package laravel-device-sessions, so a device revoked in one application is revoked in the other.
+laravel-rust-device-sessions stores a separate remember-me token for each device. Users see where they are signed in and can revoke individual devices.
 
 ## why
 
-Like Laravel, laravel-rust remembers exactly one remember-me token per user, in a single column. Two annoyances follow: signing out on your phone signs you out on your desktop too, and nobody can see which devices are signed in at all. After a lost laptop all you can do is change the password and hope.
+Laravel for Rust stores one remember-me token per user, shared by all browsers. If a laptop is lost, its token cannot be revoked on its own. There is no list of signed-in devices either.
 
-This crate binds a token per device to a device row and a cookie, without touching your login handlers. That lets you show the list of signed-in devices and revoke a single one, while the usual details, OS, name and IP, are stored with restraint.
+The package assigns each token to a device, which it recognises by a cookie. Your login handlers stay unchanged, and the device list fills up with use.
 
 ## quickstart
 
 ```rust
 use laravel_device_sessions::{list_devices, rename_device, revoke_device, revoke_other_devices};
 
-let devices = list_devices(&user).await?;                  // active devices, most recently seen first
-revoke_device(&user, &device_id).await?;                   // revoke one, tokens included
+let devices = list_devices(&user).await?;                  // active devices, last seen first
+revoke_device(&user, &device_id).await?;                   // revoke one device
 revoke_other_devices(&user, current_id.as_deref()).await?; // keep only the current device
-rename_device(&user, &device_id, "Work Laptop").await?;
+rename_device(&user, &device_id, "Work laptop").await?;
 ```
 
-Every operation is a plain function you call from your own handlers; user.current_device_id() flags the device the request came from.
+You call these from your own handlers. user.current_device_id() tells you the current device, so you can mark it in the list.
 
 ## features
 
-- **Device-bound remember-me** — one live token per device, rotated on every login; a logout signs out only that device, and a password change through Auth::update_password revokes all the others.
-- **Where am I signed in** — list active devices with OS, a friendly name, a masked IP and last-seen; revoke one, revoke all others, or rename.
-- **Privacy-respecting** — IP masking is on by default, IPv4 to /24 and IPv6 to /48.
-- **Login-flow agnostic** — works under any login handler; bind_device bridges a two-factor step that knows the user before the login completes.
-- **Overridable everywhere** — name parsing, OS detection, cookie policy, IP masking and token hashing are contracts with sensible defaults, and registering your own replaces them.
-- **Fits the schema you have** — table names, the user column and key types id, uuid or ulid are configurable, and the provider checks them at boot, so an unusable setting stops the deploy instead of the first request.
-- **Event-driven** — a DeviceTouched event fires on every throttled last-seen write, so you can react without the package assuming anything about the rest of your schema.
-- **Shared database with laravel-device-sessions** — same tables, same migration names and the same token hashing, so either application can migrate first.
+- **One token per device** — Each device has one active remember-me token, renewed at login. Signing out on one device leaves the others signed in.
+- **Device list** — Name, operating system, shortened IP address and last access are stored for each device. Users can rename devices and revoke them one by one or together.
+- **Shortened IP addresses** — By default, only the /24 network of an IPv4 address and the /48 network of an IPv6 address are stored.
+- **Two-factor login** — With the built-in two-factor login, the device stays assigned while the user enters the code. Connect a flow of your own with bind_device.
+- **Your own implementations** — Device detection, cookies, IP shortening and token hashing can be replaced with your own code.
+- **Event on access** — DeviceTouched reports the last access of a device, at most once a minute by default. You can use it to update a field of your own on the user, for example.
+- **Shared database** — A PHP application with laravel-device-sessions and a Rust application can use the same device list. A revoked device is revoked in both; users sign in to each application separately.
 
 ## scope
 
-Revoking cuts the remember-me layer, not a live session: the browser cannot come back through its cookie, but a session still open there keeps running. Signing a browser out right away is laravel-rust's own job through Auth::update_password. Nor does the crate ship routes or a UI; listing, revoking and renaming are functions for your own handlers, and the prune command for revoked devices ships unscheduled.
+Revoking ends remember-me, but not an open session. To sign other browsers out right away, call Auth::logout_other_devices; the package then revokes their devices too.
+
+You build the routes and the interface yourself. Revoked devices are deleted by the device-sessions:prune command, which you schedule yourself.
 
 ## install
 
@@ -42,12 +43,16 @@ Revoking cuts the remember-me layer, not a live session: the browser cannot come
 cargo add laravel-rust-device-sessions
 ```
 
-The crate brings no database driver of its own and uses whichever one the application enables on laravel-rust. Register the provider and wrap the session guard's user provider in DeviceAwareUsers:
-
 ```rust
+impl RemembersDevices for User {
+    fn set_remember_token(&mut self, token: Option<RememberToken>) {
+        self.remember_token = token;
+    }
+}
+
 Application::configure()
     .with_providers(|providers| {
-        providers.add(DeviceSessionsServiceProvider);
+        providers.add(DeviceSessionsServiceProvider::<User>::new());
     })
     .with_auth(|auth, _| {
         auth.session::<DeviceAwareUsers<model::Users<User>>>();
@@ -55,12 +60,4 @@ Application::configure()
     .run()
 ```
 
-Then track the device on your authenticated routes:
-
-```rust
-route
-    .middleware((Authenticate, TrackDevice::<User>::new()))
-    .group(|route| { /* … */ });
-```
-
-The migrations run with your own on the next migrate. Table names, the user column and key types belong in the config before that, because the migrations bake them into the schema.
+The package requires Rust 1.99 or later. Enable the database driver in your application through laravel-rust. Add the TrackDevice middleware to the routes for signed-in users. Set table names and key types before the first migration, because they become part of the schema.

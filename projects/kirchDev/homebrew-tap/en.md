@@ -4,7 +4,7 @@ The tap provides prebuilt versions of bumpthis, forgemap and gitignore-sync for 
 
 ## why
 
-When you use several command-line tools, it helps to update them alongside the rest of your packages. The tap brings the kirchDev tools into the same brew install and upgrade workflow.
+When you use several command-line tools, it helps to update them alongside the rest of your packages. The tap lets you install the programs with brew and keep them up to date the usual way.
 
 ## quickstart
 
@@ -21,12 +21,15 @@ Each tool has binaries for x86-64 and ARM64. Homebrew checks the download agains
 
 ## install
 
+Each tool has its own formula. Install only the ones you need.
+
 ```bash
+brew install kirchdev/tap/bumpthis
 brew install kirchdev/tap/forgemap
 brew install kirchdev/tap/gitignore-sync
 ```
 
-You can update the tools individually.
+Updates also run per tool.
 
 ```bash
 brew update && brew upgrade kirchdev/tap/forgemap

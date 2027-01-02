@@ -2,5 +2,5 @@
   "$schema": "../../../schema/project.schema.json",
   "kind": "oss",
   "category": "other",
-  "technologies": ["github-actions", "github", "linux"]
+  "technologies": ["homebrew", "github-actions", "github", "linux"]
 }

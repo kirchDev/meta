@@ -27,14 +27,20 @@ Folgen auf den Tag v1.3.2 ein fix und ein feat, schlägt next mit den Standardre
 
 Vorausgesetzt wird Git. Für die Installation genügt einer der folgenden Befehle.
 
-```bash
+```brew
 brew install kirchdev/tap/bumpthis
+```
+
+```script
+curl -fsSL https://raw.githubusercontent.com/kirchDev/bumpthis/main/install.sh | sh
 ```
 
 ```npm
 npm install -g bumpthis
 ```
 
-```bash
+```cargo
 cargo install --locked bumpthis
 ```
+
+Das Skript und Homebrew gibt es für Linux und macOS. Das Skript prüft die Herkunft des Downloads und braucht dafür cosign und jq.

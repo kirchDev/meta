@@ -1,34 +1,44 @@
 # A Vite plugin that bundles only the Iconify icons you use
 
-Scans your source for icon names, resolves each one against the installed collections at build time, and puts exactly those icons in the bundle. The Iconify API is never asked at runtime.
+The plugin searches your source code for Iconify names at build time and adds only those icons to the bundle. The browser does not need to send any requests to the Iconify API.
 
 ## why
 
-The usual integration fetches icon data from the Iconify API at runtime. That fails offline, renders nothing under server-side rendering, and makes the build unpredictable. Shipping whole collections instead trades that for megabytes of icons nobody uses.
+Iconify components such as @iconify/vue load their icons from an API at runtime. Without an internet connection and during server-side rendering they are then missing. If you ship whole icon collections instead, the bundle grows by several megabytes.
 
-This plugin takes the third route. It searches the source for strings of the form prefix and name, resolves each against the installed collections, and emits a virtual module registering exactly those icons. What ends up in the bundle is what is actually written in the code.
+The plugin reads the icons from locally installed packages. It searches the source code for names such as lucide:house and registers the icons it finds when the application starts.
 
 ## quickstart
+
+```ts
+// vite.config.ts
+import { iconifyBundlePlugin } from '@kirchdev/vite-plugin-iconify-bundle';
+import { defineConfig } from 'vite';
+
+export default defineConfig({
+  plugins: [iconifyBundlePlugin({ sourceDir: 'src', collections: ['lucide'] })]
+});
+```
+
+Then import the virtual module once, for example in your icon component:
 
 ```ts
 import 'virtual:iconify-bundle';
 ```
 
-A single side-effect import registers every icon the scan found. From then on they work offline, render on the server, and cost no request.
-
 ## features
 
-- **Only the icons in use** — the bundle carries what the scan found, not the complete collection.
-- **A scan, not an analysis** — the search covers all three string delimiters, so a name in a comment counts too. That is deliberate: a wrong name then fails loudly instead of quietly rendering nothing.
-- **Unknown names stop the build** — an icon the installed collection does not know fails the build rather than shipping a gap.
-- **Five options** — everything else is convention.
-- **Survives hot module replacement** — editing a source file invalidates the virtual module, so a newly written icon name shows up without a restart.
+- **Small bundle** — It contains only icons whose names appear in the source code.
+- **Offline and SSR** — The icons are available without network access and are rendered on the server too.
+- **Check at build time** — If an icon does not exist in the installed collection, the build stops with an error.
+- **Several frameworks** — The default is @iconify/vue. With an option, the Iconify packages for React, Svelte and web components work too.
+- **Development server** — When a new icon is added, Vite reloads the page. A restart is not necessary.
 
 ## scope
 
-The scan is also the boundary. Names assembled at runtime are invisible to it, the plugin takes no custom SVG, it does not transform the icon data, and it serves no bundler other than Vite.
+The plugin only finds names that are written out in full in the source code. It does not support names assembled at runtime or custom SVG files.
 
-On Nuxt the icon integration there is the better fit: it already carries the same scan and falls back to the API for a collection you have not installed, where this plugin fails the build.
+For Nuxt, @nuxt/icon is the better fit because the module already includes such a scan.
 
 ## install
 
@@ -40,4 +50,12 @@ pnpm add -D @kirchdev/vite-plugin-iconify-bundle @iconify-json/lucide
 npm install -D @kirchdev/vite-plugin-iconify-bundle @iconify-json/lucide
 ```
 
-One data package per collection you want scanned; the plugin reads their data off disk at build time. The default lists two collections and is almost certainly not yours, which is why a prefix with no entry never reaches the scan at all.
+```yarn
+yarn add -D @kirchdev/vite-plugin-iconify-bundle @iconify-json/lucide
+```
+
+```bun
+bun add -D @kirchdev/vite-plugin-iconify-bundle @iconify-json/lucide
+```
+
+Every icon collection has its own package, here lucide. List all the collections you use under collections, because the plugin ignores any others.

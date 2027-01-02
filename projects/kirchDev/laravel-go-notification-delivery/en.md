@@ -1,37 +1,38 @@
-# Delivery rules and an inbox for Laravel for Go notifications
+# Inbox and delivery rules for notifications in Laravel for Go
 
-Adds stored notifications with read state, per-recipient channel preferences and a gate chain that decides delivery before anything is sent, on the same schema as the PHP package laravel-notification-delivery.
+laravel-go-notification-delivery stores notifications with their read state. Recipients choose their channels, and the package checks before sending which of them are used.
 
 ## why
 
-Every application that needs a notification bell grows this layer itself, usually twice and never quite the same way. Laravel for Go's notifications send messages, but they keep no inbox and know nothing of preferences.
+Sending alone is not enough for a notification bell. Messages have to be stored and marked as read, and recipients want to decide what they get an email for. Many applications build this part from scratch each time.
 
-This package adds only that layer. Notifications stay notifications, channels stay channels, and your Messages method still builds the messages; only the decision changes hands. Migrations and the stored payload match laravel-notification-delivery, so a PHP and a Go application can share one inbox.
+The package adds it to Laravel for Go. Your messages remain regular notifications of the framework, and you send them with delivery.Send.
 
 ## quickstart
 
 ```go
-delivery.Send(ctx, notifications.MemberInvited{Organisation: org}, user)
+err := delivery.Send(ctx, notifications.MemberInvited{Organisation: org}, user)
 
-delivery.CountUnread(ctx, user) // 1
+unread, err := delivery.CountUnread(ctx, user) // 1
 ```
 
-The notification is stored, the bell updates, the toast fires if the recipient wants it, and the mail goes out unless they said otherwise. delivery.Send runs the gate chain and hands the surviving messages to notification.Send; a notification sent past it is neither stored nor gated.
+The notification is then in the inbox. Whether a notice appears in the open tab and an email goes out depends on the type of notification and the recipient's settings.
 
 ## features
 
-- **Persistent inbox** — notifications remain with their read state, keyed by a stable type string, so recipients can still find them later.
-- **Preferences at three levels** — a type, its group or the type's own default determines the channels; only deviations are stored, so new types need no backfill.
-- **Gates before sending** — availability, locked channels, the recipient's choice and your own suppression policy decide in a fixed order.
-- **Extensible channels** — inbox, live and mail are included; delivery.NewChannel adds push, SMS or anything else.
-- **Deferred delivery** — a held-back channel leaves the send, and a job checks it later, delivering only if the notification is still unread.
-- **One broadcast for bell and toast** — the same event carries the data sync and the interruption, so switching the toast off never leaves the bell stale.
-- **Configurable schema** — table names, the morph key column and key types can be adapted to the application.
-- **Shared database with laravel-notification-delivery** — same tables, same migration names; only the morph type needs aligning.
+- **Inbox with read state** — Notifications stay stored. Recipients can mark them as read one by one or all at once.
+- **Settings per recipient** — Channels can be chosen for a notification type or a group of types. Without a choice, the default of the type applies.
+- **Checks before sending** — The package checks whether a channel is available or fixed and what the recipient has chosen. After that, a rule of your own can decide, for example for quiet hours.
+- **Delayed delivery** — A rule can hold back emails, for example. A job sends them later if the notification is still unread by then.
+- **Your own channels** — Inbox, a notice in the open tab and email are included. You can add push, SMS and other channels.
+- **Up-to-date bell** — A broadcast updates the bell in open tabs, even if the recipient has switched the notice off.
+- **Shared database** — A PHP application with laravel-notification-delivery and a Go application can use the same inbox. Schema settings, model names and type keys have to match.
 
 ## scope
 
-The package ships neither routes nor an interface. Listing, marking and preferences are functions you call from your own handlers. It also does not decide what a bad moment is: the suppression gate holds nothing back until you switch to the presence-aware policy, which reads the devices table of laravel-go-device-sessions, or plug in your own. Pruning deletes nothing by default either; both retention windows start unset.
+You build the routes and the interface yourself. The package includes functions for listing, marking and saving settings. It deletes old notifications only once you set retention periods and schedule the notification-delivery:prune command.
+
+Without a rule of your own, nothing is held back. Together with laravel-go-device-sessions you can switch on an included rule that delays emails while the recipient is active.
 
 ## install
 
@@ -49,4 +50,4 @@ Packages: []laravel.Package{
 Morphs: []any{models.User{}}, // every model that receives notifications
 ```
 
-Table names, the morph key column and key types belong in the config before the next migrate, because the migrations bake them into the schema.
+The package requires Go 1.27 or later. Set table names and key types before you run laravel migrate, because they become part of the schema.

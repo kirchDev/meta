@@ -1,38 +1,40 @@
-# Jedes Repository an seinem Platz
+# Feste Ordnerstruktur für alle geklonten Repositories
 
-forgemap klont jedes Repository nach <root>/<forge>/<namespace>/<repo>, ob von GitHub, GitLab, Gitea, Azure DevOps oder per Git, und findet es von überall wieder.
+forgemap legt jedes geklonte Repository unter <root>/<forge>/<namespace>/<repo> ab, ob von GitHub, GitLab, Gitea, Azure DevOps oder einem anderen Git-Server. Über den Namen findest du es von jedem Verzeichnis aus wieder.
 
 ## why
 
-Klone landen dort, wo man beim Klonen gerade stand: mal im Projektordner, mal daneben, mal unter abweichendem Namen. Wächst die Zahl, ist nicht mehr zu überblicken, welche Repositories lokal liegen, welche davon ungepushte Arbeit enthalten und welche gefahrlos weg könnten.
+Ohne feste Struktur landet ein Klon in dem Verzeichnis, in dem du gerade arbeitest. Bei vielen Repositories ist dann schwer zu sehen, welche lokal vorhanden sind, welche noch ungepushte Commits enthalten und welche du löschen kannst.
 
-forgemap legt ein festes Schema fest und hält sich daran. Weil der Pfad damit vorhersagbar ist, funktionieren Suche und Wechseln wieder, und Massenoperationen werden möglich: Ein Sync erfasst alle Klone auf einmal, und gelöscht wird nur, was nachweislich gesichert ist.
+forgemap leitet den Pfad aus Server, Eigentümer und Name ab. Dadurch kann es alle Repositories gemeinsam durchsuchen, aktualisieren und vor dem Löschen prüfen.
 
 ## quickstart
 
-```bash
+```console
 $ forgemap clone kirchDev/laravel-pbac
 ✔ Cloned kirchDev/laravel-pbac → ~/projects/comGithub/kirchDev/laravel-pbac
 ```
 
-Der Zielpfad ergibt sich aus der Konfiguration, nicht aus dem Verzeichnis, in dem der Befehl läuft.
+Das Stammverzeichnis und der Ordnername je Server stehen in der Konfiguration. Es spielt keine Rolle, in welchem Verzeichnis du den Befehl ausführst.
 
 ## features
 
-- **Vorhersagbares Layout** — jeder Klon landet unter demselben Pfadschema; GitLab-Untergruppen bleiben als Verzeichnisebenen erhalten.
-- **Flexible Kurzschreibweise** — Eigentümer und Name, vollständige HTTPS-URLs oder SSH; selbst eine eingefügte Merge-Request-URL wird noch zum richtigen Repository aufgelöst.
-- **Liste und unscharfe Suche** — alle lokalen Repositories auflisten oder nach Eigentümer und Name filtern; Wechseln, Pfad ausgeben und im Dateimanager öffnen verstehen dieselben Suchbegriffe.
-- **Je Server das passende Werkzeug** — GitHub über gh, GitLab über glab samt Untergruppen; jeder andere Host wird als git-Typ eingetragen und über schlichtes git clone bedient.
-- **Massen-Sync und Status** — alle Klone parallel aktualisieren und je Repository Branch, offene Änderungen und Abstand zum Remote anzeigen, wahlweise eingegrenzt auf einzelne Eigentümer oder Server.
-- **Bestehende Bäume übernehmen** — ein bereits passend abgelegter Ordner wird eingelesen, gegen die git-Remotes abgeglichen und in eine Konfiguration überführt.
-- **Sicheres Aufräumen** — lange unberührte Klone werden nur gelöscht, wenn sie sauber sind, vollständig gepusht, ohne Stash und am Remote noch vorhanden; standardmäßig geht nichts Ungesichertes verloren.
-- **Shell-Integration** — ein echtes Verzeichniswechseln samt Tab-Vervollständigung wird in einem Schritt eingerichtet.
+- **Suchen und Wechseln** — Mit forgemap cd und einem Teil des Namens wechselst du in ein Repository. Passen mehrere, erscheint eine Auswahl.
+- **Verschiedene Schreibweisen** — Ein Repository lässt sich als Eigentümer und Name, als HTTPS-URL oder als SSH-Adresse angeben. Auch der Link zu einem GitLab-Issue führt zum richtigen Repository.
+- **Status und Sync** — Für alle Repositories siehst du Branch, lokale Änderungen und den Abstand zum Remote. forgemap sync ruft die neuen Stände parallel ab.
+- **Bestehende Ordner übernehmen** — Liegen deine Repositories bereits nach Server und Eigentümer sortiert, erstellt forgemap import daraus die Konfiguration.
+- **Aufräumen mit Prüfung** — forgemap cleanup schlägt Repositories vor, in denen seit einem Jahr nichts passiert ist. Gelöscht wird standardmäßig nur, was keine lokalen Änderungen, ungepushten Commits oder Stashes enthält und auf dem Server noch vorhanden ist.
+- **Worktrees** — forgemap wt legt für einen Branch ein eigenes Arbeitsverzeichnis an und wechselt zwischen den vorhandenen.
 
 ## scope
 
-forgemap verwaltet die lokale Seite: wo Klone liegen und wann sie weg können. In Richtung Server klont und liest es nur; verändert wird dort nichts, und selbst das Löschen trifft immer nur den lokalen Klon. gh und glab ersetzt es nicht: Fürs Klonen ruft forgemap die beiden selbst auf, und für Issues, Merge Requests oder Releases bringt es gar keine Befehle mit.
+forgemap ersetzt weder gh noch glab. Es ruft beide auf, um Repositories zu klonen, anzulegen oder zu forken. Befehle für Issues, Merge Requests und Releases gibt es nicht. Beim Löschen entfernt forgemap nur den lokalen Klon.
 
 ## install
+
+```brew
+brew install kirchdev/tap/forgemap
+```
 
 ```pnpm
 pnpm add -g forgemap
@@ -42,4 +44,23 @@ pnpm add -g forgemap
 npm install -g forgemap
 ```
 
-Vorausgesetzt wird Node ab 24 sowie git auf dem PATH; gh und glab braucht es nur, wenn ein entsprechender Forge-Typ konfiguriert ist.
+```yarn
+yarn global add forgemap
+```
+
+```bun
+bun add -g forgemap
+```
+
+```cargo
+cargo install --locked forgemap
+```
+
+Git muss installiert sein. Für GitHub brauchst du außerdem gh, für GitLab glab und für Gitea gt. Unter Windows (x64) funktioniert die Installation über npm oder Cargo.
+
+```bash
+forgemap config init
+forgemap shell-init --install
+```
+
+Führe beide Befehle einmal in dem Verzeichnis aus, in dem deine Repositories liegen sollen. Der erste legt die Konfiguration an, der zweite richtet forgemap cd und die Tab-Vervollständigung in deiner Shell ein.
