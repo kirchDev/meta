@@ -35,6 +35,7 @@ export type LinkType =
   | 'npm'
   | 'packagist'
   | 'crates'
+  | 'go'
   | 'opentofu'
   | 'terraform'
   | 'website'
@@ -47,14 +48,18 @@ export interface ProjectLink {
 }
 
 /**
- * The last four are package-manager keys, not syntax names: consecutive fences
- * tagged with them are variants of the same shell command, and the app renders
- * such a run as one block with a manager switch. Which managers an entry lists
- * is editorial fact — only ones that actually work; order, labels and the
- * default tab are presentation and live in the app.
+ * `console` is a terminal session: lines opening with `$ ` are commands, the rest
+ * is what they print. The app copies the commands only.
+ *
+ * The last seven name a way to install, not a syntax: consecutive fences tagged
+ * with them are ways to get the same thing, and the app renders such a run as
+ * one block with a tab per way. Which ways an entry lists is editorial fact —
+ * only ones that actually work; order, labels, icons and the default tab are
+ * presentation and live in the app.
  */
 export const LANGUAGES = [
   'bash',
+  'console',
   'php',
   'go',
   'rust',
@@ -62,10 +67,13 @@ export const LANGUAGES = [
   'ts',
   'json',
   'yaml',
+  'brew',
+  'script',
   'pnpm',
   'npm',
   'yarn',
-  'bun'
+  'bun',
+  'cargo'
 ] as const;
 export type Language = (typeof LANGUAGES)[number];
 

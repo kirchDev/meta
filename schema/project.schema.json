@@ -146,6 +146,7 @@
               "npm",
               "packagist",
               "crates",
+              "go",
               "opentofu",
               "terraform",
               "website",
