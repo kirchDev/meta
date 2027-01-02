@@ -10,4 +10,4 @@ amberbackup soll diese Daten als JSON-Dateien neben einem Spiegel des Repository
 
 ## scope
 
-Das Projekt steht am Anfang. Im Repository liegen bisher das Grundgerüst und einige Shell-Skripte, mit denen ich das Spiegeln von Repositories erprobt habe. Der Export von Issues und Pull Requests fehlt noch, und es gibt kein installierbares Paket.
+Das Projekt steht am Anfang. Es entsteht in Rust und soll auf zunder und forgemap aufbauen. Im Repository liegen bisher das Grundgerüst und einige Shell-Skripte, mit denen ich das Spiegeln von Repositories erprobt habe. Der Export von Issues und Pull Requests fehlt noch, und es gibt kein installierbares Paket.

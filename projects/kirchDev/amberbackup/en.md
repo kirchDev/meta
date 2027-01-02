@@ -10,4 +10,4 @@ amberbackup is meant to store this data as JSON files next to a mirror of the re
 
 ## scope
 
-The project is at an early stage. So far the repository holds the basic setup and a few shell scripts I used to try out mirroring repositories. Exporting issues and pull requests is still missing, and there is no installable package.
+The project is at an early stage. It will be written in Rust and build on zunder and forgemap. So far the repository holds the basic setup and a few shell scripts I used to try out mirroring repositories. Exporting issues and pull requests is still missing, and there is no installable package.
